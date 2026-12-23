@@ -21,6 +21,7 @@ import { all, db, migrate, run } from './db';
     ['Fuel queue relief expected across three states', 'Metro', 61200, 64200, 42, 24],
   ]) await run(`INSERT IGNORE INTO articles (author_id,headline,desk,views,clicks,avg_read_seconds,completion_pct,status) VALUES (?,?,?,?,?,?,?,'PUBLISHED')`, [author.id, ...a]);
   await run(`UPDATE articles SET body = 'Sample article text for local testing. This is not a real news report.' WHERE body IS NULL`);
+  await run(`UPDATE users SET email_verified_at = now() WHERE email LIKE '%@demo.test' AND email_verified_at IS NULL`);
   console.log('Demo data ready');
   await db.end();
 })();

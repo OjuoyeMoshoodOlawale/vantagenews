@@ -1,6 +1,10 @@
 const test = require('node:test'), assert = require('node:assert'), argon2 = require('argon2');
 const { NestFactory } = require('@nestjs/core');
 const { AppModule } = require('../dist/app'), { db, migrate } = require('../dist/db');
+const { mailer } = require('../dist/mail');
+const mails = [];
+mailer.send = async (to, subject, text) => mails.push(text);
+const linkToken = () => mails.at(-1).split('=').pop();
 
 test('journalist approval is enforced by the API', async () => {
   await migrate();
@@ -19,7 +23,17 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await call('/auth/login', 'POST', j)).status, 403);
     assert.equal((await call('/admin/users/pending')).status, 401);
     const admin = await session('admin@x.ng', 'admin-password-1');
+    assert.equal((await call(`/admin/users/${userId}/approve`, 'POST', undefined, admin)).status, 409);
+    const verify = { token: linkToken() };
+    assert.equal((await call('/auth/verify', 'POST', verify)).status, 204);
+    assert.equal((await call('/auth/verify', 'POST', verify)).status, 400);
     assert.equal((await call(`/admin/users/${userId}/approve`, 'POST', undefined, admin)).status, 200);
+    assert.equal((await call('/auth/forgot', 'POST', { email: 'nobody@x.ng' })).status, 204);
+    assert.equal(mails.length, 1);
+    await call('/auth/forgot', 'POST', { email: j.email });
+    assert.equal((await call('/auth/reset', 'POST', { token: linkToken(), password: 'brand-new-pass' })).status, 204);
+    assert.equal((await call('/auth/login', 'POST', j)).status, 401);
+    j.password = 'brand-new-pass';
     const writer = await session(j.email, j.password);
     assert.equal((await fetch(base.replace('/api/v1', '/cms/analytics'), { headers: { cookie: writer } })).status, 403);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 403);

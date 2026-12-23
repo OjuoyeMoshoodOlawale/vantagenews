@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sign in · VANTAGE CMS</title>
 <style>body{font:14px/1.5 Inter,system-ui,sans-serif;background:#F7F7F5;color:#111827;max-width:460px;margin:40px auto;padding:0 16px}h1{font:800 30px 'Playfair Display',Georgia,serif;border-bottom:3px solid #111827}input,button{font:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:4px}input{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px}button{background:#111827;color:#fff;cursor:pointer;margin-right:6px}li{margin:10px 0}#msg{color:#B4232D}</style></head><body>
 <h1>VANTAGE CMS</h1><p id="msg" role="status"></p>
-<form id="auth"><label>Full name (sign-up only)<input name="fullName" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password (10+ characters)<input name="password" type="password" required></label><button value="login">Sign in</button><button value="register">Request journalist access</button></form>
+<form id="auth"><label>Full name (sign-up only)<input name="fullName" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password (10+ characters)<input name="password" type="password" required></label><button value="login">Sign in</button><button value="register">Request journalist access</button><p><button type="button" data-mail="forgot">Forgot password</button><button type="button" data-mail="resend">Resend verification</button></p></form>
+<form id="reset" hidden><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><button>Set new password</button></form>
 <div id="app" hidden><p id="who"></p><div id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><p><a href="/cms/analytics">Open analytics dashboard</a></p></div><h2>Write an article</h2><form id="art"><input name="headline" placeholder="Headline" aria-label="Headline" required minlength="10"><select name="desk" aria-label="Desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><textarea name="body" rows="8" style="width:100%" aria-label="Article text" placeholder="Article text (50+ characters)" required minlength="50"></textarea><button>Submit for review</button></form><h2>My articles</h2><ul id="mine"></ul><div id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></div><button id="out">Sign out</button></div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t;
@@ -10,7 +11,7 @@ async function api(path,body,method=body?'POST':'GET'){
   const d=r.status==204?null:await r.json();if(!r.ok)throw Error(d.message);return d}
 async function pending(){
   const rows=await api('admin/users/pending');$('#list').replaceChildren(...rows.map(u=>{
-    const li=document.createElement('li');li.textContent=`${u.full_name} (${u.email}) `;
+    const li=document.createElement('li');li.textContent=`${u.full_name} (${u.email}) ${u.email_verified_at?'':'[email not verified] '}`;
     for(const a of ['approve','reject']){const b=document.createElement('button');b.textContent=a=='approve'?'Approve':'Reject';
       b.onclick=()=>api(`admin/users/${u.id}/${a}`,null,'POST').then(pending).catch(e=>say(e.message));li.append(b)}
     return li}));
@@ -34,8 +35,15 @@ async function queue(){
 $('#art').onsubmit=async e=>{e.preventDefault();say('');
   try{await api(editing?`articles/${editing}`:'articles',Object.fromEntries(new FormData(e.target)),editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}};
 $('#auth').onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntries(new FormData(e.target));
-  try{if(e.submitter.value=='register'){await api('auth/register',d);return say('Request sent. An administrator must approve it before you can sign in.')}
+  try{if(e.submitter.value=='register'){await api('auth/register',d);return say('Request sent. Verify your email using the link we sent; an administrator then has to approve you.')}
     const u=await api('auth/login',d);$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;
     await mine();if(u.role=='admin'){$('#admin').hidden=false;$('#review').hidden=false;await pending();await queue()}}catch(err){say(err.message)}};
+for(const b of document.querySelectorAll('[data-mail]'))b.onclick=async()=>{const email=$('#auth').elements.email;if(!email.reportValidity()||!email.value)return say('Enter your email first.');
+  try{await api('auth/'+b.dataset.mail,{email:email.value});say('If that account needs it, we have sent a link.')}catch(e){say(e.message)}};
+const [kind,token]=location.hash.slice(1).split('=');
+if(token){history.replaceState(null,'','/');
+  if(kind=='verify')api('auth/verify',{token}).then(()=>say('Email verified.')).catch(e=>say(e.message));
+  if(kind=='reset'){$('#auth').hidden=true;$('#reset').hidden=false;
+    $('#reset').onsubmit=async e=>{e.preventDefault();try{await api('auth/reset',{token,password:e.target.elements.password.value});$('#reset').hidden=true;$('#auth').hidden=false;say('Password changed. You can sign in.')}catch(err){say(err.message)}}}}
 $('#out').onclick=async()=>{await api('auth/logout',{});location.reload()};
 </script></body></html>

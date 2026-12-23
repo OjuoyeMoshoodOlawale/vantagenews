@@ -7,8 +7,17 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { all, db, run } from './db';
 import { Admin, Staff, cookie, sha, text, token } from './auth';
+import { sendLink } from './mail';
 import { ArticlesController } from './articles';
 import { NewsController, TrackController } from './public';
+
+// Links are single use: whoever deletes the row wins.
+async function redeem(value: unknown, purpose: 'verify' | 'reset'): Promise<string> {
+  const hash = sha(text(value, 64, 64));
+  const [row] = await all('SELECT user_id FROM email_tokens WHERE token_hash = ? AND purpose = ? AND expires_at > now()', [hash, purpose]);
+  if (!row || !(await run('DELETE FROM email_tokens WHERE token_hash = ?', [hash])).affectedRows) throw new BadRequestException('This link is invalid or has expired');
+  return row.user_id;
+}
 
 @Controller('api/v1/auth')
 class AuthController {
@@ -26,7 +35,35 @@ class AuthController {
       if (e.code === 'ER_DUP_ENTRY') throw new ConflictException('Email already registered');
       throw e;
     }
+    await sendLink(id, email, 'verify');
     return { userId: id, status: 'PENDING' };
+  }
+
+  // forgot and resend answer the same way whether or not the account exists.
+  @Post('forgot') @HttpCode(204) @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  async forgot(@Body() b: any) {
+    const [u] = await all('SELECT id, email FROM users WHERE email = ?', [text(b?.email, 5, 254).trim().toLowerCase()]);
+    if (u) await sendLink(u.id, u.email, 'reset');
+  }
+
+  @Post('resend') @HttpCode(204) @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  async resend(@Body() b: any) {
+    const [u] = await all('SELECT id, email FROM users WHERE email = ? AND email_verified_at IS NULL', [text(b?.email, 5, 254).trim().toLowerCase()]);
+    if (u) await sendLink(u.id, u.email, 'verify');
+  }
+
+  @Post('verify') @HttpCode(204) @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  async verify(@Body() b: any) {
+    const userId = await redeem(b?.token, 'verify');
+    await run('UPDATE users SET email_verified_at = now() WHERE id = ?', [userId]);
+  }
+
+  @Post('reset') @HttpCode(204) @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  async reset(@Body() b: any) {
+    const hash = await argon2.hash(text(b?.password, 10, 200)); // validate before the link is used up
+    const userId = await redeem(b.token, 'reset');
+    await run('UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, now()) WHERE id = ?', [hash, userId]);
+    await run('DELETE FROM user_sessions WHERE user_id = ?', [userId]);
   }
 
   @Post('login') @HttpCode(200) @Throttle({ default: { limit: 5, ttl: 60_000 } })
@@ -54,7 +91,7 @@ class AuthController {
 class UsersController {
   @Get('pending')
   async pending() {
-    return all(`SELECT id, email, full_name, created_at FROM users WHERE approval_status = 'PENDING' ORDER BY created_at`);
+    return all(`SELECT id, email, full_name, email_verified_at, created_at FROM users WHERE approval_status = 'PENDING' ORDER BY created_at`);
   }
 
   @Post(':id/:action') @HttpCode(200)
@@ -65,6 +102,10 @@ class UsersController {
     const c = await db.getConnection();
     try {
       await c.beginTransaction();
+      if (status === 'APPROVED') {
+        const [[u]]: any = await c.query('SELECT email_verified_at FROM users WHERE id = ?', [id]);
+        if (u && !u.email_verified_at) throw new ConflictException('This journalist has not verified their email yet');
+      }
       const [r]: any = await c.query(`UPDATE users SET approval_status = ? WHERE id = ? AND role = 'journalist'`, [status, id]);
       if (!r.affectedRows) throw new NotFoundException();
       if (status !== 'APPROVED') await c.query('DELETE FROM user_sessions WHERE user_id = ?', [id]);
