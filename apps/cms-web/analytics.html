@@ -24,7 +24,7 @@ svg{width:100%;max-height:260px;background:var(--off)}circle{fill:var(--red);opa
 </style></head><body>
 <nav aria-label="Analytics sections"></nav>
 <main>
-<span class="tag">Sample data</span><h1>Editorial intelligence</h1>
+<span class="tag">Includes sample data</span><h1>Editorial intelligence</h1>
 <div class="bar"><select id="range" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
 <select id="desk" aria-label="Desk"><option>All desks</option><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><button id="csv">Export articles CSV</button><small id="period"></small></div>
 <div class="grid" id="grid"></div></main>
@@ -37,7 +37,7 @@ const bars=a=>a.map(([l,v,t])=>`<div class="m"><p><span>${l}</span><b>${t||v+'%'
 const kpi=a=>`<div class="k">${a.map(([l,v,s])=>`<div>${l}<b class="n">${v}</b><small>${s}</small></div>`).join('')}</div>`;
 const tabs=(key,cur,a)=>`<div class="bar">${a.map(x=>`<button data-${key}="${x}" class="${x==cur?'on':''}" aria-pressed="${x==cur}">${x}</button>`).join('')}</div>`;
 // title, author, desk, views, clicks, average seconds, completion %
-let live=false,A=[["Nigeria’s 2027 economic outlook: reform meets inflation","Chidi Nwosu","Business",184210,94120,312,74],
+let stats=null,live=false,A=[["Nigeria’s 2027 economic outlook: reform meets inflation","Chidi Nwosu","Business",184210,94120,312,74],
 ["Inside the grid: how power contracts stalled five substations","Adebayo Ogunlesi","Investigations",142890,68310,408,79],
 ["Senate tax reform debate enters crucial committee vote","Fatima Yusuf","Politics",119440,52840,245,62],
 ["Apapa port automation cuts container clearance delays","Ngozi Eze","Business",96310,31450,234,68],
@@ -50,6 +50,8 @@ const S=[['overview','Overview'],['read','Most read'],['clicked','Most clicked']
 $('nav').innerHTML='<div class="logo">VANTAGE <i>CMS</i></div>'+S.map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const av=v=>live?v.toLocaleString('en-NG'):n(v);
+const time=s=>s==null?'—':`${s/60|0}m ${s%60}s`;
+const load=()=>{const d=days;return fetch('/api/v1/admin/analytics/summary?days='+d).then(r=>{if(!r.ok)throw 0;return r.json()}).then(s=>{if(d==days){stats=s;render()}}).catch(()=>{stats=null;render();$('#period').textContent+=' Could not load tracked totals.'})};
 const list=()=>A.filter(a=>desk=='All desks'||a[2]==desk);
 function render(){
 const L=list(),g=G[geo],map=geo=='Countries'?G.States:g,sel=map[pick]||map[0];
@@ -64,12 +66,16 @@ device:bars([["Mobile",74.2],["Desktop",21.3],["Tablet",4.5]]),
 intel:'<b>Trending now</b>'+table(['Article','Views per hour'],A.slice(1,3).map((a,i)=>[esc(a[0]),['4,120','2,870'][i]]))+'<b>Category performance</b>'+table(['Desk','Views','Avg read'],[["Business",n(742000),'4m 55s'],["Politics",n(688000),'4m 10s'],["Investigations",n(412000),'6m 48s'],["Metro",n(364000),'3m 28s']])+'<b>Author performance</b>'+table(['Author','Views','Completion'],[["Chidi Nwosu",n(418000),'71%'],["Adebayo Ogunlesi",n(329000),'78%'],["Fatima Yusuf",n(294000),'64%'],["Ngozi Eze",n(251000),'66%']])+'<b style="color:var(--red)">High clicks, low engagement (under 60s average)</b>'+table(['Article','Clicks','Avg read'],L.filter(a=>a[5]>0&&a[5]<60).map(a=>[esc(a[0]),av(a[4]),a[5]+'s']).concat(L.some(a=>a[5]>0&&a[5]<60)?[]:[['None on this desk','','']])),
 subs:kpi([["Newsletter subscribers","142.8K","+3.1% growth"],["Paid subscribers","12,450","active"],["Membership conversions",n(640),"3.8% conversion"],["Cancellations",n(174),"1.4% churn"]])+'<p><small>Newsletter net growth by week</small></p>'+bars([["Week 1",62,'+890'],["Week 2",71,'+1,020'],["Week 3",80,'+1,150'],["Week 4",85,'+1,220']]),
 access:'<p>New journalists have no CMS access until an administrator approves them.</p><p><a href="/">Review sign-ups</a></p>'};
-$('#grid').innerHTML=S.map(([i,t])=>`<section id="${i}" class="${['overview','read','access'].includes(i)?'w':''}"><h2>${t}</h2>${body[i]}</section>`).join('');
-$('#period').textContent=`${days} days to 23 Dec 2026. ${live?'Article lists come from the database (all-time); other figures are samples.':'All figures are built-in samples.'} Desk filters article lists.`}
-$('#range').onchange=e=>{days=+e.target.value;render()};$('#desk').onchange=e=>{desk=e.target.value;render()};
+if(stats){
+body.overview=kpi([["Page views",stats.views.toLocaleString('en-NG'),"tracked"],["Headline clicks",stats.clicks.toLocaleString('en-NG'),"tracked"],["Engaged reading time",time(stats.average),"tracked average"],["Completion rate",stats.reads?stats.depth[3]+'%':'—',"reads reaching 90%"],["Unique visitors",n(912400),"sample"],["Returning visitors","58.4%","sample"],["Newsletter sign-ups",n(4280),"sample"]]);
+body.engage=stats.reads?kpi([["Average",time(stats.average),"reading time"],["Median",time(stats.median),"reading time"]])+bars([25,50,75,90].map((d,i)=>[d+'% scroll',stats.depth[i]])):'<p>No reads tracked in this period.</p>';}
+$('#grid').innerHTML=S.map(([i,t])=>`<section id="${i}" class="${['overview','read','access'].includes(i)?'w':''}"><h2>${t} ${i=='access'?'':`<small>${stats&&['overview','engage'].includes(i)?(i=='overview'?'tracked and sample':'tracked'):live&&['read','clicked','intel'].includes(i)?'database and sample':'sample'}</small>`}</h2>${body[i]}</section>`).join('');
+$('#period').textContent=`${days} days to 23 Dec 2026. ${live?'Article lists are all-time; the date range applies to tracked totals.':'All figures are built-in samples.'} Desk filters article lists.`}
+$('#range').onchange=e=>{days=+e.target.value;render();if(location.protocol.startsWith('http'))load()};$('#desk').onchange=e=>{desk=e.target.value;render()};
 $('#grid').onclick=e=>{const d=e.target.dataset;if(d.place)place=d.place;else if(d.geo){geo=d.geo;pick=0}else if(d.pin)pick=+d.pin;else return;render()};
 $('#grid').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.pin){pick=+e.target.dataset.pin;render()}};
 $('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['"SAMPLE DATA"','headline,author,desk,views',...list().map(x=>[x[0],x[1],x[2],live?x[3]:Math.round(x[3]*days/30)].map(v=>`"${String(v).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`).join(','))].join('\n')],{type:'text/csv'}));a.download='vantage-sample-articles.csv';a.click()};
 render();
+if(location.protocol.startsWith('http'))load();
 if(location.protocol.startsWith('http'))fetch('/api/v1/admin/analytics/articles').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{live=true;A=rows.map(r=>[r.headline,r.author,r.desk,r.views,r.clicks,r.seconds,r.completion]);render()}).catch(()=>{$('#period').textContent+=' Could not load database articles.'});
 </script></body></html>

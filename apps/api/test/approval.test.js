@@ -40,6 +40,10 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await call('/track/999999', 'POST', { kind: 'view' })).status, 404);
     const [row] = await (await call('/admin/analytics/articles', 'GET', undefined, admin)).json();
     assert.deepStrictEqual([row.views, row.clicks, row.seconds, row.completion], [1, 1, 40, 100]);
+    const sum = await (await call('/admin/analytics/summary?days=7', 'GET', undefined, admin)).json();
+    assert.deepStrictEqual([sum.views, sum.clicks, sum.average, sum.median, sum.depth], [1, 1, 40, 40, [100, 100, 100, 100]]);
+    assert.equal((await call('/admin/analytics/summary?days=5', 'GET', undefined, admin)).status, 400);
+    assert.equal((await call('/admin/analytics/summary', 'GET', undefined, writer)).status, 403);
     await db.query(`UPDATE articles SET headline = '<script>x</script>' WHERE id = ?`, [id]);
     const html = await (await fetch(base.replace('/api/v1', `/news/${id}`))).text();
     assert.ok(html.includes('&#60;script&#62;x') && !html.includes('<script>x'));

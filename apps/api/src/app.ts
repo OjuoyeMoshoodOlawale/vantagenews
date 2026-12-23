@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, Module, NotFoundException, Param, ParseUUIDPipe, Post, Req, Res, UnauthorizedException, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, Module, NotFoundException, Param, ParseUUIDPipe, Post, Query, Req, Res, UnauthorizedException, UseGuards } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { Throttle, ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import * as argon2 from 'argon2';
@@ -77,6 +77,24 @@ class UsersController {
 
 @Controller('api/v1/admin/analytics') @UseGuards(Staff, Admin)
 class AnalyticsController {
+  // Tracked events only, over a rolling window. No seeded demo figures.
+  @Get('summary')
+  async summary(@Query('days') q = '30') {
+    const days = Number(q);
+    if (![7, 30, 90].includes(days)) throw new BadRequestException('days must be 7, 30 or 90');
+    const since = 'created_at >= now() - INTERVAL ? DAY';
+    const [t] = await all(`SELECT COALESCE(SUM(kind = 'view'), 0) views, COALESCE(SUM(kind = 'click'), 0) clicks, COALESCE(SUM(kind = 'read'), 0) \`reads\`,
+      AVG(IF(kind = 'read', seconds, NULL)) average, SUM(depth >= 25) d25, SUM(depth >= 50) d50, SUM(depth >= 75) d75, SUM(depth >= 90) d90
+      FROM article_events WHERE ${since}`, [days]);
+    const reads = Number(t.reads);
+    const [mid] = reads ? await all(`SELECT seconds FROM article_events WHERE kind = 'read' AND ${since} ORDER BY seconds LIMIT 1 OFFSET ?`, [days, Math.floor((reads - 1) / 2)]) : [];
+    return {
+      views: Number(t.views), clicks: Number(t.clicks), reads,
+      average: reads ? Math.round(Number(t.average)) : null, median: mid?.seconds ?? null,
+      depth: [t.d25, t.d50, t.d75, t.d90].map((v) => (reads ? Math.round((Number(v) / reads) * 1000) / 10 : 0)),
+    };
+  }
+
   @Get('articles')
   articles() {
     // Seeded demo figures are the starting point; tracked events add to or replace them.

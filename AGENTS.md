@@ -5,7 +5,7 @@ Read this first in every new session. Update "Status" before you finish.
 - Done: MySQL schema and seed, sign-up/login/approval API and screens, admin-only analytics page (static sample data), one end-to-end test; article lists read from MySQL via `/api/v1/admin/analytics/articles`. Setup is in README.md.
 - Also done: article submit, return and publish (`articles.ts`, `002_review.sql`).
 - Also done: placeholder `/news` pages and event tracking (`public.ts`, `003_events.sql`).
-- Next: date-ranged analytics from `article_events`; public pages from the approved Stitch design; email verification and password reset; CSRF token and lockout; event collection and date-ranged analytics endpoints.
+- Next: (done: date-ranged totals and engagement from `article_events`); date ranges for article lists, unique visitors, other dashboard sections; public pages from the approved Stitch design; email verification and password reset; CSRF token and lockout; event collection and date-ranged analytics endpoints.
 - Database is **MySQL/MariaDB** (phpMyAdmin), overriding PostgreSQL in the phase 6 specs. Raw SQL via `mysql2`, UUIDs made in the app.
 - Also differs from spec: 8-hour session cookie, single `role` column, no Redis or worker yet.
 
