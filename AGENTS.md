@@ -5,8 +5,9 @@ Read this first in every new session. Update "Status" before you finish.
 - Done: MySQL schema and seed, sign-up/login/approval API and screens, admin-only analytics page (static sample data), one end-to-end test; article lists read from MySQL via `/api/v1/admin/analytics/articles`. Setup is in README.md.
 - Also done: article submit, return and publish (`articles.ts`, `002_review.sql`).
 - Also done: email verification and password reset (`mail.ts`, `004_email.sql`); not yet tried against a real SMTP server.
+- Also done: 5-failure lockout and CSRF header guard (send `X-Requested-With: vantage` on every API write; this replaces a CSRF token, so never enable CORS without revisiting it).
 - Also done: placeholder `/news` pages and event tracking (`public.ts`, `003_events.sql`).
-- Next: (done: date-ranged totals and engagement from `article_events`); date ranges for article lists, unique visitors, other dashboard sections; public pages from the approved Stitch design; email verification and password reset; CSRF token and lockout; event collection and date-ranged analytics endpoints.
+- Next: (done: date-ranged totals and engagement from `article_events`); date ranges for article lists, unique visitors, other dashboard sections; public pages from the approved Stitch design; email verification and password reset; event collection and date-ranged analytics endpoints.
 - Database is **MySQL/MariaDB** (phpMyAdmin), overriding PostgreSQL in the phase 6 specs. Raw SQL via `mysql2`, UUIDs made in the app.
 - Also differs from spec: 8-hour session cookie, single `role` column, no Redis or worker yet.
 
@@ -29,7 +30,7 @@ Do not redesign the public newspaper. Keep diffs small and match existing conven
 - Rejecting or suspending revokes sessions at once. Every decision goes to `audit_logs`.
 
 ## Security
-Argon2id hashes; HttpOnly, Secure, SameSite cookies; CSRF protection; rate-limit sign-up and login;
+Argon2id hashes; HttpOnly, Secure, SameSite cookies; CSRF header guard; rate-limit sign-up and login;
 validate input server-side; escape all article/user text (the prototype's innerHTML is safe only for its fixed data);
 neutralise CSV formulas; no secrets in git; aggregate analytics, no raw IP storage; follow the Nigeria Data Protection Act.
 

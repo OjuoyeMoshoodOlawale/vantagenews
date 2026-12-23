@@ -7,7 +7,7 @@
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t;
 async function api(path,body,method=body?'POST':'GET'){
-  const r=await fetch('/api/v1/'+path,{method,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)});
+  const r=await fetch('/api/v1/'+path,{method,headers:{'content-type':'application/json','x-requested-with':'vantage'},body:body&&JSON.stringify(body)});
   const d=r.status==204?null:await r.json();if(!r.ok)throw Error(d.message);return d}
 async function pending(){
   const rows=await api('admin/users/pending');$('#list').replaceChildren(...rows.map(u=>{

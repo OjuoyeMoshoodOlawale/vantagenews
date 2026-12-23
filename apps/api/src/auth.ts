@@ -24,6 +24,17 @@ export class Staff implements CanActivate {
     return true;
   }
 }
+// Other sites cannot send a custom header without CORS, which is not enabled.
+// Tracking is anonymous and uses sendBeacon, so it is exempt.
+export class Csrf implements CanActivate {
+  canActivate(ctx: ExecutionContext) {
+    const req = ctx.switchToHttp().getRequest();
+    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || req.route.path.startsWith('/api/v1/track/')) return true;
+    if (req.headers['x-requested-with'] !== 'vantage') throw new ForbiddenException('Missing request header');
+    return true;
+  }
+}
+
 export class Admin implements CanActivate {
   canActivate(ctx: ExecutionContext) {
     if (ctx.switchToHttp().getRequest().user?.role !== 'admin') throw new ForbiddenException();

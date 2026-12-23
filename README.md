@@ -29,6 +29,9 @@ The news pages record views, headline clicks, visible reading time and scroll de
 ## Email verification and password reset
 New journalists must open the emailed link before an admin can approve them. "Forgot password" sends a 30-minute link. Without `SMTP_URL` the links are printed in the terminal (development only). In production set `SMTP_URL`, `MAIL_FROM` and `PUBLIC_URL`.
 
+## Login protection
+Five wrong passwords lock an account for 15 minutes; a password reset unlocks it. Every POST or PUT to the API (except tracking) must send `X-Requested-With: vantage`, so add it in Postman or any new client.
+
 ## Tests
 Create a second database `vantage_test`. The test **deletes all rows**.
 
@@ -46,4 +49,4 @@ Do not seed. Set `NODE_ENV=production`, use HTTPS and a non-root database user. 
 4. Review the diff, then ask Claude to update the Status section of AGENTS.md and push to `main`.
 
 ## Not built yet
-CSRF token, account lockout, the approved public website design (`/news` is a plain placeholder), date ranges for article lists, and the other dashboard figures (marked "sample") from real data, bot filtering.
+the approved public website design (`/news` is a plain placeholder), date ranges for article lists, and the other dashboard figures (marked "sample") from real data, bot filtering.

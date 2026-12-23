@@ -14,7 +14,7 @@ test('journalist approval is enforced by the API', async () => {
   const app = await NestFactory.create(AppModule, { logger: false });
   await app.listen(0);
   const base = (await app.getUrl()).replace('[::1]', 'localhost') + '/api/v1';
-  const call = (path, method = 'GET', body, cookie = '') => fetch(base + path, { method, headers: { 'content-type': 'application/json', cookie }, body: body && JSON.stringify(body) });
+  const call = (path, method = 'GET', body, cookie = '') => fetch(base + path, { method, headers: { 'content-type': 'application/json', 'x-requested-with': 'vantage', cookie }, body: body && JSON.stringify(body) });
   const session = async (email, password) => (await call('/auth/login', 'POST', { email, password })).headers.get('set-cookie').split(';')[0];
   try {
     const j = { email: 'j@x.ng', password: 'journalist-pass', fullName: 'Test Writer', role: 'admin', approval_status: 'APPROVED' };
@@ -64,5 +64,23 @@ test('journalist approval is enforced by the API', async () => {
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);
-  } finally { await app.close(); await db.end(); }
+  } finally { await app.close(); }
 });
+
+test('lockout after five failures, and writes need the CSRF header', async () => {
+  const app = await NestFactory.create(AppModule, { logger: false });
+  await app.listen(0);
+  const url = (await app.getUrl()).replace('[::1]', 'localhost') + '/api/v1/auth/';
+  const post = (path, body, header = 'vantage') => fetch(url + path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': header }, body: JSON.stringify(body) });
+  const login = (password) => post('login', { email: 'admin@x.ng', password }).then((r) => r.status);
+  try {
+    assert.equal((await post('logout', {}, '')).status, 403);
+    await db.query(`UPDATE users SET failed_logins = 4 WHERE email = 'admin@x.ng'`);
+    assert.equal(await login('wrong-password'), 401);
+    assert.equal(await login('admin-password-1'), 401);
+    await db.query(`UPDATE users SET locked_until = now() - INTERVAL 1 SECOND WHERE email = 'admin@x.ng'`);
+    assert.equal(await login('admin-password-1'), 200);
+  } finally { await app.close(); }
+});
+
+test.after(() => db.end());
