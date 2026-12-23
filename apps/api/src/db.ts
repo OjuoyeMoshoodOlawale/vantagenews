@@ -1,0 +1,13 @@
+import { createPool, ResultSetHeader } from 'mysql2/promise';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+try { process.loadEnvFile(join(__dirname, '../../../.env')); } catch {}
+export const db = createPool({ uri: process.env.DATABASE_URL, charset: 'utf8mb4' });
+export const run = async (sql: string, args: unknown[] = []) => (await db.query<ResultSetHeader>(sql, args))[0];
+export const all = async (sql: string, args: unknown[] = []) => (await db.query(sql, args))[0] as any[];
+export async function migrate() {
+  for (const file of ['001_schema.sql', '002_review.sql', '003_events.sql'])
+    for (const s of readFileSync(join(__dirname, '../sql', file), 'utf8').split(';'))
+      // Duplicate column means the migration already ran.
+      if (s.trim()) await db.query(s).catch((e) => { if (e.code !== 'ER_DUP_FIELDNAME') throw e; });
+}
