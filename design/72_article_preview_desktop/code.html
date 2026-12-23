@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>72 — Article Preview — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Preview Control Bar -->
+  <header class="bg-ink-black text-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+    <div class="flex items-center gap-md">
+      <a href="#edit" class="font-body text-label-md text-accent-gold" data-design-text-token="label-md">← Return to Editor</a>
+      <span class="px-xs py-0.5 bg-accent-gold text-on-accent-gold font-body text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">PREVIEW MODE · UNPUBLISHED</span>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button type="button" class="px-sm py-xs bg-paper-white text-ink-black rounded font-body text-label-sm" data-design-text-token="label-sm">Desktop (1280px)</button>
+      <button type="button" class="px-sm py-xs border border-border text-paper-white rounded font-body text-label-sm" data-design-text-token="label-sm">Mobile (390px)</button>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md ml-sm" data-design-text-token="label-md">Approve &amp; Publish</button>
+    </div>
+  </header>
+
+  <!-- Public Newspaper Simulation Frame -->
+  <main class="max-w-[920px] w-full mx-auto my-xl bg-paper-white border border-border p-xl flex flex-col gap-lg">
+    <div class="border-b border-ink-black pb-md flex items-center justify-between">
+      <span class="font-headline text-headline-md text-ink-black uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-primary">NEWS</span></span>
+      <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">INVESTIGATION</span>
+    </div>
+
+    <div class="flex flex-col gap-md">
+      <h1 class="font-headline text-display-lg text-ink-black" data-design-text-token="display-lg">Inside the Grid: Industrial Power Contracts and the Cost of Darkness</h1>
+      <p class="text-body-lg text-on-surface-variant" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="body-lg">A four-month Vantage News investigation reveals how bilateral electricity agreements leave manufacturing clusters paying twice for megawatts they rarely receive.</p>
+      <div class="flex items-center gap-md pt-xs border-t border-border">
+        <img src="images/image_1.png" alt="Adebayo Ogunlesi" class="w-10 h-10 rounded-full object-cover border border-border">
+        <div class="flex flex-col">
+          <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">By Adebayo Ogunlesi</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Senior Investigative Correspondent · 7 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="flex flex-col gap-xs">
+      <img src="images/image_2.png" alt="Power substation" class="w-full aspect-video object-cover border border-border">
+      <figcaption class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">High-voltage transmission infrastructure outside Ogun State industrial zone. Photo: Vantage Photo Desk.</figcaption>
+    </figure>
+
+    <div class="flex flex-col gap-md text-body-lg text-ink-black" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;">
+      <p data-design-text-token="body-lg">OGUN STATE — Every morning at 5:30 a.m., plant engineers at three mid-sized steel fabricators along the Lagos-Ibadan corridor switch from national grid feeders to captive diesel turbines before the morning shift arrives.</p>
+      <p data-design-text-token="body-lg">Documents reviewed by Vantage News show that while bulk generation tariffs rose twice over the past eighteen months, distribution bottlenecks continue to strand contracted capacity miles from industrial estates.</p>
+    </div>
+  </main>
+
+
+
+</body></html>

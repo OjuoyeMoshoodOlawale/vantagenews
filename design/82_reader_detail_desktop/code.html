@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>82 — Reader Detail — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+    <a href="#readers" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">← Back to Readers</a>
+    <div class="flex items-center gap-sm">
+      <button type="button" class="px-md py-xs border border-primary rounded font-body text-label-md text-primary" data-design-text-token="label-md">Restrict Commenting</button>
+      <button type="button" class="px-md py-xs border border-ink-black rounded font-body text-label-md text-ink-black" data-design-text-token="label-md">Reset Password</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1040px] w-full mx-auto p-lg flex flex-col gap-lg">
+
+    <section class="bg-paper-white border border-border p-lg flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <img src="images/image_1.png" alt="Tunde Bakare" class="w-16 h-16 rounded-full object-cover border border-border">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Tunde Bakare</h1>
+            <span class="px-xs py-0.5 bg-ink-black text-paper-white font-body text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">ACTIVE · VERIFIED</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">tunde.bakare@example.ng · Lagos, Nigeria · Joined Mar 14, 2025</span>
+        </div>
+      </div>
+      <div class="text-right flex flex-col">
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">12 Saved · 8 Comments</span>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">0 moderation strikes</span>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-12 gap-lg">
+      <section class="col-span-6 bg-paper-white border border-border p-lg flex flex-col gap-sm">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Newsletter &amp; Topic Subscriptions</h2>
+        <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">• The Morning Briefing (Daily) — Active</span>
+        <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">• Abuja Policy Weekly — Active</span>
+        <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">• Sunday Longform &amp; Investigations — Active</span>
+        <span class="font-body text-caption text-on-surface-variant pt-xs" data-design-text-token="caption">Followed beats: Business, Energy &amp; Power, Investigations</span>
+      </section>
+
+      <section class="col-span-6 bg-paper-white border border-border p-lg flex flex-col gap-sm">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Recent Comment Activity</h2>
+        <div class="border-b border-border pb-xs flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">On &#34;Nigeria&#39;s Economic Outlook&#34; · Approved</span>
+          <p class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">&#34;Customs digitisation at Apapa needs to pair with night rail freight to cut demurrage.&#34;</p>
+        </div>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Last seen: Dec 21, 2026 at 14:05 WAT</span>
+      </section>
+    </div>
+
+  </main>
+
+
+
+</body></html>

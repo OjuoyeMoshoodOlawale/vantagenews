@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 — Typography and Colour System | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1440px] mx-auto bg-paper-white min-h-[1024px] border-x border-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="px-3xl py-xl border-b-2 border-ink-black flex items-end justify-between">
+      <div class="flex flex-col gap-xs">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">03 — TYPOGRAPHY &amp; COLOUR SYSTEM</span>
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Editorial Type Scale &amp; Semantic Colour Tokens</h1>
+      </div>
+      <span class="font-body text-caption text-muted-text" data-design-text-token="caption">WCAG AA Verified Contrast</span>
+    </header>
+
+    <main class="px-3xl py-2xl flex flex-col gap-2xl">
+
+      <!-- Colour System -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex items-baseline justify-between border-b border-border pb-sm">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Colour System</h2>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Selective crimson usage · Newsprint ground</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-md">
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-primary flex items-end p-sm">
+              <span class="font-body text-label-sm text-on-primary uppercase" data-design-text-token="label-sm">Primary</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Primary Red</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#B4232D</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Breaking, Active Nav</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-ink-black flex items-end p-sm">
+              <span class="font-body text-label-sm text-paper-white uppercase" data-design-text-token="label-sm">Ink</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Ink Black</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#111827</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Headlines, Body</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-paper-white border-b border-border flex items-end p-sm">
+              <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">Ground</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Paper White</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#FFFFFF</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Primary Canvas</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-off-white border-b border-border flex items-end p-sm">
+              <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">Surface</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Off-White</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#F7F7F5</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Sidebars, Opinion</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-border flex items-end p-sm">
+              <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">Rule</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Border</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#E5E7EB</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Hairline Dividers</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-muted-text flex items-end p-sm">
+              <span class="font-body text-label-sm text-paper-white uppercase" data-design-text-token="label-sm">Meta</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Muted Text</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#64748B</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Timestamps, Captions</span>
+            </div>
+          </div>
+
+          <div class="border border-border flex flex-col">
+            <div class="h-24 bg-accent-gold flex items-end p-sm">
+              <span class="font-body text-label-sm text-on-accent-gold uppercase" data-design-text-token="label-sm">Gold</span>
+            </div>
+            <div class="p-sm flex flex-col gap-xs">
+              <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Accent Gold</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#D6A84B</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Special Reports</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography Hierarchy -->
+      <section class="flex flex-col gap-lg">
+        <div class="flex items-baseline justify-between border-b border-border pb-sm">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Typography Hierarchy</h2>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Playfair Display · Source Serif 4 · Inter</span>
+        </div>
+
+        <div class="border border-border divide-y divide-border">
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Display Headline</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Playfair Display 800 · 48/54px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="font-headline text-display-lg text-ink-black" data-design-text-token="display-lg">Nigeria Accelerates Power Grid Decentralisation</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">H1 — Section Lead</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Playfair Display 700 · 36/42px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">West African Trade Corridor Opens New Rail Link</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">H2 — Feature Card</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Playfair Display 700 · 24/30px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Lagos Fintechs Expand Cross-Border Settlement</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">H3 — List &amp; Grid Headline</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Playfair Display 700 · 18/24px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Federal Universities Adopt Unified Digital Research Repository</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Article Body</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Source Serif 4 400 · 17/27px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="text-article-body text-ink-black max-w-prose" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="article-body">State commissioners and regional power operators met in Abuja on Monday to finalise transmission wheeling agreements aimed at industrial clusters.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Supporting Text</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Inter 400 · 15/22px</span>
+            </div>
+            <div class="col-span-9">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Get the stories that matter, delivered to your inbox every morning at 6:00 AM WAT.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Navigation &amp; Labels</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Inter 600/700 · 12–14px</span>
+            </div>
+            <div class="col-span-9 flex items-center gap-lg">
+              <span class="font-body text-label-md text-primary uppercase border-b-2 border-primary pb-xs" data-design-text-token="label-md">HOME</span>
+              <span class="font-body text-label-md text-ink-black uppercase pb-xs" data-design-text-token="label-md">POLITICS</span>
+              <span class="font-body text-label-md text-ink-black uppercase pb-xs" data-design-text-token="label-md">BUSINESS</span>
+              <span class="font-body text-label-sm bg-primary text-on-primary px-sm py-xs uppercase" data-design-text-token="label-sm">BREAKING</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 items-baseline p-lg gap-md">
+            <div class="col-span-3 flex flex-col gap-xs">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Captions &amp; Metadata</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Inter 400 · 12/16px</span>
+            </div>
+            <div class="col-span-9">
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">By Chidi Okafor · Lagos Bureau · Dec 21, 2026 · 6 min read</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

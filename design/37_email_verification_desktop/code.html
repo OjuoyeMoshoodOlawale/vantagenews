@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>37 — Email Verification — Desktop | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-paper-white border-b-2 border-ink-black">
+    <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-sm">
+        <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="56" height="56" fill="#111827"></rect>
+          <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+          <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+          <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-ink-black uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-primary">NEWS</span></span>
+      </a>
+      <a href="#signin" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">Sign In</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-xl py-2xl flex items-center justify-center">
+    <section class="w-full max-w-xl bg-paper-white border border-border border-t-4 border-t-primary p-2xl flex flex-col gap-lg">
+      <div class="w-12 h-12 bg-off-white border border-border flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-[24px]">mark_email_unread</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">VERIFY YOUR EMAIL</span>
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Check your inbox to activate your account</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          We sent a verification link to <span class="font-semibold text-ink-black">tunde.bakare@example.ng</span>. Click the link within 24 hours to confirm your reader account.
+        </p>
+      </div>
+
+      <!-- Success & Error State Reference -->
+      <div class="bg-off-white border border-border p-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-ink-black text-[18px]">check_circle</span>
+        <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Verification email resent. Please check your spam folder if it does not appear.</span>
+      </div>
+
+      <div class="flex items-center gap-md pt-xs">
+        <button type="button" class="h-10 px-lg bg-primary text-on-primary rounded font-body text-label-md hover:bg-on-primary-soft" data-design-text-token="label-md">Resend Verification Link</button>
+        <a href="#change-email" class="h-10 px-lg inline-flex items-center border border-border rounded font-body text-label-md text-ink-black hover:border-ink-black" data-design-text-token="label-md">Change Email Address</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary py-lg">
+    <div class="max-w-[1280px] mx-auto px-xl flex items-center justify-between text-caption text-border">
+      <span data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+      <span data-design-text-token="caption">NIGERIA. AFRICA. THE WORLD.</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

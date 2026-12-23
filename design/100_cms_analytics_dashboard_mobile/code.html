@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 — CMS Analytics Dashboard — Mobile | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[884px] overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile CMS Header -->
+  <header class="bg-ink-black text-paper-white border-b border-border px-md py-sm flex items-center justify-between">
+    <div class="flex items-center gap-xs">
+      <button type="button" aria-label="Open menu" class="min-h-[44px] min-w-[44px] flex items-center justify-center">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+      </button>
+      <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+    </div>
+    <span class="px-xs py-0.5 bg-accent-gold text-on-accent-gold rounded-sm font-body text-label-sm uppercase" data-design-text-token="label-sm">SAMPLE DATA</span>
+  </header>
+
+  <!-- Quick Analytics Tabs -->
+  <nav aria-label="Analytics Sections" class="bg-paper-white border-b border-border px-md py-xs flex items-center gap-xs overflow-x-auto whitespace-nowrap">
+    <a href="#overview" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-sm min-h-[36px] flex items-center" data-design-text-token="label-sm">Overview</a>
+    <a href="#most-read" class="px-sm py-xs text-on-surface-variant font-body text-label-sm min-h-[36px] flex items-center" data-design-text-token="label-sm">Most Read</a>
+    <a href="#geography" class="px-sm py-xs text-on-surface-variant font-body text-label-sm min-h-[36px] flex items-center" data-design-text-token="label-sm">Geography</a>
+    <a href="#sources" class="px-sm py-xs text-on-surface-variant font-body text-label-sm min-h-[36px] flex items-center" data-design-text-token="label-sm">Sources</a>
+    <a href="#subscriptions" class="px-sm py-xs text-on-surface-variant font-body text-label-sm min-h-[36px] flex items-center" data-design-text-token="label-sm">Subscriptions</a>
+  </nav>
+
+  <main class="p-md flex flex-col gap-md">
+    <section class="flex flex-col gap-xs">
+      <h1 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">Editorial Intelligence</h1>
+      <div class="flex items-center gap-xs">
+        <select aria-label="Date range" class="flex-1 px-sm py-xs border border-border rounded bg-paper-white font-body text-label-sm min-h-[44px]">
+          <option selected>Last 30 Days</option>
+          <option>Last 7 Days</option>
+          <option>Today</option>
+        </select>
+        <select aria-label="Desk filter" class="flex-1 px-sm py-xs border border-border rounded bg-paper-white font-body text-label-sm min-h-[44px]">
+          <option selected>All Desks</option>
+          <option>Politics</option>
+          <option>Business</option>
+          <option>Investigations</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 1. Overview 2x3 Compact KPIs -->
+    <section id="overview" class="grid grid-cols-2 gap-sm">
+      <div class="bg-paper-white border border-border p-sm flex flex-col gap-0.5">
+        <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PAGE VIEWS</span>
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">2.84M</span>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+14.2% (30d)</span>
+      </div>
+      <div class="bg-paper-white border border-border p-sm flex flex-col gap-0.5">
+        <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">UNIQUE VISITORS</span>
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">912.4K</span>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+9.8% (30d)</span>
+      </div>
+      <div class="bg-paper-white border border-border p-sm flex flex-col gap-0.5">
+        <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ENGAGED TIME</span>
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">4m 18s</span>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Median: 3m 42s</span>
+      </div>
+      <div class="bg-paper-white border border-border p-sm flex flex-col gap-0.5">
+        <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">COMPLETION</span>
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">64.2%</span>
+        <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Returning: 58.4%</span>
+      </div>
+      <div class="bg-paper-white border border-border border-t-2 border-t-primary p-sm flex flex-col gap-0.5 col-span-2">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">NEWSLETTER &amp; PAID SUBS</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">3.8% conv · 1.4% churn</span>
+        </div>
+        <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">142.8K / 12.4K Paid</span>
+      </div>
+    </section>
+
+    <!-- 2. Most Read Articles (Stacked Mobile Cards) -->
+    <section id="most-read" class="bg-paper-white border border-border p-md flex flex-col gap-sm">
+      <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Most Read Articles</h2>
+      <div class="divide-y divide-border flex flex-col">
+        <article class="py-sm flex items-start gap-sm">
+          <img src="images/image_1.png" alt="Lagos Economy" class="w-16 h-12 object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">#1 · 184.2K VIEWS · 74% COMP</span>
+            <h3 class="font-body text-label-md text-ink-black text-balance" data-design-text-token="label-md">Nigeria&#39;s Economic Outlook 2027: Fiscal Reform Meets Inflation</h3>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Chidi Nwosu · 5m 12s avg</span>
+          </div>
+        </article>
+        <article class="py-sm flex items-start gap-sm">
+          <img src="images/image_2.png" alt="Power Grid" class="w-16 h-12 object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">#2 · 142.9K VIEWS · 79% COMP</span>
+            <h3 class="font-body text-label-md text-ink-black text-balance" data-design-text-token="label-md">Inside the Grid: How Power Contracts Stalled Five Substations</h3>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Adebayo Ogunlesi · 6m 48s avg</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Geography & 6. Traffic Sources & 7. Devices -->
+    <section id="geography" class="bg-paper-white border border-border p-md flex flex-col gap-sm">
+      <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Top Geographies &amp; Devices</h2>
+      <div class="flex flex-col gap-xs font-body text-body-sm">
+        <div class="flex justify-between py-xs border-b border-border"><span>Lagos State, NG</span><span class="tabular-nums font-label-md">38.4%</span></div>
+        <div class="flex justify-between py-xs border-b border-border"><span>Abuja (FCT), NG</span><span class="tabular-nums font-label-md">16.2%</span></div>
+        <div class="flex justify-between py-xs border-b border-border"><span>Rivers State, NG</span><span class="tabular-nums font-label-md">9.1%</span></div>
+        <div class="flex justify-between py-xs"><span>Diaspora (UK / US / CA)</span><span class="tabular-nums font-label-md">17.2%</span></div>
+      </div>
+      <div class="grid grid-cols-3 gap-xs pt-xs border-t border-border text-center">
+        <div class="p-xs bg-off-white border border-border"><span class="font-body text-label-sm text-primary block">MOBILE</span><span class="font-headline text-headline-sm tabular-nums">74.2%</span></div>
+        <div class="p-xs bg-off-white border border-border"><span class="font-body text-label-sm text-on-surface-variant block">DESKTOP</span><span class="font-headline text-headline-sm tabular-nums">21.3%</span></div>
+        <div class="p-xs bg-off-white border border-border"><span class="font-body text-label-sm text-on-surface-variant block">TABLET</span><span class="font-headline text-headline-sm tabular-nums">4.5%</span></div>
+      </div>
+    </section>
+
+    <!-- 8. Editorial Intelligence Alert -->
+    <section id="sources" class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+      <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">HIGH CLICKS / LOW ENGAGEMENT</span>
+      <p class="font-body text-label-md text-ink-black text-balance" data-design-text-token="label-md">Fuel Queue Relief Expected Across Three States Next Week</p>
+      <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">64.2K clicks · 42s avg read · 24% completion</span>
+    </section>
+  </main>
+
+
+
+</body></html>

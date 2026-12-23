@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>70 — Create Article — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Focused Editor Top Bar -->
+  <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between gap-md">
+    <div class="flex items-center gap-md">
+      <a href="#articles" class="font-body text-label-md text-ink-black hover:text-primary flex items-center gap-xs" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>All Articles
+      </a>
+      <span class="text-border">|</span>
+      <span class="px-xs py-0.5 bg-off-white border border-border font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">NEW DRAFT</span>
+      <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Autosaved just now</span>
+    </div>
+    <div class="flex items-center gap-sm">
+      <button type="button" class="px-md py-xs border border-border rounded font-body text-label-md text-ink-black bg-paper-white" data-design-text-token="label-md">Save Draft</button>
+      <a href="#preview" class="px-md py-xs border border-ink-black rounded font-body text-label-md text-ink-black bg-paper-white" data-design-text-token="label-md">Preview</a>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Submit for Review</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] w-full mx-auto p-lg grid grid-cols-12 gap-lg">
+
+    <!-- Comfortable Writing Canvas (8 cols) -->
+    <section class="col-span-8 bg-paper-white border border-border p-xl flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <label for="art-title" class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">HEADLINE</label>
+        <input id="art-title" type="text" placeholder="Enter authoritative newspaper headline..." class="w-full border-0 border-b border-border px-0 py-xs font-headline text-display-lg text-ink-black focus:ring-0">
+      </div>
+
+      <div class="flex items-center gap-sm text-caption text-on-surface-variant">
+        <span data-design-text-token="caption">Slug:</span>
+        <input type="text" value="vantagenews.cda.com.ng/business/" aria-label="Article URL slug" class="flex-1 px-sm py-xs border border-border rounded bg-off-white font-body text-caption text-ink-black">
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="art-standfirst" class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">STANDFIRST / SUMMARY</label>
+        <textarea id="art-standfirst" rows="2" placeholder="One- or two-sentence editorial summary beneath the headline..." class="w-full border border-border rounded p-md text-body-md text-ink-black" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;"></textarea>
+      </div>
+
+      <!-- Rich Formatting Toolbar -->
+      <div class="bg-off-white border border-border px-md py-xs flex items-center gap-md">
+        <button type="button" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">H2</button>
+        <button type="button" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">H3</button>
+        <span class="text-border">|</span>
+        <button type="button" class="font-body text-label-md text-ink-black font-bold" data-design-text-token="label-md">B</button>
+        <button type="button" class="font-body text-label-md text-ink-black italic" data-design-text-token="label-md">I</button>
+        <button type="button" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Quote</button>
+        <span class="text-border">|</span>
+        <button type="button" class="font-body text-label-sm text-primary flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">add_photo_alternate</span>Insert Inline Media
+        </button>
+      </div>
+
+      <!-- Article Body -->
+      <div class="flex flex-col gap-xs">
+        <label for="art-body" class="sr-only">Article Body</label>
+        <textarea id="art-body" rows="14" placeholder="Begin reporting here. Use clear subheadings, verified attributions, and concise paragraphs..." class="w-full border-0 px-0 py-sm text-body-lg text-ink-black focus:ring-0" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;"></textarea>
+      </div>
+    </section>
+
+    <!-- Right Editorial Metadata & SEO Rail (4 cols) -->
+    <aside class="col-span-4 flex flex-col gap-md">
+
+      <!-- Classification -->
+      <div class="bg-paper-white border border-border p-md flex flex-col gap-sm">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Classification &amp; Byline</h2>
+        <div class="flex flex-col gap-xs">
+          <label for="cat" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category &amp; Subcategory</label>
+          <select id="cat" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+            <option>Business · Energy &amp; Markets</option>
+            <option>Politics · National Assembly</option>
+            <option>Investigations</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="author" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Author &amp; Co-authors</label>
+          <input id="author" type="text" value="Adebayo Ogunlesi" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="tags" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tags</label>
+          <input id="tags" type="text" placeholder="CBN, Lagos, Energy..." class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        </div>
+      </div>
+
+      <!-- Featured Media -->
+      <div class="bg-paper-white border border-border p-md flex flex-col gap-sm">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">Featured Media</h2>
+        <div class="bg-off-white border border-dashed border-border p-md text-center flex flex-col items-center gap-xs">
+          <span class="material-symbols-outlined text-muted-text text-2xl" aria-hidden="true">image</span>
+          <button type="button" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Select from Media Library or Upload</button>
+        </div>
+        <input type="text" placeholder="Image caption" aria-label="Image caption" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        <input type="text" placeholder="Photo credit (e.g. Vantage Photo Desk)" aria-label="Image credit" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        <input type="text" placeholder="Alt text for accessibility" aria-label="Alt text" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+      </div>
+
+      <!-- Editorial Flags -->
+      <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs mb-xs" data-design-text-token="headline-sm">Editorial Options</h2>
+        <label class="flex items-center gap-sm font-body text-body-sm"><input type="checkbox" class="rounded border-border text-primary">Breaking News Indicator</label>
+        <label class="flex items-center gap-sm font-body text-body-sm"><input type="checkbox" class="rounded border-border text-primary">Featured Story</label>
+        <label class="flex items-center gap-sm font-body text-body-sm"><input type="checkbox" class="rounded border-border text-primary">Editor&#39;s Pick</label>
+        <label class="flex items-center gap-sm font-body text-body-sm"><input type="checkbox" checked class="rounded border-border text-primary">Allow Reader Comments</label>
+      </div>
+
+      <!-- SEO Summary -->
+      <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-xs" data-design-text-token="headline-sm">SEO &amp; Search Preview</h2>
+        <input type="text" placeholder="SEO Title (max 60 chars)" aria-label="SEO Title" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        <textarea rows="2" placeholder="Meta description..." aria-label="Meta description" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm"></textarea>
+        <input type="text" placeholder="Focus keyword" aria-label="Focus keyword" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+      </div>
+
+    </aside>
+
+  </main>
+
+
+
+</body></html>

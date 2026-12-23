@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vantage News — Independent Journalism. Clear Perspectives.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Top Utility Bar -->
+  <div class="bg-ink-black text-paper-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-xs flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <span class="font-body text-caption text-paper-white tabular-nums" data-design-text-token="caption">Monday, December 21, 2026</span>
+        <span class="text-muted-text">|</span>
+        <span class="font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="#edition" class="font-body text-caption text-paper-white hover:text-accent-gold transition-colors duration-state-change" data-design-text-token="caption">Today&#39;s Edition</a>
+        <a href="#newsletter" class="font-body text-caption text-paper-white hover:text-accent-gold transition-colors duration-state-change" data-design-text-token="caption">Newsletter</a>
+        <div class="flex items-center gap-sm pl-sm border-l border-on-surface-variant">
+          <a href="#x" aria-label="X" class="font-body text-caption text-border hover:text-paper-white" data-design-text-token="caption">X</a>
+          <a href="#linkedin" aria-label="LinkedIn" class="font-body text-caption text-border hover:text-paper-white" data-design-text-token="caption">IN</a>
+          <a href="#youtube" aria-label="YouTube" class="font-body text-caption text-border hover:text-paper-white" data-design-text-token="caption">YT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Masthead -->
+  <header class="bg-paper-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-lg grid grid-cols-12 items-center gap-md">
+      <div class="col-span-5 flex items-center gap-md">
+        <a href="#home" class="flex items-center gap-sm">
+          <svg width="42" height="42" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="56" fill="#111827"></rect>
+            <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+            <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+          </svg>
+          <div class="flex items-baseline gap-xs">
+            <span class="font-headline text-headline-lg text-ink-black tracking-tight uppercase" data-design-text-token="headline-lg">VANTAGE</span>
+            <span class="font-headline text-headline-lg text-primary tracking-tight uppercase" data-design-text-token="headline-lg">NEWS</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-span-3 text-center">
+        <span class="font-body text-label-sm text-ink-black tracking-[0.22em] uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+      </div>
+
+      <div class="col-span-4 flex items-center justify-end gap-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search Vantage News" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-ink-black hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">search</span>
+        </button>
+        <a href="#newsletter" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-md py-sm bg-primary text-on-primary rounded font-body hover:bg-on-primary-soft transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Subscribe</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. Main Navigation -->
+    <nav aria-label="Primary sections" class="border-t border-b-2 border-ink-black bg-paper-white">
+      <div class="max-w-[1280px] mx-auto px-xl flex items-center justify-between overflow-x-auto">
+        <a href="#home" class="py-md px-sm font-body text-label-md text-primary border-b-2 border-primary -mb-[2px] uppercase whitespace-nowrap" data-design-text-token="label-md">HOME</a>
+        <a href="#news" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">NEWS</a>
+        <a href="#politics" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">POLITICS</a>
+        <a href="#business" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">BUSINESS</a>
+        <a href="#metro" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">METRO</a>
+        <a href="#sports" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">SPORTS</a>
+        <a href="#entertainment" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">ENTERTAINMENT</a>
+        <a href="#technology" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">TECHNOLOGY</a>
+        <a href="#education" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">EDUCATION</a>
+        <a href="#opinion" class="py-md px-sm font-body text-label-md text-ink-black hover:text-primary uppercase whitespace-nowrap" data-design-text-token="label-md">OPINION</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 4. Breaking News Ticker -->
+  <div class="bg-off-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-sm flex items-center gap-md">
+      <span data-component-id="badge-breaking" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs bg-primary text-on-primary rounded-sm uppercase shrink-0">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">BREAKING</span>
+      </span>
+      <p class="font-body text-body-sm font-medium text-ink-black" data-design-text-token="body-sm">
+        National Grid Output Reaches 5,400MW Following Commissioning of Two Regional Substations in Ogun and Kano
+      </p>
+      <span class="font-body text-caption text-on-surface-variant ml-auto shrink-0 tabular-nums" data-design-text-token="caption">Updated 8 mins ago</span>
+    </div>
+  </div>
+
+  <main class="max-w-[1280px] mx-auto px-xl py-xl flex flex-col gap-2xl">
+
+    <!-- 5. Main Editorial Section (12-column grid) -->
+    <section class="grid grid-cols-12 gap-lg pb-xl border-b border-border">
+      <!-- Left 7 Columns: Lead Story -->
+      <article class="col-span-7 pr-lg border-r border-border flex flex-col gap-md">
+        <div class="w-full aspect-video overflow-hidden bg-surface-variant">
+          <img src="images/image_1.png" alt="Lagos Marina financial district skyline at dawn" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="font-body text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">ECONOMY &amp; FINANCE</span>
+          <span class="text-muted-text">·</span>
+          <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">LEAD REPORT</span>
+        </div>
+        <h1 class="font-headline text-display-lg text-ink-black text-balance" data-design-text-token="display-lg">
+          Central Bank Unveils New Liquidity Framework Ahead of Q1 Fiscal Review
+        </h1>
+        <p class="text-body-lg text-on-surface-variant text-pretty" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="body-lg">
+          Institutional desks in Lagos and Abuja welcomed clearer guidance on interbank settlement corridors and export-backed credit lines designed to steady industrial borrowing costs through early 2027.
+        </p>
+        <div class="flex items-center gap-md pt-xs text-caption text-muted-text tabular-nums">
+          <span class="font-semibold text-ink-black" data-design-text-token="caption">By Adebayo Ogunleye</span>
+          <span>·</span>
+          <span data-design-text-token="caption">December 21, 2026</span>
+          <span>·</span>
+          <span data-design-text-token="caption">6 min read</span>
+        </div>
+      </article>
+
+      <!-- Right 5 Columns: Top Stories -->
+      <aside class="col-span-5 flex flex-col gap-md">
+        <div class="flex items-center justify-between pb-sm border-b-2 border-ink-black">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Top Stories</h2>
+          <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">EDITORS&#39; PICK</span>
+        </div>
+
+        <div class="divide-y divide-border flex flex-col">
+          <article class="py-md flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">POLITICS</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">24 mins ago</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Senate Committee Advances Electoral Digitisation Amendment for Second Reading
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Lawmakers cite faster collation audit trails and independent observer access across polling units.
+            </p>
+          </article>
+
+          <article class="py-md flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">METRO</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">45 mins ago</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Lagos Commuters Welcome Extended Blue Line Evening Rail Schedule
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Additional evening departures between Marina and Mile 2 ease peak-hour corridor congestion.
+            </p>
+          </article>
+
+          <article class="py-md flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">NATIONAL</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">1 hour ago</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Northern Governors Agree on Joint Agricultural Cold-Chain Logistics Fund
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              The interstate facility targets 30% reduction in post-harvest tomato and grain losses.
+            </p>
+          </article>
+
+          <article class="pt-md flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">AFRICA</span>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">2 hours ago</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              ECOWAS Trade Ministers Finalise Single Customs Transit Protocol in Accra
+            </h3>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 10a. Leaderboard Advertisement Placement -->
+    <section aria-label="Advertisement" class="bg-off-white border border-border py-md px-lg flex flex-col items-center justify-center gap-xs">
+      <span class="font-body text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">ADVERTISEMENT</span>
+      <div class="w-full max-w-[728px] h-24 bg-paper-white border border-border flex items-center justify-between px-xl">
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Meridian Commercial Bank — Corporate Trade Desk</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">728 × 90 Leaderboard Placement · West African FX &amp; Letters of Credit</span>
+        </div>
+        <span class="font-body text-label-md text-primary uppercase border border-primary px-md py-xs rounded-sm" data-design-text-token="label-md">Learn More</span>
+      </div>
+    </section>
+
+    <!-- 6. Secondary News Grid (3-column editorial layout) -->
+    <section class="flex flex-col gap-lg pb-xl border-b border-border">
+      <div class="flex items-baseline justify-between border-b-2 border-ink-black pb-sm">
+        <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Across Nigeria &amp; The World</h2>
+        <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">POLITICS · BUSINESS · METRO · NATIONAL · INTERNATIONAL</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-lg">
+        <!-- Col 1: Politics Image Card + National Text Card -->
+        <div class="flex flex-col gap-lg pr-lg border-r border-border">
+          <article class="flex flex-col gap-sm pb-lg border-b border-border">
+            <div class="w-full aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_2.png" alt="Nigerian National Assembly dome in Abuja" class="w-full h-full object-cover">
+            </div>
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">POLITICS</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">
+              2027 Budget Consultations Open With Focus on Infrastructure Completion
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Appropriations subcommittees summon federal works directors to reconcile highway contract milestones.
+            </p>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">By Fatima Bello · 3 hours ago</span>
+          </article>
+
+          <article class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">NATIONAL NEWS</span>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Hydrological Agency Issues Early Dry-Season Reservoir Management Advisory
+            </h3>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">4 hours ago</span>
+          </article>
+        </div>
+
+        <!-- Col 2: Business Image Card + International Text Card -->
+        <div class="flex flex-col gap-lg pr-lg border-r border-border">
+          <article class="flex flex-col gap-sm pb-lg border-b border-border">
+            <div class="w-full aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_3.png" alt="Container cranes at West African maritime port" class="w-full h-full object-cover">
+            </div>
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">BUSINESS</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">
+              Non-Oil Export Volume Climbs 18% as Automated Port Scanners Cut Delays
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Cocoa, cashew, and processed sesame shipments lead Q4 outbound cargo growth at Apapa and Onne.
+            </p>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">By Tunde Adeyemi · 2 hours ago</span>
+          </article>
+
+          <article class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">INTERNATIONAL</span>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Global Sovereign Bond Yields Steady Ahead of Year-End Central Bank Minutes
+            </h3>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">5 hours ago</span>
+          </article>
+        </div>
+
+        <!-- Col 3: Metro Image Card + Politics Text Card -->
+        <div class="flex flex-col gap-lg">
+          <article class="flex flex-col gap-sm pb-lg border-b border-border">
+            <div class="w-full aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_4.png" alt="Elevated Lagos commuter rail train arriving at station" class="w-full h-full object-cover">
+            </div>
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">METRO</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">
+              Abuja Light Rail Integrates Contactless Smartcard Ticketing Across 12 Stations
+            </h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Unified transit cards now connect airport express shuttles with central business district feeder buses.
+            </p>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">By Zainab Musa · 4 hours ago</span>
+          </article>
+
+          <article class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">METRO</span>
+            <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+              Port Harcourt Municipal Waterworks Completes Phase Two Trunk Replacement
+            </h3>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">6 hours ago</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 & 8. Latest News (8 cols) + Most Read & Sidebar Ad (4 cols) -->
+    <section class="grid grid-cols-12 gap-lg pb-xl border-b border-border">
+      <!-- Latest News -->
+      <div class="col-span-8 pr-lg border-r border-border flex flex-col gap-md">
+        <div class="flex items-center justify-between border-b-2 border-ink-black pb-sm">
+          <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Latest News</h2>
+          <a href="#latest" class="font-body text-label-md text-primary hover:underline uppercase flex items-center gap-xs" data-design-text-token="label-md">
+            View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="divide-y divide-border flex flex-col">
+          <article class="py-md grid grid-cols-12 gap-md items-start">
+            <div class="col-span-4 aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_5.png" alt="Nigerian software engineers collaborating in Lagos" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-8 flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">TECHNOLOGY</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">18 mins ago</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+                Yaba Hardware Incubator Launches Indigenous Solar Inverter Testing Lab
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Local clean-tech startups gain certified safety compliance testing without shipping prototypes overseas.
+              </p>
+            </div>
+          </article>
+
+          <article class="py-md grid grid-cols-12 gap-md items-start">
+            <div class="col-span-4 aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_6.png" alt="Nigerian medical researcher in clinical laboratory" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-8 flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">HEALTH</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">42 mins ago</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+                Ibadan Teaching Hospital Expands Genomic Surveillance Unit for West Africa
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                New sequencing capacity cuts regional infectious-disease diagnostic turnaround from ten days to 36 hours.
+              </p>
+            </div>
+          </article>
+
+          <article class="py-md grid grid-cols-12 gap-md items-start">
+            <div class="col-span-4 aspect-video overflow-hidden bg-surface-variant">
+              <img src="images/image_7.png" alt="Nigerian football match under stadium floodlights" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-8 flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">SPORTS</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">1 hour ago</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">
+                NPFL Mid-Season Review: Home Attendance Rises 22% Under Floodlit Scheduling
+              </h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Club administrators credit improved broadcast production and evening kickoffs across Uyo and Enugu.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 10c. In-Feed Sponsored Placement -->
+        <div class="mt-sm p-md bg-off-white border border-border flex items-center justify-between">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">SPONSORED · IN-FEED PLACEMENT</span>
+            <p class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Nigeria Sovereign Infrastructure Outlook 2027 — Download the Annual Whitepaper</p>
+          </div>
+          <span class="font-body text-label-md text-ink-black border border-ink-black px-md py-xs rounded-sm shrink-0" data-design-text-token="label-md">Read Report</span>
+        </div>
+      </div>
+
+      <!-- Most Read + Sidebar Ad -->
+      <aside class="col-span-4 flex flex-col gap-xl">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b-2 border-ink-black pb-sm">
+            <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Most Read</h2>
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">24 HOURS</span>
+          </div>
+
+          <ol class="divide-y divide-border flex flex-col">
+            <li class="py-md flex items-start gap-md">
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">01</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">ECONOMY</span>
+                <a href="#mr1" class="font-headline text-headline-sm text-ink-black hover:text-primary text-balance" data-design-text-token="headline-sm">Central Bank Unveils New Liquidity Framework Ahead of Q1 Fiscal Review</a>
+              </div>
+            </li>
+            <li class="py-md flex items-start gap-md">
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">02</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">EDUCATION</span>
+                <a href="#mr2" class="font-headline text-headline-sm text-ink-black hover:text-primary text-balance" data-design-text-token="headline-sm">Federal Universities Adopt Unified Digital Thesis &amp; Research Repository</a>
+              </div>
+            </li>
+            <li class="py-md flex items-start gap-md">
+              <span class="font-headline text-headline-md text-primary tabular-nums shrink-0" data-design-text-token="headline-md">03</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">TECHNOLOGY</span>
+                <a href="#mr3" class="font-headline text-headline-sm text-ink-black hover:text-primary text-balance" data-design-text-token="headline-sm">Fibre-Optic Backbone Expansion Connects 18 Secondary Cities</a>
+              </div>
+            </li>
+            <li class="py-md flex items-start gap-md">
+              <span class="font-headline text-headline-md text-ink-black tabular-nums shrink-0" data-design-text-token="headline-md">04</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">POLITICS</span>
+                <a href="#mr4" class="font-headline text-headline-sm text-ink-black hover:text-primary text-balance" data-design-text-token="headline-sm">Senate Committee Advances Electoral Digitisation Amendment</a>
+              </div>
+            </li>
+            <li class="pt-md flex items-start gap-md">
+              <span class="font-headline text-headline-md text-ink-black tabular-nums shrink-0" data-design-text-token="headline-md">05</span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">ENTERTAINMENT</span>
+                <a href="#mr5" class="font-headline text-headline-sm text-ink-black hover:text-primary text-balance" data-design-text-token="headline-sm">Lagos Film Guild Secures Co-Production Pact With European Distributors</a>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 10b. Sidebar Advertisement -->
+        <div class="bg-off-white border border-border p-md flex flex-col items-center gap-sm">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">ADVERTISEMENT</span>
+          <div class="w-full h-[250px] bg-paper-white border border-border p-lg flex flex-col items-center justify-center text-center gap-sm">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">300 × 250 SIDEBAR AD</span>
+            <h3 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Invest in Nigerian Treasury Bills Seamlessly</h3>
+            <p class="font-body text-caption text-muted-text" data-design-text-token="caption">SEC-licensed fixed income platform for diaspora and local investors.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 9a. Investigations & Special Reports (Dark Editorial Spotlight) -->
+    <section class="bg-ink-black text-paper-white p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between border-b border-on-surface-variant pb-md">
+        <div class="flex items-center gap-md">
+          <span class="bg-accent-gold text-on-accent-gold px-sm py-xs font-body text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">SPECIAL REPORT</span>
+          <h2 class="font-headline text-headline-lg text-paper-white" data-design-text-token="headline-lg">Investigations &amp; Special Reports</h2>
+        </div>
+        <a href="#investigations" class="font-body text-label-md text-accent-gold hover:underline uppercase" data-design-text-token="label-md">All Investigations</a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-lg">
+        <article class="flex flex-col gap-sm pr-lg border-r border-on-surface-variant">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">VANTAGE INVESTIGATES</span>
+          <h3 class="font-headline text-headline-md text-paper-white text-balance" data-design-text-token="headline-md">Inside the Six-Month Audit of Cross-Border Grain Corridors</h3>
+          <p class="font-body text-body-sm text-border text-pretty" data-design-text-token="body-sm">Field reporting across Katsina, Kebbi, and Niger reveals how informal transit levies shape urban food prices.</p>
+          <span class="font-body text-caption text-border tabular-nums" data-design-text-token="caption">12 min read · Vantage Investigative Desk</span>
+        </article>
+        <article class="flex flex-col gap-sm pr-lg border-r border-on-surface-variant">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">DATA JOURNALISM</span>
+          <h3 class="font-headline text-headline-md text-paper-white text-balance" data-design-text-token="headline-md">Mapping Nigeria&#39;s 36-State Primary Healthcare Staffing Ratios</h3>
+          <p class="font-body text-body-sm text-border text-pretty" data-design-text-token="body-sm">A five-year dataset tracks rural clinic retention and state-level medical salary reforms.</p>
+          <span class="font-body text-caption text-border tabular-nums" data-design-text-token="caption">9 min read · Data &amp; Health Desk</span>
+        </article>
+        <article class="flex flex-col gap-sm">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">ENERGY TRANSITION</span>
+          <h3 class="font-headline text-headline-md text-paper-white text-balance" data-design-text-token="headline-md">Captive Solar Microgrids: How Industrial Estates Are Leaving Diesel Behind</h3>
+          <p class="font-body text-body-sm text-border text-pretty" data-design-text-token="body-sm">Case studies from Aba, Kano, and Sagamu manufacturing zones show 40% lower daytime energy costs.</p>
+          <span class="font-body text-caption text-border tabular-nums" data-design-text-token="caption">8 min read · Energy Desk</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9b. Opinion & Editorial -->
+    <section class="flex flex-col gap-lg pb-xl border-b border-border">
+      <div class="flex items-baseline justify-between border-b-2 border-ink-black pb-sm">
+        <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Opinion &amp; Editorial</h2>
+        <a href="#opinion" class="font-body text-label-md text-primary hover:underline uppercase" data-design-text-token="label-md">All Columns</a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-lg">
+        <article class="p-lg bg-off-white border-t-2 border-accent-gold flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">EDITORIAL BOARD</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">Why Municipal Rail Must Anchor Nigeria&#39;s Urban Growth</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Connecting industrial clusters to residential belts requires predictable state-level bond financing.</p>
+          </div>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Vantage Editorial · Dec 21, 2026</span>
+        </article>
+
+        <article class="p-lg bg-off-white border-t-2 border-accent-gold flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">GUEST COLUMN</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">Rebuilding Technical Colleges for the Digital Manufacturing Era</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Apprenticeships must pair workshop craft with modern CAD and industrial automation.</p>
+          </div>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Dr. Ngozi Eze · Education Fellow</span>
+        </article>
+
+        <article class="p-lg bg-off-white border-t-2 border-accent-gold flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">PERSPECTIVE</span>
+            <h3 class="font-headline text-headline-md text-ink-black text-balance" data-design-text-token="headline-md">The Case for Transparent Sub-National Debt Reporting</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Quarterly public ledgers build citizen trust and lower borrowing spreads for state projects.</p>
+          </div>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Kolawole Balogun · Economics Desk</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9c. Special Editorial Sections Grid (Sports, Entertainment, Technology, Education, Health, Business & Economy) -->
+    <section class="grid grid-cols-3 gap-x-lg gap-y-xl pb-xl border-b border-border">
+      <!-- Sports -->
+      <div class="flex flex-col gap-md">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Sports</h2>
+          <a href="#sports" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <div class="aspect-video overflow-hidden bg-surface-variant">
+          <img src="images/image_7.png" alt="Football match under stadium floodlights" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">Super Falcons Begin Tactical Camp Ahead of Continental Qualifiers</h3>
+        <a href="#s2" class="font-body text-body-sm text-on-surface-variant hover:text-primary border-t border-border pt-sm" data-design-text-token="body-sm">Athletics Federation Announces Lagos Grand Prix Track Roster</a>
+      </div>
+
+      <!-- Entertainment -->
+      <div class="flex flex-col gap-md">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Entertainment</h2>
+          <a href="#entertainment" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <div class="aspect-video overflow-hidden bg-surface-variant">
+          <img src="images/image_8.png" alt="Nollywood cinema production crew on Lagos set" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">Nollywood Box Office Sets Q4 Record as Cinemas Expand to Secondary Cities</h3>
+        <a href="#e2" class="font-body text-body-sm text-on-surface-variant hover:text-primary border-t border-border pt-sm" data-design-text-token="body-sm">Lagos Contemporary Art Fair Draws 40,000 Visitors Over Weekend</a>
+      </div>
+
+      <!-- Technology and Innovation -->
+      <div class="flex flex-col gap-md">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Technology &amp; Innovation</h2>
+          <a href="#tech" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <div class="aspect-video overflow-hidden bg-surface-variant">
+          <img src="images/image_5.png" alt="Nigerian engineers in Lagos tech workspace" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">Fibre-Optic Backbone Expansion Connects 18 Secondary Cities to Tier-3 Data Centres</h3>
+        <a href="#t2" class="font-body text-body-sm text-on-surface-variant hover:text-primary border-t border-border pt-sm" data-design-text-token="body-sm">Agri-Tech Platforms Pilot Satellite Soil Moisture Alerts in Benue</a>
+      </div>
+
+      <!-- Education -->
+      <div class="flex flex-col gap-md pt-md border-t border-border">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Education</h2>
+          <a href="#education" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">Federal Universities Adopt Unified Digital Thesis &amp; Open Research Repository</h3>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Academic libraries across 45 institutions link peer-reviewed archives for national access.</p>
+      </div>
+
+      <!-- Health -->
+      <div class="flex flex-col gap-md pt-md border-t border-border">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Health</h2>
+          <a href="#health" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">Primary Health Insurance Enrolment Crosses 19 Million Citizens Nationwide</h3>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">State health agencies expand maternal care coverage across rural wards.</p>
+      </div>
+
+      <!-- Business and Economy -->
+      <div class="flex flex-col gap-md pt-md border-t border-border">
+        <div class="border-b-2 border-ink-black pb-xs flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Business &amp; Economy</h2>
+          <a href="#business" class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">More</a>
+        </div>
+        <h3 class="font-headline text-headline-sm text-ink-black text-balance" data-design-text-token="headline-sm">NGX All-Share Index Closes Higher on Banking &amp; Industrial Goods Gains</h3>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Cement and Tier-1 banking equities lead Monday&#39;s trading volume in Lagos.</p>
+      </div>
+    </section>
+
+    <!-- 11. Newsletter Subscription -->
+    <section id="newsletter" class="bg-off-white border border-border p-2xl grid grid-cols-12 items-center gap-xl">
+      <div class="col-span-6 flex flex-col gap-xs">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">THE MORNING BRIEFING</span>
+        <h2 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">STAY INFORMED. STAY AHEAD.</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Get the stories that matter, delivered to your inbox.</p>
+      </div>
+      <form class="col-span-6 flex items-center gap-sm">
+        <label class="sr-only" for="desktop-newsletter-email">Email address</label>
+        <input id="desktop-newsletter-email" type="email" placeholder="Enter your email address" class="flex-1 px-md py-md bg-paper-white border border-border rounded text-body-md text-ink-black placeholder:text-muted-text focus:border-ink-black focus:ring-0">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-xl py-md bg-primary text-on-primary rounded font-body hover:bg-on-primary-soft transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Subscribe</span>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary mt-xl">
+    <div class="max-w-[1280px] mx-auto px-xl py-2xl flex flex-col gap-xl">
+      <div class="grid grid-cols-12 gap-lg pb-xl border-b border-on-surface-variant">
+        <div class="col-span-5 flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="56" height="56" fill="#FFFFFF"></rect>
+              <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+              <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#111827"></path>
+              <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-paper-white tracking-tight uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-accent-gold">NEWS</span></span>
+          </div>
+          <p class="font-body text-label-sm text-accent-gold tracking-widest uppercase" data-design-text-token="label-sm">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</p>
+          <p class="font-body text-body-sm text-border max-w-sm" data-design-text-token="body-sm">Nigeria&#39;s independent digital broadsheet covering national governance, business, technology, and African affairs.</p>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-sm">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">PUBLICATION</span>
+          <a href="#about" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">About</a>
+          <a href="#contact" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Contact</a>
+          <a href="#policy" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Editorial Policy</a>
+          <a href="#advertise" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Advertise With Us</a>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-sm">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">LEGAL</span>
+          <a href="#privacy" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Terms</a>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-sm">
+          <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">FOLLOW VANTAGE</span>
+          <div class="flex items-center gap-md">
+            <a href="#x" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">X (Twitter)</a>
+            <a href="#ig" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">Instagram</a>
+            <a href="#li" class="font-body text-body-sm text-border hover:text-paper-white" data-design-text-token="body-sm">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-caption text-border">
+        <span data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+        <span data-design-text-token="caption">NIGERIA. AFRICA. THE WORLD.</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

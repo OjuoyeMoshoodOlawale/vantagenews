@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>99 — CMS Analytics Dashboard — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent CMS Sidebar -->
+  <aside data-component-id="cms-sidebar" data-component-type="navigation" class="w-64 shrink-0 bg-ink-black text-paper-white border-r border-border flex flex-col justify-between">
+    <div class="flex flex-col">
+      <div class="p-md border-b border-muted-text/30 flex items-center justify-between">
+        <a href="#dashboard" class="flex items-center gap-xs">
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="56" fill="#111827"></rect>
+            <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+            <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+        </a>
+      </div>
+
+      <nav aria-label="CMS Navigation" class="p-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          <a href="#dashboard" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md flex items-center gap-sm" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">dashboard</span>Dashboard
+          </a>
+          <a href="#analytics" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-md flex items-center gap-sm" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">monitoring</span>Editorial Analytics
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Editorial</span>
+          <a href="#articles" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">All Articles</a>
+          <a href="#review" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md flex items-center justify-between" data-design-text-token="label-md">
+            <span>Pending Review</span><span class="px-xs bg-accent-gold text-on-accent-gold rounded-sm text-label-sm tabular-nums">7</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Audience &amp; Revenue</span>
+          <a href="#readers" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Readers &amp; Members</a>
+          <a href="#subscribers" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Newsletters</a>
+          <a href="#ads" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Advertisements</a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Administration</span>
+          <a href="#users" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Users &amp; Roles</a>
+          <a href="#logs" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Activity Logs</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-muted-text/30 flex items-center gap-sm">
+      <span class="w-2 h-2 rounded-full bg-accent-gold shrink-0"></span>
+      <span class="font-body text-caption text-border" data-design-text-token="caption">Analytics Engine · Live</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Admin Bar -->
+    <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-label-md">
+        <span class="text-on-surface-variant" data-design-text-token="label-md">CMS</span>
+        <span class="text-muted-text">/</span>
+        <span class="text-ink-black" data-design-text-token="label-md">Editorial Intelligence &amp; Analytics</span>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <span class="px-xs py-0.5 bg-accent-gold text-on-accent-gold rounded-sm font-body text-label-sm uppercase" data-design-text-token="label-sm">SAMPLE DATA</span>
+        <div class="flex items-center gap-sm pl-sm border-l border-border">
+          <img src="images/image_1.png" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Chidi Nwosu</span>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Editor-in-Chief</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-lg flex flex-col gap-lg">
+
+      <!-- Page Header + Filters -->
+      <section class="flex flex-wrap items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Editorial Intelligence &amp; Audience Analytics</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dec 1 – Dec 21, 2026 · Illustrative newsroom telemetry across public web, newsletters, and reader accounts.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <select aria-label="Date range" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-label-md text-ink-black">
+            <option selected>Last 30 Days</option>
+            <option>Last 7 Days</option>
+            <option>Today (WAT)</option>
+            <option>Quarter to Date</option>
+          </select>
+          <select aria-label="Desk filter" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-label-md text-ink-black">
+            <option selected>All Desks</option>
+            <option>Politics</option>
+            <option>Business</option>
+            <option>Investigations</option>
+            <option>Metro</option>
+            <option>Technology</option>
+          </select>
+          <button type="button" class="px-md py-xs border border-ink-black bg-paper-white text-ink-black rounded font-body text-label-md flex items-center gap-xs" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">download</span>Export CSV
+          </button>
+        </div>
+      </section>
+
+      <!-- 1. OVERVIEW: 6 KPI Cards -->
+      <section aria-label="Overview Metrics" class="grid grid-cols-6 gap-md">
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PAGE VIEWS</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">2.84M</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+14.2% vs prior 30d</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">UNIQUE VISITORS</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">912.4K</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+9.8% vs prior 30d</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ENGAGED READ TIME</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">4m 18s</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+22s avg active time</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">COMPLETION RATE</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">64.2%</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">90% scroll threshold</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">RETURNING VISITORS</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">58.4%</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">3.4 visits / reader</span>
+        </div>
+        <div class="bg-paper-white border border-border border-t-2 border-t-primary p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">NEWSLETTER SUBS</span>
+          <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">142.8K</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+4,280 net (30d)</span>
+        </div>
+      </section>
+
+      <!-- 2. MOST READ ARTICLES + 4. READER ENGAGEMENT -->
+      <div class="grid grid-cols-12 gap-lg">
+        <!-- Most Read Articles (8 cols) -->
+        <section class="col-span-8 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Most Read Articles</h2>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Ranked by verified unique page views and active reading completion</span>
+            </div>
+            <span class="px-xs py-0.5 bg-off-white border border-border font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">TOP 5 STORIES</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-off-white border-b border-border font-body text-label-sm text-on-surface-variant uppercase">
+                  <th class="p-sm">#</th>
+                  <th class="p-sm">Article</th>
+                  <th class="p-sm">Author</th>
+                  <th class="p-sm text-right">Views</th>
+                  <th class="p-sm text-right">Avg Time</th>
+                  <th class="p-sm text-right">Completion</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border font-body text-body-sm">
+                <tr>
+                  <td class="p-sm font-label-md text-primary tabular-nums">01</td>
+                  <td class="p-sm">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_2.png" alt="Lagos Economy" class="w-12 h-8 object-cover border border-border shrink-0">
+                      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Nigeria&#39;s Economic Outlook 2027: Fiscal Reform Meets Inflation</span>
+                    </div>
+                  </td>
+                  <td class="p-sm text-on-surface-variant">Chidi Nwosu</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">184,210</td>
+                  <td class="p-sm text-right tabular-nums text-on-surface-variant">5m 12s</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">74%</td>
+                </tr>
+                <tr>
+                  <td class="p-sm font-label-md text-primary tabular-nums">02</td>
+                  <td class="p-sm">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_3.png" alt="Power Grid" class="w-12 h-8 object-cover border border-border shrink-0">
+                      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Inside the Grid: How Power Contracts Stalled Five Substations</span>
+                    </div>
+                  </td>
+                  <td class="p-sm text-on-surface-variant">Adebayo Ogunlesi</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">142,890</td>
+                  <td class="p-sm text-right tabular-nums text-on-surface-variant">6m 48s</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">79%</td>
+                </tr>
+                <tr>
+                  <td class="p-sm font-label-md text-on-surface-variant tabular-nums">03</td>
+                  <td class="p-sm">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_4.png" alt="Abuja Assembly" class="w-12 h-8 object-cover border border-border shrink-0">
+                      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Senate Tax Reform Debate Enters Crucial Committee Vote</span>
+                    </div>
+                  </td>
+                  <td class="p-sm text-on-surface-variant">Fatima Yusuf</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">119,440</td>
+                  <td class="p-sm text-right tabular-nums text-on-surface-variant">4m 05s</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">62%</td>
+                </tr>
+                <tr>
+                  <td class="p-sm font-label-md text-on-surface-variant tabular-nums">04</td>
+                  <td class="p-sm">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_5.png" alt="Apapa Port" class="w-12 h-8 object-cover border border-border shrink-0">
+                      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Apapa Port Automation Cuts Container Clearance Delays by 38%</span>
+                    </div>
+                  </td>
+                  <td class="p-sm text-on-surface-variant">Ngozi Eze</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">96,310</td>
+                  <td class="p-sm text-right tabular-nums text-on-surface-variant">3m 54s</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">68%</td>
+                </tr>
+                <tr>
+                  <td class="p-sm font-label-md text-on-surface-variant tabular-nums">05</td>
+                  <td class="p-sm">
+                    <div class="flex items-center gap-sm">
+                      <img src="images/image_6.png" alt="Yaba Hub" class="w-12 h-8 object-cover border border-border shrink-0">
+                      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Yaba Fintech Founders Pivot Toward Cross-Border Trade Rails</span>
+                    </div>
+                  </td>
+                  <td class="p-sm text-on-surface-variant">Tunde Bakare</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">81,720</td>
+                  <td class="p-sm text-right tabular-nums text-on-surface-variant">4m 29s</td>
+                  <td class="p-sm text-right tabular-nums text-ink-black">66%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Reader Engagement & Scroll Depth (4 cols) -->
+        <section class="col-span-4 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Reader Engagement</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Reading duration &amp; article scroll depth funnel</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">AVG READ TIME</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">4m 18s</span>
+            </div>
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">MEDIAN READ TIME</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">3m 42s</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Scroll Depth Milestones</span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>25% Scroll</span><span class="tabular-nums font-label-md">91.4%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-ink-black" style="width:91.4%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>50% Scroll</span><span class="tabular-nums font-label-md">76.8%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-ink-black" style="width:76.8%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>75% Scroll</span><span class="tabular-nums font-label-md">61.5%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-accent-gold" style="width:61.5%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>90% Scroll (Completed)</span><span class="tabular-nums font-label-md text-primary">48.2%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-primary" style="width:48.2%"></div></div>
+            </div>
+          </div>
+
+          <div class="p-sm bg-off-white border border-border flex items-center justify-between">
+            <span class="font-body text-label-sm text-ink-black" data-design-text-token="label-sm">Long-form Investigations Completion</span>
+            <span class="font-headline text-headline-sm text-primary tabular-nums" data-design-text-token="headline-sm">74.6%</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. MOST CLICKED ARTICLES BY PLACEMENT -->
+      <section class="bg-paper-white border border-border p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md border-b border-border pb-sm">
+          <div>
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Most Clicked Articles by Placement</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Click-through performance across editorial surfaces</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <button type="button" class="px-sm py-xs bg-ink-black text-paper-white rounded font-body text-label-sm" data-design-text-token="label-sm">All Placements</button>
+            <button type="button" class="px-sm py-xs border border-border rounded font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Homepage Lead</button>
+            <button type="button" class="px-sm py-xs border border-border rounded font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category</button>
+            <button type="button" class="px-sm py-xs border border-border rounded font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Trending</button>
+            <button type="button" class="px-sm py-xs border border-border rounded font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Related</button>
+            <button type="button" class="px-sm py-xs border border-border rounded font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Newsletter</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-md">
+          <div class="p-md bg-off-white border border-border flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">HOMEPAGE LEAD</span>
+            <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">11.8% CTR</span>
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Nigeria&#39;s Economic Outlook 2027</span>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">94,120 clicks</span>
+          </div>
+          <div class="p-md bg-off-white border border-border flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CATEGORY FRONT</span>
+            <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">7.4% CTR</span>
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Senate Tax Reform Debate</span>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">52,840 clicks</span>
+          </div>
+          <div class="p-md bg-off-white border border-border flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">TRENDING RAIL</span>
+            <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">9.2% CTR</span>
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Inside the Grid: Power Contracts</span>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">68,310 clicks</span>
+          </div>
+          <div class="p-md bg-off-white border border-border flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">RELATED ARTICLES</span>
+            <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">5.9% CTR</span>
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Apapa Port Automation Report</span>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">31,450 clicks</span>
+          </div>
+          <div class="p-md bg-off-white border border-border flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">NEWSLETTER</span>
+            <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">14.6% CTR</span>
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Morning Briefing: CBN Rate Hold</span>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">20,840 clicks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AUDIENCE GEOGRAPHY + 6. TRAFFIC SOURCES + 7. DEVICE ANALYTICS -->
+      <div class="grid grid-cols-12 gap-lg">
+        <!-- Audience Geography (5 cols) -->
+        <section class="col-span-5 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Audience Geography</h2>
+            <div class="flex items-center gap-xs">
+              <button type="button" onclick="setGeoTab(&#39;states&#39;)" id="btn-states" class="px-xs py-0.5 bg-ink-black text-paper-white rounded-sm font-body text-label-sm">NG States</button>
+              <button type="button" onclick="setGeoTab(&#39;countries&#39;)" id="btn-countries" class="px-xs py-0.5 border border-border text-on-surface-variant rounded-sm font-body text-label-sm">Countries</button>
+              <button type="button" onclick="setGeoTab(&#39;cities&#39;)" id="btn-cities" class="px-xs py-0.5 border border-border text-on-surface-variant rounded-sm font-body text-label-sm">Cities</button>
+            </div>
+          </div>
+
+          <!-- Interactive Nigeria & Diaspora Regional Map Visualization -->
+          <div class="bg-off-white border border-border p-md flex items-center justify-between gap-md">
+            <svg viewBox="0 0 240 190" class="w-48 h-36 shrink-0" role="img" aria-label="Interactive Nigeria readership intensity map">
+              <!-- Stylized Nigeria Map Silhouette -->
+              <path d="M35,55 L75,25 L145,20 L205,40 L215,95 L180,145 L135,165 L95,155 L50,145 L25,110 Z" fill="#FFFFFF" stroke="#111827" stroke-width="2"></path>
+              <!-- Kano / North -->
+              <circle cx="130" cy="48" r="10" fill="#D6A84B" opacity="0.85"></circle>
+              <text x="130" y="51" text-anchor="middle" font-size="7" fill="#111827" font-family="Inter, sans-serif">KN</text>
+              <!-- Abuja FCT -->
+              <circle cx="118" cy="92" r="14" fill="#B4232D" opacity="0.85"></circle>
+              <text x="118" y="95" text-anchor="middle" font-size="7" fill="#FFFFFF" font-family="Inter, sans-serif">FCT</text>
+              <!-- Lagos -->
+              <circle cx="48" cy="132" r="19" fill="#B4232D"></circle>
+              <text x="48" y="135" text-anchor="middle" font-size="8" fill="#FFFFFF" font-family="Inter, sans-serif">LOS</text>
+              <!-- Ibadan / Oyo -->
+              <circle cx="66" cy="116" r="9" fill="#111827" opacity="0.85"></circle>
+              <!-- Port Harcourt / Rivers -->
+              <circle cx="128" cy="148" r="11" fill="#111827" opacity="0.85"></circle>
+              <text x="128" y="151" text-anchor="middle" font-size="7" fill="#FFFFFF" font-family="Inter, sans-serif">PH</text>
+            </svg>
+            <div class="flex flex-col gap-xs flex-1">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">PRIMARY HUB: LAGOS</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">38.4%</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Nigeria accounts for 78.6% of total readership; 21.4% global diaspora.</span>
+            </div>
+          </div>
+
+          <div id="geo-list" class="flex flex-col gap-xs font-body text-body-sm">
+            <div class="flex items-center justify-between py-xs border-b border-border"><span>Lagos State</span><span class="tabular-nums font-label-md">38.4% (350.3K)</span></div>
+            <div class="flex items-center justify-between py-xs border-b border-border"><span>Abuja (FCT)</span><span class="tabular-nums font-label-md">16.2% (147.8K)</span></div>
+            <div class="flex items-center justify-between py-xs border-b border-border"><span>Rivers State</span><span class="tabular-nums font-label-md">9.1% (83.0K)</span></div>
+            <div class="flex items-center justify-between py-xs border-b border-border"><span>Oyo State</span><span class="tabular-nums font-label-md">6.8% (62.0K)</span></div>
+            <div class="flex items-center justify-between py-xs"><span>Kano State</span><span class="tabular-nums font-label-md">5.4% (49.3K)</span></div>
+          </div>
+        </section>
+
+        <!-- Traffic Sources (4 cols) -->
+        <section class="col-span-4 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Traffic Sources</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Acquisition channels including WhatsApp dark-social attribution</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>Google Search &amp; Discover</span><span class="tabular-nums font-label-md">34.2%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-ink-black" style="width:34.2%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>Direct / Bookmarks</span><span class="tabular-nums font-label-md">28.5%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-ink-black" style="width:28.5%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>Social Media (X, LinkedIn, IG)</span><span class="tabular-nums font-label-md">14.8%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-accent-gold" style="width:14.8%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>WhatsApp Referrals (UTM/Ref)</span><span class="tabular-nums font-label-md text-primary">11.6%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-primary" style="width:11.6%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>Newsletters</span><span class="tabular-nums font-label-md">7.4%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-on-surface-variant" style="width:7.4%"></div></div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex justify-between font-body text-body-sm"><span>External Websites</span><span class="tabular-nums font-label-md">3.5%</span></div>
+              <div class="w-full h-2 bg-off-white border border-border"><div class="h-full bg-muted-text" style="width:3.5%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Device Analytics (3 cols) -->
+        <section class="col-span-3 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Device Analytics</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Readership by form factor</span>
+          </div>
+
+          <div class="flex flex-col gap-md flex-1 justify-center">
+            <div class="p-md bg-off-white border border-border flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="material-symbols-outlined text-primary text-xl shrink-0" aria-hidden="true">smartphone</span>
+                <div class="min-w-0">
+                  <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Mobile</span>
+                  <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Android 58% · iOS 16%</span>
+                </div>
+              </div>
+              <span class="font-headline text-headline-sm text-ink-black tabular-nums shrink-0" data-design-text-token="headline-sm">74.2%</span>
+            </div>
+
+            <div class="p-md bg-off-white border border-border flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="material-symbols-outlined text-ink-black text-xl shrink-0" aria-hidden="true">desktop_windows</span>
+                <div class="min-w-0">
+                  <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Desktop</span>
+                  <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Longest avg read (5m 40s)</span>
+                </div>
+              </div>
+              <span class="font-headline text-headline-sm text-ink-black tabular-nums shrink-0" data-design-text-token="headline-sm">21.3%</span>
+            </div>
+
+            <div class="p-md bg-off-white border border-border flex items-center justify-between gap-xs">
+              <div class="flex items-center gap-sm min-w-0">
+                <span class="material-symbols-outlined text-on-surface-variant text-xl shrink-0" aria-hidden="true">tablet_mac</span>
+                <div class="min-w-0">
+                  <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Tablet</span>
+                  <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Weekend edition peak</span>
+                </div>
+              </div>
+              <span class="font-headline text-headline-sm text-ink-black tabular-nums shrink-0" data-design-text-token="headline-sm">4.5%</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 8. EDITORIAL INTELLIGENCE + 9. SUBSCRIPTION ANALYTICS -->
+      <div class="grid grid-cols-12 gap-lg">
+        <!-- Editorial Intelligence (8 cols) -->
+        <section class="col-span-8 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Editorial Intelligence</h2>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Desk &amp; author performance plus high-click / low-engagement diagnostics</span>
+            </div>
+            <span class="px-xs py-0.5 bg-primary/10 text-primary border border-primary/30 font-body text-label-sm uppercase" data-design-text-token="label-sm">ACTIONABLE INSIGHTS</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md">
+            <!-- Category Performance -->
+            <div class="border border-border p-md flex flex-col gap-xs">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Category Performance (Views / Avg Time)</span>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Business &amp; Markets</span><span class="tabular-nums font-label-md">742K · 4m 55s</span></div>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Politics &amp; Policy</span><span class="tabular-nums font-label-md">688K · 4m 10s</span></div>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Investigations</span><span class="tabular-nums font-label-md text-primary">412K · 6m 48s</span></div>
+              <div class="flex justify-between py-xs font-body text-body-sm"><span>Metro &amp; Infrastructure</span><span class="tabular-nums font-label-md">364K · 3m 28s</span></div>
+            </div>
+
+            <!-- Author Performance -->
+            <div class="border border-border p-md flex flex-col gap-xs">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Top Author Performance (30d)</span>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Chidi Nwosu (14 stories)</span><span class="tabular-nums font-label-md">418K · 71% comp</span></div>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Adebayo Ogunlesi (6 stories)</span><span class="tabular-nums font-label-md">329K · 78% comp</span></div>
+              <div class="flex justify-between py-xs border-b border-border font-body text-body-sm"><span>Fatima Yusuf (18 stories)</span><span class="tabular-nums font-label-md">294K · 64% comp</span></div>
+              <div class="flex justify-between py-xs font-body text-body-sm"><span>Ngozi Eze (16 stories)</span><span class="tabular-nums font-label-md">251K · 66% comp</span></div>
+            </div>
+          </div>
+
+          <!-- High Clicks / Low Engagement Warning Table -->
+          <div class="border border-primary/40 bg-primary-soft/30 p-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">High Clicks / Low Engagement Alert (Bounce &gt; 65%)</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Review headline-to-lead alignment</span>
+            </div>
+            <div class="divide-y divide-border font-body text-body-sm bg-paper-white border border-border px-sm">
+              <div class="py-xs flex items-center justify-between gap-md">
+                <span class="text-ink-black">Fuel Queue Relief Expected Across Three States Next Week</span>
+                <span class="tabular-nums text-on-surface-variant shrink-0">64.2K clicks · <strong class="text-primary">42s avg</strong> · 24% comp</span>
+              </div>
+              <div class="py-xs flex items-center justify-between gap-md">
+                <span class="text-ink-black">Super Eagles Squad List Sparks Midfield Selection Debate</span>
+                <span class="tabular-nums text-on-surface-variant shrink-0">51.8K clicks · <strong class="text-primary">51s avg</strong> · 29% comp</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. SUBSCRIPTION ANALYTICS (4 cols) -->
+        <section class="col-span-4 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Subscription Analytics</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Newsletter growth, paid memberships &amp; retention</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PAID SUBSCRIBERS</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">12,450</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+640 this month</span>
+            </div>
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">CONVERSION RATE</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">3.8%</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Reader → Paid</span>
+            </div>
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">NEWSLETTER GROWTH</span>
+              <span class="font-headline text-headline-md text-ink-black tabular-nums" data-design-text-token="headline-md">+3.1%</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">4,280 net new</span>
+            </div>
+            <div class="p-sm bg-off-white border border-border flex flex-col gap-0.5">
+              <span class="font-body text-label-sm text-on-surface-variant uppercase truncate" data-design-text-token="label-sm">CANCELLATIONS</span>
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">1.4%</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">174 churned (30d)</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-xs border-t border-border font-body text-body-sm">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Newsletter Open &amp; Click Rates</span>
+            <div class="flex justify-between py-xs border-b border-border"><span>Morning Briefing (Daily)</span><span class="tabular-nums font-label-md">44.2% open · 14.6% CTR</span></div>
+            <div class="flex justify-between py-xs border-b border-border"><span>Investigations Dispatch</span><span class="tabular-nums font-label-md">52.8% open · 18.1% CTR</span></div>
+            <div class="flex justify-between py-xs"><span>Business &amp; Markets Weekly</span><span class="tabular-nums font-label-md">41.0% open · 11.9% CTR</span></div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const geoData = {
+      states: [
+        ['Lagos State', '38.4% (350.3K)'],
+        ['Abuja (FCT)', '16.2% (147.8K)'],
+        ['Rivers State', '9.1% (83.0K)'],
+        ['Oyo State', '6.8% (62.0K)'],
+        ['Kano State', '5.4% (49.3K)']
+      ],
+      countries: [
+        ['Nigeria', '78.6% (717.1K)'],
+        ['United Kingdom', '8.2% (74.8K)'],
+        ['United States', '6.1% (55.7K)'],
+        ['Canada', '2.9% (26.5K)'],
+        ['Ghana & South Africa', '4.2% (38.3K)']
+      ],
+      cities: [
+        ['Lagos', '36.9% (336.7K)'],
+        ['Abuja', '15.8% (144.2K)'],
+        ['Port Harcourt', '8.4% (76.6K)'],
+        ['London', '5.1% (46.5K)'],
+        ['Ibadan', '4.9% (44.7K)']
+      ]
+    };
+    function setGeoTab(tab) {
+      ['states', 'countries', 'cities'].forEach(t => {
+        const b = document.getElementById('btn-' + t);
+        if (t === tab) {
+          b.className = 'px-xs py-0.5 bg-ink-black text-paper-white rounded-sm font-body text-label-sm';
+        } else {
+          b.className = 'px-xs py-0.5 border border-border text-on-surface-variant rounded-sm font-body text-label-sm';
+        }
+      });
+      const list = document.getElementById('geo-list');
+      list.innerHTML = geoData[tab].map(([name, val], i) =>
+        `<div class="flex items-center justify-between py-xs ${i < 4 ? 'border-b border-border' : ''}"><span>${name}</span><span class="tabular-nums font-label-md">${val}</span></div>`
+      ).join('');
+    }
+  </script>
+
+
+
+</body></html>

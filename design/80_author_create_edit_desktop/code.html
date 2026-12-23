@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>80 — Author Create &amp; Edit — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+    <a href="#authors" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">← Back to Authors</a>
+    <div class="flex items-center gap-sm">
+      <button type="button" class="px-md py-xs border border-primary rounded font-body text-label-md text-primary" data-design-text-token="label-md">Deactivate Author</button>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Save Author Profile</button>
+    </div>
+  </header>
+
+  <main class="max-w-[960px] w-full mx-auto p-lg flex flex-col gap-lg">
+
+    <section class="bg-paper-white border border-border p-lg flex items-center gap-lg">
+      <img src="images/image_1.png" alt="Adebayo Ogunlesi" class="w-20 h-20 rounded-full object-cover border border-border shrink-0">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Edit Author: Adebayo Ogunlesi</h1>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Staff Journalist · 142 Published Stories</span>
+      </div>
+    </section>
+
+    <form class="bg-paper-white border border-border p-lg grid grid-cols-12 gap-md">
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-name" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Full Name</label>
+        <input id="au-name" type="text" value="Adebayo Ogunlesi" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+      </div>
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-email" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Newsroom Email</label>
+        <input id="au-email" type="email" value="adebayo.ogunlesi@vantagenews.cda.com.ng" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+      </div>
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-title" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Professional Title</label>
+        <input id="au-title" type="text" value="Senior Investigative Correspondent" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+      </div>
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-role" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Contributor Type</label>
+        <select id="au-role" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+          <option>Staff Journalist</option>
+          <option>Senior Editor</option>
+          <option>Guest Columnist</option>
+        </select>
+      </div>
+      <div class="col-span-12 flex flex-col gap-xs">
+        <label for="au-bio" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Editorial Biography</label>
+        <textarea id="au-bio" rows="3" class="w-full px-md py-xs border border-border rounded font-body text-body-md">Adebayo Ogunlesi covers Nigeria&#39;s power sector, industrial infrastructure, and public procurement for Vantage News.</textarea>
+      </div>
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-beats" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Areas of Expertise</label>
+        <input id="au-beats" type="text" value="Energy, Infrastructure, Investigations" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+      </div>
+      <div class="col-span-6 flex flex-col gap-xs">
+        <label for="au-social" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">X / LinkedIn Handle</label>
+        <input id="au-social" type="text" value="@adebayo_vantage" class="w-full px-md py-xs border border-border rounded font-body text-body-md">
+      </div>
+      <div class="col-span-12 pt-xs border-t border-border flex items-center justify-between">
+        <label class="flex items-center gap-sm font-body text-body-sm">
+          <input type="checkbox" checked class="rounded border-border text-primary">Show public author profile page on vantagenews.cda.com.ng
+        </label>
+      </div>
+    </form>
+
+  </main>
+
+
+
+</body></html>

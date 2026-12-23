@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 — Logo Variations | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1440px] mx-auto bg-paper-white min-h-[1024px] border-x border-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="px-3xl py-xl border-b-2 border-ink-black flex items-end justify-between">
+      <div class="flex flex-col gap-xs">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">02 — LOGO VARIATIONS · BRAND MARK SYSTEM</span>
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Vantage News Wordmark &amp; Monogram Suite</h1>
+      </div>
+      <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Clear space = 1× height of the V-Crest</span>
+    </header>
+
+    <main class="px-3xl py-2xl flex flex-col gap-2xl">
+
+      <!-- Row 1: Primary & Dark Masthead -->
+      <section class="grid grid-cols-2 gap-lg">
+        <div class="border border-border p-2xl bg-paper-white flex flex-col justify-between gap-xl">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">01 / PRIMARY MASTHEAD (LIGHT)</span>
+            <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Default Desktop Header</span>
+          </div>
+          <div class="py-lg flex flex-col items-start gap-sm">
+            <div class="flex items-center gap-md">
+              <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <div class="flex items-baseline gap-sm">
+                <span class="font-headline text-headline-lg text-ink-black tracking-tight uppercase" data-design-text-token="headline-lg">VANTAGE</span>
+                <span class="font-headline text-headline-lg text-primary tracking-tight uppercase" data-design-text-token="headline-lg">NEWS</span>
+              </div>
+            </div>
+            <span class="font-body text-label-sm text-muted-text tracking-widest uppercase" data-design-text-token="label-sm">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</span>
+          </div>
+        </div>
+
+        <div class="border border-ink-black p-2xl bg-ink-black flex flex-col justify-between gap-xl">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-paper-white uppercase" data-design-text-token="label-sm">02 / REVERSED MASTHEAD (DARK)</span>
+            <span class="font-body text-caption text-border" data-design-text-token="caption">Footer &amp; Special Editions</span>
+          </div>
+          <div class="py-lg flex flex-col items-start gap-sm">
+            <div class="flex items-center gap-md">
+              <svg width="48" height="48" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#FFFFFF"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#111827"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <div class="flex items-baseline gap-sm">
+                <span class="font-headline text-headline-lg text-paper-white tracking-tight uppercase" data-design-text-token="headline-lg">VANTAGE</span>
+                <span class="font-headline text-headline-lg text-accent-gold tracking-tight uppercase" data-design-text-token="headline-lg">NEWS</span>
+              </div>
+            </div>
+            <span class="font-body text-label-sm text-border tracking-widest uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2: Monochrome Black & White Variations -->
+      <section class="grid grid-cols-2 gap-lg">
+        <div class="border border-border p-2xl bg-off-white flex flex-col justify-between gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">03 / MONOCHROME INK BLACK</span>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Print &amp; Single-Ink Applications</span>
+          </div>
+          <div class="py-md flex items-center gap-md">
+            <svg width="40" height="40" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="56" height="56" fill="#111827"></rect>
+              <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            </svg>
+            <span class="font-headline text-headline-lg text-ink-black tracking-tight uppercase" data-design-text-token="headline-lg">VANTAGE NEWS</span>
+          </div>
+        </div>
+
+        <div class="border border-ink-black p-2xl bg-ink-black flex flex-col justify-between gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-paper-white uppercase" data-design-text-token="label-sm">04 / MONOCHROME PAPER WHITE</span>
+            <span class="font-body text-caption text-border" data-design-text-token="caption">Watermarks &amp; Press Passes</span>
+          </div>
+          <div class="py-md flex items-center gap-md">
+            <svg width="40" height="40" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="56" height="56" fill="#FFFFFF"></rect>
+              <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#111827"></path>
+            </svg>
+            <span class="font-headline text-headline-lg text-paper-white tracking-tight uppercase" data-design-text-token="headline-lg">VANTAGE NEWS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 3: Compact Mobile & Favicon Concepts -->
+      <section class="grid grid-cols-12 gap-lg">
+        <div class="col-span-6 border border-border p-xl bg-paper-white flex flex-col justify-between gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">05 / COMPACT MOBILE HEADER LOCKUP</span>
+            <span class="font-body text-caption text-muted-text" data-design-text-token="caption">360px – 768px Viewports</span>
+          </div>
+          <div class="flex items-center justify-between px-md py-md border border-border bg-paper-white">
+            <div class="flex items-center gap-sm">
+              <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-ink-black tracking-tight uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-primary">NEWS</span></span>
+            </div>
+            <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">NG EDITION</span>
+          </div>
+        </div>
+
+        <div class="col-span-6 border border-border p-xl bg-paper-white flex flex-col justify-between gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">06 / FAVICON &amp; APP ICON SCALE</span>
+            <span class="font-body text-caption text-muted-text" data-design-text-token="caption">64px · 32px · 16px</span>
+          </div>
+          <div class="flex items-end gap-xl">
+            <div class="flex flex-col items-center gap-xs">
+              <svg width="64" height="64" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">64 × 64</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs">
+              <svg width="32" height="32" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">32 × 32</span>
+            </div>
+            <div class="flex flex-col items-center gap-xs">
+              <svg width="16" height="16" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">16 × 16</span>
+            </div>
+            <div class="flex items-center gap-sm px-md py-sm border border-border bg-off-white rounded-md">
+              <svg width="16" height="16" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="56" height="56" fill="#111827"></rect>
+                <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+                <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+              </svg>
+              <span class="font-body text-caption text-ink-black" data-design-text-token="caption">Vantage News — Nigeria</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

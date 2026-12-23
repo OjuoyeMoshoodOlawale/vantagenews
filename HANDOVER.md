@@ -1,8 +1,8 @@
 # Handover: front end
 
 ## The design
-`stitch_vantage_news_brand_homepage.zip` holds 100 screens (each with `code.html` and `screen.png`), `vantage_news_design_system.md` and the phase 6.1-6.4 specs. It is not in this public repo.
-Unzip it into `design/` (ignored by git). Read a screen's `screen.png` and `code.html` before building it.
+The full Stitch export is in `design/`: 100 screens (each with `code.html` and `screen.png`), `vantage_news_design_system.md` and the phase 6.1-6.4 specs.
+Read a screen's `screen.png` and `code.html` before building it.
 
 ## What matches it today
 | Screens | State |

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>76 — Media Upload &amp; Detail — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+    <a href="#media" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">← Back to Media Library</a>
+    <div class="flex items-center gap-sm">
+      <button type="button" class="px-md py-xs border border-border rounded font-body text-label-md text-ink-black" data-design-text-token="label-md">Replace File</button>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Save Metadata</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1200px] w-full mx-auto p-lg flex flex-col gap-lg">
+
+    <!-- Drag & Drop Upload Strip -->
+    <section class="bg-paper-white border-2 border-dashed border-border p-lg text-center flex flex-col items-center gap-xs">
+      <span class="material-symbols-outlined text-primary text-3xl" aria-hidden="true">cloud_upload</span>
+      <h1 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Drag &amp; drop editorial photos or documents here</h1>
+      <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">JPG, PNG, WEBP, or PDF up to 25 MB · Automatic IPTC/EXIF credit extraction</span>
+    </section>
+
+    <!-- Selected Media Inspector (12-col split) -->
+    <section class="bg-paper-white border border-border p-lg grid grid-cols-12 gap-lg">
+      <div class="col-span-7 flex flex-col gap-sm">
+        <img src="images/image_1.png" alt="Lagos Marina" class="w-full aspect-video object-cover border border-border">
+        <div class="flex items-center justify-between font-body text-caption text-on-surface-variant">
+          <span data-design-text-token="caption">File: lead_lagos_economy.jpg · 1920 × 1080 px · 1.4 MB</span>
+          <span data-design-text-token="caption">Uploaded Dec 21, 2026 by Ngozi Eze</span>
+        </div>
+      </div>
+
+      <div class="col-span-5 flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-ink-black border-b border-border pb-xs" data-design-text-token="headline-md">Asset Metadata &amp; Usage</h2>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-alt" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Alt Text (Required)</label>
+          <input id="m-alt" type="text" value="Aerial view of commercial ships and financial district along Lagos Marina" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-cap" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Default Caption</label>
+          <textarea id="m-cap" rows="2" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">Commercial shipping and financial towers along Lagos Marina ahead of Q1 trade opening.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="m-cred" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Photo Credit</label>
+          <input id="m-cred" type="text" value="Vantage News Photo Desk / Lagos" class="w-full px-sm py-xs border border-border rounded font-body text-body-sm">
+        </div>
+
+        <!-- Usage Warning -->
+        <div class="bg-primary-soft border border-primary p-sm flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-primary-soft uppercase" data-design-text-token="label-sm">IN USE ON 3 PUBLISHED ARTICLES</span>
+          <span class="font-body text-caption text-on-primary-soft" data-design-text-token="caption">Deleting this file will break image links on live stories. Replace file instead.</span>
+          <button type="button" class="self-start px-sm py-xs bg-primary text-on-primary rounded font-body text-label-sm" data-design-text-token="label-sm">Delete Asset</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+
+</body></html>

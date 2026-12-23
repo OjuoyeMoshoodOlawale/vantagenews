@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>55 — Newsletter Landing Page — Desktop | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="bg-ink-black text-paper-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-xs flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <span class="font-body text-caption text-paper-white tabular-nums" data-design-text-token="caption">Monday, December 21, 2026</span>
+        <span class="text-muted-text">|</span>
+        <span class="font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="#signin" class="font-body text-caption text-paper-white hover:text-accent-gold" data-design-text-token="caption">Sign In</a>
+        <a href="#home" class="font-body text-caption text-accent-gold" data-design-text-token="caption">Today&#39;s Edition</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="bg-paper-white border-b-2 border-ink-black">
+    <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-sm">
+        <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="56" height="56" fill="#111827"></rect>
+          <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+          <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+          <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-ink-black uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-primary">NEWS</span></span>
+      </a>
+      <span class="font-body text-label-sm text-ink-black tracking-widest uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+      <a href="#home" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">Back to Newspaper</a>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-xl py-xl flex flex-col gap-xl">
+
+    <!-- Hero -->
+    <section class="border-b-2 border-ink-black pb-xl grid grid-cols-12 gap-xl items-center">
+      <div class="col-span-7 flex flex-col gap-md">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">VANTAGE BRIEFINGS</span>
+        <h1 class="font-headline text-display-lg text-ink-black" data-design-text-token="display-lg">Sharp Nigerian journalism, delivered to your inbox before 7 AM.</h1>
+        <p class="text-body-lg text-on-surface-variant" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="body-lg">Our editors distil the morning&#39;s essential reporting from Abuja, Lagos, and across the continent — free of noise, grounded in verification.</p>
+      </div>
+      <div class="col-span-5 bg-off-white border border-border p-lg flex flex-col gap-md">
+        <span class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Subscribe to Selected Briefings</span>
+        <form class="flex flex-col gap-sm">
+          <label for="nl-email" class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Email address</label>
+          <input id="nl-email" type="email" placeholder="reader@vantage.ng" class="w-full px-md py-sm border border-border rounded bg-paper-white font-body text-body-md">
+          <button type="submit" class="w-full py-sm bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Subscribe Free</button>
+        </form>
+        <div class="bg-paper-white border-l-4 border-ink-black px-md py-xs">
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Confirmation: You can manage frequency or unsubscribe in one click.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Catalog -->
+    <section class="grid grid-cols-12 gap-xl">
+      <div class="col-span-8 grid grid-cols-2 gap-lg">
+
+        <article class="border border-border p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">DAILY · 6:30 AM WAT</span>
+              <input type="checkbox" checked aria-label="Select The Morning Briefing" class="w-5 h-5 text-primary border-border rounded">
+            </div>
+            <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">The Morning Briefing</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Essential national headlines, market opens, and the day&#39;s agenda from our Lagos and Abuja desks.</p>
+          </div>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Edited by Chidi Nwosu</span>
+        </article>
+
+        <article class="border border-border p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">WEEKLY · THURSDAYS</span>
+              <input type="checkbox" checked aria-label="Select Abuja Policy Weekly" class="w-5 h-5 text-primary border-border rounded">
+            </div>
+            <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Abuja Policy Weekly</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Inside the National Assembly, federal ministries, and regulatory shifts shaping governance.</p>
+          </div>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Edited by Fatima Mohammed</span>
+        </article>
+
+        <article class="border border-border p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">TWICE WEEKLY · MON &amp; FRI</span>
+              <input type="checkbox" aria-label="Select Business &amp; Markets Digest" class="w-5 h-5 text-primary border-border rounded">
+            </div>
+            <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Business &amp; Markets Digest</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">NGX performance, FX liquidity, energy contracts, and West African trade corridors.</p>
+          </div>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Edited by Ngozi Eze</span>
+        </article>
+
+        <article class="border border-border p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">WEEKLY · SUNDAYS</span>
+              <input type="checkbox" checked aria-label="Select Sunday Longform &amp; Investigations" class="w-5 h-5 text-primary border-border rounded">
+            </div>
+            <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Sunday Longform &amp; Investigations</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Our deepest accountability reporting, essays, and cultural criticism for weekend reading.</p>
+          </div>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Edited by Adebayo Ogunlesi</span>
+        </article>
+
+      </div>
+
+      <!-- Sample Issue Preview -->
+      <aside class="col-span-4 bg-off-white border border-border p-lg flex flex-col gap-md">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">SAMPLE ISSUE PREVIEW</span>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-sm">
+          <div class="border-b border-ink-black pb-xs flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">The Morning Briefing</span>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Dec 21</span>
+          </div>
+          <p class="font-body text-body-sm text-ink-black font-semibold" data-design-text-token="body-sm">Good morning. Here is what matters today:</p>
+          <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-on-surface-variant">
+            <li>CBN outlines 2027 bank liquidity buffers.</li>
+            <li>Apapa port rail link begins night freight trials.</li>
+            <li>Vantage Investigation: Industrial power contracts.</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary mt-xl py-lg">
+    <div class="max-w-[1280px] mx-auto px-xl flex items-center justify-between text-caption text-border">
+      <span data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+      <span data-design-text-token="caption">NIGERIA. AFRICA. THE WORLD.</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

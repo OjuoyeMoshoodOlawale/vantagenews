@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>89 — Role &amp; Permission Management — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside data-component-id="cms-sidebar" data-component-type="navigation" class="w-64 shrink-0 bg-ink-black text-paper-white border-r border-border flex flex-col">
+    <div class="p-md border-b border-muted-text/30">
+      <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+    </div>
+    <nav aria-label="CMS Navigation" class="p-sm flex flex-col gap-0.5">
+      <a href="#dashboard" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Dashboard</a>
+      <a href="#users" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Users &amp; Roles</a>
+      <a href="#permissions" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Permissions</a>
+      <a href="#logs" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Activity Logs</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">CMS / Administration / Role &amp; Permission Matrix</span>
+      <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Save Permission Matrix</button>
+    </header>
+
+    <main class="p-lg flex flex-col gap-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Role &amp; Permission Matrix</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Granular access control ensuring authors cannot publish directly without editorial sign-off.</p>
+      </div>
+
+      <section class="bg-paper-white border border-border overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-off-white border-b border-border font-body text-label-sm text-on-surface-variant uppercase">
+              <th class="p-md">Capability</th>
+              <th class="p-md text-center">Super Admin</th>
+              <th class="p-md text-center">Editor-in-Chief</th>
+              <th class="p-md text-center">Managing Editor</th>
+              <th class="p-md text-center">Journalist</th>
+              <th class="p-md text-center">Moderator</th>
+              <th class="p-md text-center">Ad Manager</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border font-body text-body-sm">
+            <tr>
+              <td class="p-md font-label-md text-ink-black">Create &amp; Edit Own Drafts</td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+            </tr>
+            <tr>
+              <td class="p-md font-label-md text-ink-black">Approve &amp; Publish Articles</td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+            </tr>
+            <tr>
+              <td class="p-md font-label-md text-ink-black">Moderate Comments &amp; Restrict Readers</td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+            </tr>
+            <tr>
+              <td class="p-md font-label-md text-ink-black">Manage Ad Campaigns &amp; Placements</td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+            </tr>
+            <tr>
+              <td class="p-md font-label-md text-ink-black">Export Subscriber Lists &amp; System Settings</td>
+              <td class="p-md text-center"><input type="checkbox" checked class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+              <td class="p-md text-center"><input type="checkbox" class="rounded text-primary border-border"></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

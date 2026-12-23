@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>51 — Notification Centre — Desktop | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-ink-black text-paper-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-xs flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <span class="font-body text-caption text-paper-white tabular-nums" data-design-text-token="caption">Monday, December 21, 2026</span>
+        <span class="text-muted-text">|</span>
+        <span class="font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="#notifications" class="font-body text-caption text-accent-gold" data-design-text-token="caption">Notifications (3)</a>
+        <a href="#dashboard" class="font-body text-caption text-paper-white hover:text-accent-gold" data-design-text-token="caption">Tunde Bakare</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="bg-paper-white border-b border-border">
+    <div class="max-w-[1280px] mx-auto px-xl py-md grid grid-cols-12 items-center gap-md">
+      <div class="col-span-5 flex items-center gap-md">
+        <a href="#home" class="flex items-center gap-sm">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="56" fill="#111827"></rect>
+            <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+            <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-ink-black uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-primary">NEWS</span></span>
+        </a>
+      </div>
+      <div class="col-span-3 text-center">
+        <span class="font-body text-label-sm text-ink-black tracking-widest uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+      </div>
+      <div class="col-span-4 flex items-center justify-end gap-md">
+        <a href="#home" class="font-body text-label-md text-ink-black hover:text-primary" data-design-text-token="label-md">Back to Newspaper</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-xl py-xl grid grid-cols-12 gap-xl">
+
+    <!-- Account Side Navigation (3 cols) -->
+    <aside data-component-id="account-nav" data-component-type="navigation" class="col-span-3 flex flex-col gap-md">
+      <div class="bg-off-white border border-border p-md flex items-center gap-md">
+        <img src="images/image_1.png" alt="Tunde Bakare" class="w-12 h-12 rounded-full object-cover border border-border shrink-0">
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Tunde Bakare</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Reader Member</span>
+        </div>
+      </div>
+      <nav aria-label="Reader account" class="border border-border divide-y divide-border flex flex-col">
+        <a href="#dashboard" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Reader Dashboard</a>
+        <a href="#saved" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Saved Articles (12)</a>
+        <a href="#history" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Reading History</a>
+        <a href="#notifications" class="px-md py-sm bg-ink-black text-paper-white font-body text-label-md" data-design-text-token="label-md">Notifications (3)</a>
+        <a href="#newsletter" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Newsletter Preferences</a>
+        <a href="#profile" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Reader Profile</a>
+        <a href="#security" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Account Security</a>
+        <a href="#privacy" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Privacy Settings</a>
+        <a href="#preferences" class="px-md py-sm text-ink-black hover:bg-off-white font-body text-label-md" data-design-text-token="label-md">Reading Preferences</a>
+      </nav>
+    </aside>
+
+    <!-- Main Notification Centre Content (9 cols) -->
+    <div class="col-span-9 flex flex-col gap-lg">
+
+      <!-- Header -->
+      <section class="pb-lg border-b-2 border-ink-black flex items-end justify-between">
+        <div class="flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">READER ALERTS</span>
+          <h1 class="font-headline text-display-lg text-ink-black" data-design-text-token="display-lg">Notification Centre</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Breaking news dispatches, followed journalists, and discussion replies.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" class="px-md py-sm border border-border rounded font-body text-label-md text-ink-black hover:bg-off-white" data-design-text-token="label-md">Mark all as read</button>
+          <a href="#notif-prefs" class="px-md py-sm border border-ink-black rounded font-body text-label-md text-ink-black hover:bg-off-white" data-design-text-token="label-md">Alert Preferences</a>
+        </div>
+      </section>
+
+      <!-- Filter Tabs -->
+      <div class="flex items-center gap-sm border-b border-border pb-sm">
+        <button type="button" class="px-md py-xs bg-ink-black text-paper-white rounded font-body text-label-md" data-design-text-token="label-md">All (6)</button>
+        <button type="button" class="px-md py-xs bg-off-white border border-border text-ink-black rounded font-body text-label-md" data-design-text-token="label-md">Unread (3)</button>
+        <button type="button" class="px-md py-xs bg-off-white border border-border text-ink-black rounded font-body text-label-md" data-design-text-token="label-md">Breaking &amp; Topics</button>
+        <button type="button" class="px-md py-xs bg-off-white border border-border text-ink-black rounded font-body text-label-md" data-design-text-token="label-md">Comment Replies</button>
+      </div>
+
+      <!-- Notification List -->
+      <section class="border border-border divide-y divide-border flex flex-col">
+
+        <!-- Unread 1: Breaking News -->
+        <article class="p-lg bg-off-white flex items-start justify-between gap-lg border-l-4 border-primary">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-primary text-xl mt-xs" aria-hidden="true">campaign</span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="px-xs py-0.5 bg-primary-soft text-on-primary-soft font-body text-label-sm uppercase" data-design-text-token="label-sm">BREAKING ALERT</span>
+                <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">18 minutes ago · Unread</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">CBN Announces New Liquidity Guidelines for Tier-1 Commercial Banks</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Monetary Policy Committee confirms phased implementation starting Q1 2027.</p>
+            </div>
+          </div>
+          <a href="#article" class="px-md py-xs border border-ink-black rounded font-body text-label-md text-ink-black shrink-0" data-design-text-token="label-md">Read Dispatch</a>
+        </article>
+
+        <!-- Unread 2: Comment Reply -->
+        <article class="p-lg bg-off-white flex items-start justify-between gap-lg border-l-4 border-primary">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-ink-black text-xl mt-xs" aria-hidden="true">forum</span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="px-xs py-0.5 bg-ink-black text-paper-white font-body text-label-sm uppercase" data-design-text-token="label-sm">COMMENT REPLY</span>
+                <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">2 hours ago · Unread</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Amaka Okafor replied to your comment on &#34;Nigeria&#39;s Economic Outlook&#34;</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">&#34;Agreed — the Apapa customs digitisation timeline will be the real test for Q2.&#34;</p>
+            </div>
+          </div>
+          <a href="#comments" class="px-md py-xs border border-ink-black rounded font-body text-label-md text-ink-black shrink-0" data-design-text-token="label-md">View Thread</a>
+        </article>
+
+        <!-- Unread 3: Followed Journalist -->
+        <article class="p-lg bg-off-white flex items-start justify-between gap-lg border-l-4 border-primary">
+          <div class="flex items-start gap-md">
+            <img src="images/image_2.png" alt="Adebayo Ogunlesi" class="w-10 h-10 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">FOLLOWED JOURNALIST</span>
+                <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">5 hours ago · Unread</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Adebayo Ogunlesi published: &#34;Inside the Grid: Industrial Power Contracts&#34;</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">A four-month Vantage Investigation into bilateral generation agreements.</p>
+            </div>
+          </div>
+          <a href="#article" class="px-md py-xs border border-ink-black rounded font-body text-label-md text-ink-black shrink-0" data-design-text-token="label-md">Read Story</a>
+        </article>
+
+        <!-- Read 4: Topic Alert -->
+        <article class="p-lg bg-paper-white flex items-start justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-muted-text text-xl mt-xs" aria-hidden="true">bookmark_added</span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">TOPIC ALERT · ENERGY</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Yesterday · Read</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">3 new reports added to the Energy &amp; Power dossier</h2>
+            </div>
+          </div>
+          <a href="#topic" class="px-md py-xs border border-border rounded font-body text-label-md text-ink-black shrink-0" data-design-text-token="label-md">Open Topic</a>
+        </article>
+
+        <!-- Read 5: Newsletter -->
+        <article class="p-lg bg-paper-white flex items-start justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-muted-text text-xl mt-xs" aria-hidden="true">mail</span>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-body text-label-sm text-muted-text uppercase" data-design-text-token="label-sm">MORNING BRIEFING</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Dec 20, 2026 · Read</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Sunday Longform &amp; Investigations Edition is in your inbox</h2>
+            </div>
+          </div>
+          <a href="#newsletter" class="px-md py-xs border border-border rounded font-body text-label-md text-ink-black shrink-0" data-design-text-token="label-md">View Issue</a>
+        </article>
+
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary mt-xl py-lg">
+    <div class="max-w-[1280px] mx-auto px-xl flex items-center justify-between text-caption text-border">
+      <span data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+      <span data-design-text-token="caption">NIGERIA. AFRICA. THE WORLD.</span>
+    </div>
+  </footer>
+
+
+
+</body></html>

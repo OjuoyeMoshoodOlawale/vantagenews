@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 — Article Detail — Mobile | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[884px] overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Utility Strip -->
+  <div class="bg-ink-black text-paper-white px-md py-xs flex items-center justify-between">
+    <span class="font-body text-caption text-paper-white tabular-nums" data-design-text-token="caption">Mon, Dec 21, 2026</span>
+    <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+  </div>
+
+  <!-- Mobile Masthead -->
+  <header class="bg-paper-white border-b-2 border-ink-black px-md py-sm flex items-center justify-between">
+    <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-border text-ink-black">
+      <span class="material-symbols-outlined text-[22px]">menu</span>
+    </button>
+    <a href="#home" class="flex items-center gap-xs">
+      <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="56" height="56" fill="#111827"></rect>
+        <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+        <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+        <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+      </svg>
+      <span class="font-headline text-headline-sm text-ink-black tracking-tight uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-primary">NEWS</span></span>
+    </a>
+    <button type="button" aria-label="Search" class="inline-flex items-center justify-center w-11 h-11 rounded border border-border text-ink-black">
+      <span class="material-symbols-outlined text-[20px]">search</span>
+    </button>
+  </header>
+
+  <main class="px-md py-lg flex flex-col gap-lg">
+    <article class="flex flex-col gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-caption text-muted-text">
+        <a href="#home" data-design-text-token="caption">Home</a>
+        <span>/</span>
+        <a href="#business" data-design-text-token="caption">Business</a>
+      </nav>
+
+      <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">BUSINESS &amp; ECONOMY</span>
+      <h1 class="font-headline text-display-lg-mobile text-ink-black text-balance" data-design-text-token="display-lg-mobile">
+        Nigeria&#39;s Economic Outlook: What Businesses Should Expect
+      </h1>
+      <p class="text-body-md text-on-surface-variant" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="body-md">
+        Nigerian enterprises face a decisive shift from defensive cash management to selective expansion in 2027.
+      </p>
+
+      <!-- Author + Share -->
+      <div class="flex items-center justify-between py-sm border-y border-border">
+        <div class="flex items-center gap-sm">
+          <img src="images/image_1.png" alt="Adebayo Ogunleye" class="w-10 h-10 rounded-full object-cover border border-border">
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Adebayo Ogunleye</span>
+            <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">Dec 21, 2026 · 7 min read</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-label="Share article" class="w-11 h-11 inline-flex items-center justify-center border border-border rounded text-ink-black">
+            <span class="material-symbols-outlined text-[20px]">share</span>
+          </button>
+          <button type="button" aria-label="Bookmark article" class="w-11 h-11 inline-flex items-center justify-center border border-border rounded text-ink-black">
+            <span class="material-symbols-outlined text-[20px]">bookmark</span>
+          </button>
+        </div>
+      </div>
+
+      <figure class="flex flex-col gap-xs">
+        <div class="w-full aspect-video overflow-hidden bg-surface-variant">
+          <img src="images/image_2.png" alt="Lagos Marina financial district" class="w-full h-full object-cover">
+        </div>
+        <figcaption class="font-body text-caption text-muted-text" data-design-text-token="caption">
+          Commercial banking towers along Marina, Lagos. Photo: Vantage News
+        </figcaption>
+      </figure>
+
+      <div class="flex flex-col gap-md text-article-body text-ink-black" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;">
+        <p data-design-text-token="article-body">
+          Across Lagos, Abuja, and Kano, chief financial officers entering the 2027 planning cycle are confronting a noticeably different operating landscape from the volatility of two years ago.
+        </p>
+
+        <blockquote class="pl-md border-l-4 border-primary bg-off-white p-md">
+          <p class="font-headline text-headline-sm text-ink-black italic" data-design-text-token="headline-sm">
+            “Predictability in port clearance and settlement timelines matters almost as much as the headline interest rate.”
+          </p>
+        </blockquote>
+
+        <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Digital Infrastructure &amp; Trade</h2>
+        <p data-design-text-token="article-body">
+          Investments in fibre-optic backbones and automated customs scanning at Apapa and Onne have begun to compress cross-border settlement times.
+        </p>
+      </div>
+    </article>
+
+    <!-- Related Stories -->
+    <section class="pt-md border-t-2 border-ink-black flex flex-col gap-sm">
+      <h2 class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Related Stories</h2>
+      <a href="#r1" class="py-sm border-b border-border font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">New Policy Developments and Their Impact on Nigerian Households</a>
+      <a href="#r2" class="py-sm font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">The Future of Nigeria&#39;s Digital Economy</a>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-off-white border border-border p-lg flex flex-col gap-md">
+      <h2 class="font-headline text-headline-lg-mobile text-ink-black" data-design-text-token="headline-lg-mobile">STAY INFORMED. STAY AHEAD.</h2>
+      <input type="email" placeholder="Enter your email address" class="w-full px-md py-md bg-paper-white border border-border rounded text-body-md">
+      <button type="button" class="w-full min-h-[44px] py-sm bg-primary text-on-primary rounded font-body text-label-lg" data-design-text-token="label-lg">Subscribe</button>
+    </section>
+  </main>
+
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary px-md py-xl flex flex-col gap-md">
+    <span class="font-headline text-headline-md text-paper-white uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-accent-gold">NEWS</span></span>
+    <span class="font-body text-caption text-border" data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+  </footer>
+
+
+
+</body></html>

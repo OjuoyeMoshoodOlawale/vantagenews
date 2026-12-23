@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>79 — Author Management — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside data-component-id="cms-sidebar" data-component-type="navigation" class="w-64 shrink-0 bg-ink-black text-paper-white border-r border-border flex flex-col">
+    <div class="p-md border-b border-muted-text/30">
+      <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+    </div>
+    <nav aria-label="CMS Navigation" class="p-sm flex flex-col gap-0.5">
+      <a href="#dashboard" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Dashboard</a>
+      <a href="#categories" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Categories &amp; Tags</a>
+      <a href="#authors" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Authors</a>
+      <a href="#media" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Media Library</a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between">
+      <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">CMS / Content Management / Authors</span>
+      <a href="#add-author" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">+ Add Author</a>
+    </header>
+
+    <main class="p-lg flex flex-col gap-md">
+      <section class="flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Newsroom Authors &amp; Contributors</h1>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">48 active staff journalists, editors, and guest columnists</span>
+        </div>
+        <input type="search" placeholder="Filter by name, beat, or role..." aria-label="Search authors" class="w-64 px-md py-xs border border-border rounded bg-paper-white font-body text-body-sm">
+      </section>
+
+      <section class="grid grid-cols-2 gap-md">
+
+        <article class="bg-paper-white border border-border p-lg flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <img src="images/image_1.png" alt="Adebayo Ogunlesi" class="w-14 h-14 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Adebayo Ogunlesi</h2>
+                <span class="px-xs py-0.5 bg-ink-black text-paper-white text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">ACTIVE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Senior Investigative Correspondent · Energy, Infrastructure</span>
+              <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">142 published articles · Public profile visible</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs items-end">
+            <a href="#edit-author" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Edit</a>
+            <a href="#articles" class="font-body text-label-sm text-ink-black" data-design-text-token="label-sm">Articles</a>
+          </div>
+        </article>
+
+        <article class="bg-paper-white border border-border p-lg flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <img src="images/image_2.png" alt="Ngozi Eze" class="w-14 h-14 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Ngozi Eze</h2>
+                <span class="px-xs py-0.5 bg-ink-black text-paper-white text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">ACTIVE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Markets &amp; Economy Editor · Banking, Trade, NGX</span>
+              <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">218 published articles · Public profile visible</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs items-end">
+            <a href="#edit-author" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Edit</a>
+            <a href="#articles" class="font-body text-label-sm text-ink-black" data-design-text-token="label-sm">Articles</a>
+          </div>
+        </article>
+
+        <article class="bg-paper-white border border-border p-lg flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <img src="images/image_3.png" alt="Fatima Mohammed" class="w-14 h-14 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Fatima Mohammed</h2>
+                <span class="px-xs py-0.5 bg-ink-black text-paper-white text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">ACTIVE</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Abuja Bureau Chief · Politics, National Assembly</span>
+              <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">195 published articles · Public profile visible</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs items-end">
+            <a href="#edit-author" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Edit</a>
+            <a href="#articles" class="font-body text-label-sm text-ink-black" data-design-text-token="label-sm">Articles</a>
+          </div>
+        </article>
+
+        <article class="bg-paper-white border border-border p-lg flex items-start justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <img src="images/image_4.png" alt="Chidi Nwosu" class="w-14 h-14 rounded-full object-cover border border-border shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Chidi Nwosu</h2>
+                <span class="px-xs py-0.5 bg-accent-gold text-on-accent-gold text-label-sm uppercase rounded-sm" data-design-text-token="label-sm">EDITOR-IN-CHIEF</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Editor-in-Chief · Editorial Board, Investigations</span>
+              <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">89 published articles · Public profile visible</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs items-end">
+            <a href="#edit-author" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Edit</a>
+            <a href="#articles" class="font-body text-label-sm text-ink-black" data-design-text-token="label-sm">Articles</a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

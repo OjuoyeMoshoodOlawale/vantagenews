@@ -19,7 +19,7 @@ Front-end gaps and build order: HANDOVER.md.
 - The repo is public: never commit `.env`, tokens, passwords or real user data. Ask the owner for access; do not store a token in the remote URL or any file.
 
 ## Source of truth
-The Stitch export (not in this repo; ask the owner to attach it): `vantage_news_design_system.md`, screens 99/100, and `phase_6.1` to `6.4` specs.
+The Stitch export in `design/`: `vantage_news_design_system.md`, screens 99/100, and `phase_6.1` to `6.4` specs.
 Do not redesign the public newspaper. Keep diffs small and match existing conventions.
 
 ## Layout (one repo, modular monolith)

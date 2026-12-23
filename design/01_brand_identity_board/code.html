@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 — Brand Identity Board | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="max-w-[1440px] mx-auto bg-paper-white min-h-[1024px] border-x border-border" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Board Header -->
+    <header class="px-3xl py-xl border-b-2 border-ink-black flex items-end justify-between">
+      <div class="flex flex-col gap-xs">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">01 — BRAND IDENTITY BOARD · PHASE 1</span>
+        <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Vantage News — Brand Identity System</h1>
+      </div>
+      <div class="text-right flex flex-col gap-xs">
+        <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">https://vantagenews.cda.com.ng/</span>
+        <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Selected Direction: Premium Nigerian Newspaper</span>
+      </div>
+    </header>
+
+    <main class="px-3xl py-2xl flex flex-col gap-2xl">
+
+      <!-- Masthead Showcase Hero -->
+      <section class="border border-border bg-paper-white p-2xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-border pb-md">
+          <span class="font-body text-label-sm text-muted-text uppercase tracking-widest" data-design-text-token="label-sm">PRIMARY MASTHEAD LOCKUP</span>
+          <span class="font-body text-label-sm text-ink-black uppercase tracking-widest" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+        </div>
+
+        <div class="py-xl flex flex-col items-center text-center gap-md">
+          <div class="flex items-center gap-md">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vantage News Emblem">
+              <rect width="56" height="56" fill="#111827"></rect>
+              <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+              <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+              <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+            </svg>
+            <div class="flex items-baseline gap-sm">
+              <span class="font-headline text-display-lg text-ink-black tracking-tight uppercase" data-design-text-token="display-lg">VANTAGE</span>
+              <span class="font-headline text-display-lg text-primary tracking-tight uppercase" data-design-text-token="display-lg">NEWS</span>
+            </div>
+          </div>
+          <div class="w-24 h-0.5 bg-primary"></div>
+          <p class="font-body text-label-lg text-ink-black tracking-widest uppercase" data-design-text-token="label-lg">INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-lg pt-lg border-t border-border">
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">POSITIONING</span>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Authoritative Nigerian broadsheet journalism built for digital clarity, verified reporting, and pan-African perspective.</p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">EDITORIAL PRINCIPLES</span>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Authority · Editorial Independence · Credibility · Nigerian Identity · Professional Journalism · Modern Publishing.</p>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">DESIGN LANGUAGE</span>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Crisp newsprint surfaces, 1px hairline column rules, high-contrast serif headlines, and restrained crimson accents.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Pillars Grid: Color + Type + Grid -->
+      <section class="grid grid-cols-12 gap-lg">
+        <!-- Color Snapshot -->
+        <div class="col-span-4 border border-border p-lg flex flex-col gap-md bg-paper-white">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">COLOUR PALETTE</span>
+            <span class="font-body text-caption text-muted-text" data-design-text-token="caption">7 Core Tokens</span>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-primary shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Primary Red</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#B4232D</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-ink-black shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Ink Black</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#111827</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-paper-white border border-border shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Paper White</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#FFFFFF</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-off-white border border-border shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Off-White</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#F7F7F5</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-accent-gold shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Accent Gold</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#D6A84B</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-sm p-sm border border-border">
+              <span class="w-8 h-8 bg-muted-text shrink-0"></span>
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Muted Text</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">#64748B</span>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-caption text-muted-text" data-design-text-token="caption">Red is strictly reserved for breaking news, active navigation, and high-priority editorial flags.</p>
+        </div>
+
+        <!-- Typography Snapshot -->
+        <div class="col-span-4 border border-border p-lg flex flex-col gap-md bg-paper-white">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">TYPOGRAPHY SYSTEM</span>
+            <span class="font-body text-caption text-muted-text" data-design-text-token="caption">3 Families</span>
+          </div>
+          <div class="flex flex-col gap-md">
+            <div class="pb-sm border-b border-border">
+              <span class="font-body text-caption text-primary uppercase" data-design-text-token="caption">Masthead &amp; Headlines</span>
+              <p class="font-headline text-headline-md text-ink-black" data-design-text-token="headline-md">Playfair Display Bold</p>
+            </div>
+            <div class="pb-sm border-b border-border">
+              <span class="font-body text-caption text-primary uppercase" data-design-text-token="caption">Article Reading</span>
+              <p class="text-body-lg text-ink-black" style="font-family: &#39;Source Serif 4&#39;, Georgia, serif;" data-design-text-token="body-lg">Source Serif 4 Regular</p>
+            </div>
+            <div>
+              <span class="font-body text-caption text-primary uppercase" data-design-text-token="caption">Interface &amp; Metadata</span>
+              <p class="font-body text-body-md font-semibold text-ink-black" data-design-text-token="body-md">Inter SemiBold / Regular</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid & Editorial Preview -->
+        <div class="col-span-4 border border-border p-lg flex flex-col gap-md bg-off-white">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <span class="font-body text-label-sm text-ink-black uppercase" data-design-text-token="label-sm">FOUNDATIONS &amp; GRID</span>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">8-pt System</span>
+          </div>
+          <ul class="flex flex-col gap-sm font-body text-body-sm text-ink-black">
+            <li class="flex justify-between py-xs border-b border-border">
+              <span data-design-text-token="body-sm">Desktop Container</span>
+              <span class="font-semibold tabular-nums" data-design-text-token="body-sm">1280px (12 Cols)</span>
+            </li>
+            <li class="flex justify-between py-xs border-b border-border">
+              <span data-design-text-token="body-sm">Tablet Breakpoint</span>
+              <span class="font-semibold tabular-nums" data-design-text-token="body-sm">768px (8 Cols)</span>
+            </li>
+            <li class="flex justify-between py-xs border-b border-border">
+              <span data-design-text-token="body-sm">Mobile Viewports</span>
+              <span class="font-semibold tabular-nums" data-design-text-token="body-sm">390px &amp; 360px</span>
+            </li>
+            <li class="flex justify-between py-xs border-b border-border">
+              <span data-design-text-token="body-sm">Image Aspect Ratios</span>
+              <span class="font-semibold tabular-nums" data-design-text-token="body-sm">16:9 · 4:3 · 1:1</span>
+            </li>
+            <li class="flex justify-between py-xs">
+              <span data-design-text-token="body-sm">Spacing Base</span>
+              <span class="font-semibold tabular-nums" data-design-text-token="body-sm">4px / 8px / 16px / 24px</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

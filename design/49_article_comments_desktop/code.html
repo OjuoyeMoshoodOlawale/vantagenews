@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>49 — Article Comments — Desktop | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-paper-white border-b-2 border-ink-black">
+    <div class="max-w-[1280px] mx-auto px-xl py-md flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-sm">
+        <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="56" height="56" fill="#111827"></rect>
+          <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+          <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+          <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+        </svg>
+        <span class="font-headline text-headline-md text-ink-black uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-primary">NEWS</span></span>
+      </a>
+      <span class="font-body text-label-sm text-muted-text uppercase tracking-widest" data-design-text-token="label-sm">READER DISCUSSION</span>
+      <a href="#article" class="font-body text-label-md text-primary" data-design-text-token="label-md">← Return to Article</a>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-xl py-xl grid grid-cols-12 gap-xl">
+    <div class="col-span-8 flex flex-col gap-xl">
+
+      <!-- Article Context Banner -->
+      <div class="bg-off-white border border-border p-lg flex items-center justify-between">
+        <div class="flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">BUSINESS · DISCUSSION</span>
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Nigeria&#39;s Economic Outlook: What Businesses Should Expect</h1>
+        </div>
+        <span class="px-md py-xs bg-ink-black text-paper-white font-body text-label-md tabular-nums shrink-0" data-design-text-token="label-md">24 Comments</span>
+      </div>
+
+      <!-- Signed-in Comment Composer -->
+      <section data-component-id="comment-composer" data-component-type="form" class="border border-border p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <img src="images/image_1.png" alt="Tunde Bakare" class="w-9 h-9 rounded-full object-cover border border-border">
+            <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Commenting as Tunde Bakare</span>
+          </div>
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Moderated community guidelines apply</span>
+        </div>
+        <label class="sr-only" for="comment-box">Write a thoughtful comment</label>
+        <textarea id="comment-box" rows="3" placeholder="Share a constructive perspective on this report…" class="w-full p-md bg-paper-white border border-border rounded text-body-md text-ink-black focus:border-ink-black focus:ring-0"></textarea>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-caption text-muted-text" data-design-text-token="caption">Comments are reviewed for civility and factual relevance.</span>
+          <button type="submit" class="px-lg py-sm bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Post Comment</button>
+        </div>
+      </section>
+
+      <!-- Moderation Status Banner (Awaiting Moderation State) -->
+      <div class="bg-off-white border border-border border-l-4 border-l-accent-gold p-md flex items-center justify-between">
+        <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Your recent reply is awaiting editorial moderation and will appear shortly.</span>
+        <span class="px-sm py-xs bg-accent-gold text-on-accent-gold font-body text-label-sm uppercase" data-design-text-token="label-sm">PENDING REVIEW</span>
+      </div>
+
+      <!-- Comment Thread -->
+      <section class="divide-y divide-border flex flex-col">
+        <article data-component-id="comment-item" data-component-type="comment" class="py-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_2.png" alt="Amaka Nwosu" class="w-9 h-9 rounded-full object-cover border border-border">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Amaka Nwosu</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">2 hours ago</span>
+              </div>
+            </div>
+            <button type="button" class="font-body text-caption text-muted-text hover:text-primary" data-design-text-token="caption">Report</button>
+          </div>
+          <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+            The distinction between interbank liquidity and SME working-capital rates is crucial. Smaller manufacturers in Aba and Kano still face much higher effective borrowing costs.
+          </p>
+          <div class="flex items-center gap-md pt-xs">
+            <button type="button" class="inline-flex items-center gap-xs font-body text-caption text-on-surface-variant hover:text-primary" data-design-text-token="caption">
+              <span class="material-symbols-outlined text-[16px]">thumb_up</span> Helpful (18)
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs font-body text-caption text-on-surface-variant hover:text-primary" data-design-text-token="caption">
+              <span class="material-symbols-outlined text-[16px]">reply</span> Reply
+            </button>
+          </div>
+        </article>
+
+        <article class="py-lg pl-xl border-l-2 border-border flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_1.png" alt="Tunde Bakare" class="w-8 h-8 rounded-full object-cover border border-border">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Tunde Bakare</span>
+                <span class="font-body text-caption text-muted-text tabular-nums" data-design-text-token="caption">1 hour ago</span>
+              </div>
+            </div>
+            <button type="button" class="font-body text-caption text-muted-text hover:text-primary" data-design-text-token="caption">Report</button>
+          </div>
+          <p class="font-body text-body-md text-ink-black" data-design-text-token="body-md">
+            Agreed—export-credit guarantees will only move the needle if commercial banks simplify collateral documentation.
+          </p>
+        </article>
+
+        <!-- Removed / Moderated Comment State -->
+        <div class="py-md bg-off-white px-md my-sm border border-border">
+          <span class="font-body text-caption text-on-surface-variant italic" data-design-text-token="caption">A comment in this thread was removed by moderators for violating Vantage News community guidelines.</span>
+        </div>
+      </section>
+
+      <button type="button" class="self-start px-xl py-sm border border-ink-black rounded font-body text-label-md text-ink-black uppercase" data-design-text-token="label-md">Load More Comments</button>
+    </div>
+
+    <!-- Sidebar: Signed-Out Prompt & Guidelines -->
+    <aside class="col-span-4 flex flex-col gap-lg">
+      <div class="bg-off-white border border-border p-lg flex flex-col gap-sm">
+        <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">COMMUNITY STANDARDS</span>
+        <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Constructive Journalism Discussion</h2>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Vantage News requires verified reader accounts to comment. Personal attacks, misinformation, and spam are removed.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+
+
+</body></html>

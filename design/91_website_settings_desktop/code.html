@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>91 — Website Settings — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <aside data-component-id="cms-sidebar" data-component-type="navigation" class="w-64 shrink-0 bg-ink-black text-paper-white border-r border-border flex flex-col justify-between">
+    <div class="flex flex-col">
+      <div class="p-md border-b border-muted-text/30 flex items-center justify-between">
+        <a href="#dashboard" class="flex items-center gap-xs">
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="56" fill="#111827"></rect>
+            <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+            <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+        </a>
+      </div>
+      <nav aria-label="CMS Navigation" class="p-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          <a href="#dashboard" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Dashboard</a>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">Administration</span>
+          <a href="#users" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Users &amp; Roles</a>
+          <a href="#logs" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Activity Logs</a>
+          <a href="#website-settings" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Website Settings</a>
+          <a href="#seo-settings" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">SEO Settings</a>
+        </div>
+      </nav>
+    </div>
+    <div class="p-md border-t border-muted-text/30 flex items-center gap-sm">
+      <span class="w-2 h-2 rounded-full bg-accent-gold shrink-0"></span>
+      <span class="font-body text-caption text-border" data-design-text-token="caption">Production · Live Edition</span>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-label-md">
+        <span class="text-on-surface-variant" data-design-text-token="label-md">CMS</span>
+        <span class="text-muted-text">/</span>
+        <span class="text-on-surface-variant" data-design-text-token="label-md">Administration</span>
+        <span class="text-muted-text">/</span>
+        <span class="text-ink-black" data-design-text-token="label-md">Website Settings</span>
+      </nav>
+      <div class="flex items-center gap-sm">
+        <img src="images/image_1.png" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+        <div class="flex flex-col">
+          <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Chidi Nwosu</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Editor-in-Chief</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-lg flex flex-col gap-lg max-w-5xl">
+      <section class="flex items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Website Settings</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Configure publication identity, masthead, breaking news ticker, and reader registration controls.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" class="px-md py-xs border border-border rounded bg-paper-white font-body text-label-md text-ink-black" data-design-text-token="label-md">Discard</button>
+          <button type="button" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md" data-design-text-token="label-md">Save Settings</button>
+        </div>
+      </section>
+
+      <!-- Publication Identity -->
+      <section class="bg-paper-white border border-border p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-sm" data-design-text-token="headline-sm">Publication Identity</h2>
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Site Name</span>
+            <input type="text" value="VANTAGE NEWS" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Primary Domain</span>
+            <input type="url" value="https://vantagenews.cda.com.ng" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+          </label>
+          <label class="flex flex-col gap-xs col-span-2">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Editorial Tagline</span>
+            <input type="text" value="INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES." class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Edition Timezone</span>
+            <select class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+              <option selected>Africa/Lagos (WAT · UTC+1)</option>
+              <option>UTC</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Newsdesk Contact Email</span>
+            <input type="email" value="newsdesk@vantagenews.cda.com.ng" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+          </label>
+        </div>
+      </section>
+
+      <!-- Breaking News Banner & Homepage Controls -->
+      <section class="bg-paper-white border border-border p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between border-b border-border pb-sm">
+          <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Breaking News Ticker</h2>
+          <span class="px-xs py-0.5 bg-primary-soft text-on-primary-soft rounded-sm font-body text-label-sm uppercase" data-design-text-token="label-sm">Live on Homepage</span>
+        </div>
+        <div class="flex flex-col gap-md">
+          <label class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Enable Breaking News Alert Bar across all public pages</span>
+            <input type="checkbox" checked class="w-4 h-4 text-primary border-border rounded">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Active Ticker Headline</span>
+            <input type="text" value="BREAKING: CBN Monetary Policy Committee holds benchmark rate steady at 27.25% amid Q4 inflation review" class="px-sm py-xs border border-border rounded bg-paper-white font-body text-body-sm text-ink-black">
+          </label>
+        </div>
+      </section>
+
+      <!-- Reader & Comment Governance -->
+      <section class="bg-paper-white border border-border p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-ink-black border-b border-border pb-sm" data-design-text-token="headline-sm">Reader Accounts &amp; Comments</h2>
+        <div class="flex flex-col gap-sm">
+          <label class="flex items-center justify-between py-xs border-b border-border">
+            <div>
+              <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Open Reader Registration</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Allow new readers to register and verify email addresses.</span>
+            </div>
+            <input type="checkbox" checked class="w-4 h-4 text-primary border-border rounded">
+          </label>
+          <label class="flex items-center justify-between py-xs border-b border-border">
+            <div>
+              <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Pre-Moderation for Investigations</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Hold reader comments on Investigative reports until approved by a moderator.</span>
+            </div>
+            <input type="checkbox" checked class="w-4 h-4 text-primary border-border rounded">
+          </label>
+          <label class="flex items-center justify-between py-xs">
+            <div>
+              <span class="font-body text-label-md text-ink-black block" data-design-text-token="label-md">Maintenance Mode</span>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Temporarily restrict public access while preserving editorial preview routes.</span>
+            </div>
+            <input type="checkbox" class="w-4 h-4 text-primary border-border rounded">
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

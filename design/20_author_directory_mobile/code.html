@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20 — Author Directory — Mobile | Vantage News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-paper-white text-ink-black font-body min-h-[884px] overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Utility Strip -->
+  <div class="bg-ink-black text-paper-white px-md py-xs flex items-center justify-between">
+    <span class="font-body text-caption text-paper-white tabular-nums" data-design-text-token="caption">Mon, Dec 21, 2026</span>
+    <span class="font-body text-label-sm text-accent-gold uppercase" data-design-text-token="label-sm">NIGERIA. AFRICA. THE WORLD.</span>
+  </div>
+
+  <!-- Mobile Masthead -->
+  <header class="bg-paper-white border-b-2 border-ink-black px-md py-sm flex items-center justify-between">
+    <button type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-border text-ink-black">
+      <span class="material-symbols-outlined text-[22px]">menu</span>
+    </button>
+    <a href="#home" class="flex items-center gap-xs">
+      <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="56" height="56" fill="#111827"></rect>
+        <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+        <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+        <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+      </svg>
+      <span class="font-headline text-headline-sm text-ink-black tracking-tight uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-primary">NEWS</span></span>
+    </a>
+    <button type="button" aria-label="Search" class="inline-flex items-center justify-center w-11 h-11 rounded border border-border text-ink-black">
+      <span class="material-symbols-outlined text-[20px]">search</span>
+    </button>
+  </header>
+
+  <main class="px-md py-lg flex flex-col gap-xl">
+
+    <!-- Directory Heading + Search -->
+    <section class="flex flex-col gap-md pb-md border-b-2 border-ink-black">
+      <span class="font-body text-label-sm text-primary uppercase tracking-widest" data-design-text-token="label-sm">VANTAGE NEWSROOM</span>
+      <h1 class="font-headline text-display-lg-mobile text-ink-black" data-design-text-token="display-lg-mobile">Authors &amp; Contributors</h1>
+      <input type="search" placeholder="Search journalists, editors, or beats…" class="w-full px-md py-sm bg-paper-white border border-border rounded text-body-md">
+      <div class="flex items-center gap-xs overflow-x-auto">
+        <span class="px-sm py-xs bg-ink-black text-paper-white font-body text-label-sm uppercase rounded-sm whitespace-nowrap" data-design-text-token="label-sm">All (42)</span>
+        <span class="px-sm py-xs bg-off-white border border-border text-ink-black font-body text-label-sm uppercase rounded-sm whitespace-nowrap" data-design-text-token="label-sm">Staff</span>
+        <span class="px-sm py-xs bg-off-white border border-border text-ink-black font-body text-label-sm uppercase rounded-sm whitespace-nowrap" data-design-text-token="label-sm">Editors</span>
+        <span class="px-sm py-xs bg-off-white border border-border text-ink-black font-body text-label-sm uppercase rounded-sm whitespace-nowrap" data-design-text-token="label-sm">Columnists</span>
+      </div>
+    </section>
+
+    <!-- Author List -->
+    <section class="flex flex-col gap-md">
+      <article class="border border-border p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-md">
+          <img src="images/image_1.png" alt="Adebayo Ogunleye" class="w-16 h-16 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-xs py-xs bg-ink-black text-paper-white font-body text-label-sm uppercase" data-design-text-token="label-sm">STAFF EDITOR</span>
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Adebayo Ogunleye</h2>
+            <span class="font-body text-caption text-primary" data-design-text-token="caption">Senior Business Editor · 248 articles</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Covers fiscal policy, CBN monetary decisions, and West African markets.</p>
+        <a href="#profile" class="min-h-[44px] inline-flex items-center font-body text-label-md text-primary" data-design-text-token="label-md">View Profile →</a>
+      </article>
+
+      <article class="border border-border p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-md">
+          <img src="images/image_2.png" alt="Fatima Danjuma" class="w-16 h-16 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-xs py-xs bg-ink-black text-paper-white font-body text-label-sm uppercase" data-design-text-token="label-sm">STAFF EDITOR</span>
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Fatima Danjuma</h2>
+            <span class="font-body text-caption text-primary" data-design-text-token="caption">Energy &amp; Policy Editor · 184 articles</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Leads reporting on power grid reform and legislative oversight in Abuja.</p>
+        <a href="#profile" class="min-h-[44px] inline-flex items-center font-body text-label-md text-primary" data-design-text-token="label-md">View Profile →</a>
+      </article>
+
+      <article class="border border-border p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-md">
+          <img src="images/image_3.png" alt="Chidi Okafor" class="w-16 h-16 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-xs py-xs bg-primary text-on-primary font-body text-label-sm uppercase" data-design-text-token="label-sm">INVESTIGATIONS</span>
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Chidi Okafor</h2>
+            <span class="font-body text-caption text-primary" data-design-text-token="caption">Investigations Reporter · 112 articles</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Investigates public procurement and digital infrastructure in West Africa.</p>
+        <a href="#profile" class="min-h-[44px] inline-flex items-center font-body text-label-md text-primary" data-design-text-token="label-md">View Profile →</a>
+      </article>
+
+      <article class="border border-border bg-off-white p-md flex flex-col gap-sm">
+        <div class="flex items-center gap-md">
+          <img src="images/image_4.png" alt="Dr. Ngozi Eze" class="w-16 h-16 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col gap-xs">
+            <span class="self-start px-xs py-xs bg-accent-gold text-on-accent-gold font-body text-label-sm uppercase" data-design-text-token="label-sm">GUEST COLUMNIST</span>
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Dr. Ngozi Eze</h2>
+            <span class="font-body text-caption text-primary" data-design-text-token="caption">Development Economist · 46 columns</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bi-weekly commentary on industrial policy and household purchasing power.</p>
+        <a href="#profile" class="min-h-[44px] inline-flex items-center font-body text-label-md text-primary" data-design-text-token="label-md">View Profile →</a>
+      </article>
+
+      <button type="button" class="w-full min-h-[44px] border border-ink-black rounded font-body text-label-md text-ink-black uppercase" data-design-text-token="label-md">Load More Contributors</button>
+    </section>
+
+  </main>
+
+  <footer class="bg-ink-black text-paper-white border-t-4 border-primary px-md py-xl flex flex-col gap-md">
+    <span class="font-headline text-headline-md text-paper-white uppercase" data-design-text-token="headline-md">VANTAGE <span class="text-accent-gold">NEWS</span></span>
+    <span class="font-body text-caption text-border" data-design-text-token="caption">© 2026 Vantage News. All rights reserved.</span>
+  </footer>
+
+
+
+</body></html>

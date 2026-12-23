@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>68 — Admin Dashboard — Desktop | Vantage News CMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4232D',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#FFEDEB',
+        'on-primary-soft': '#68000F',
+        'ink-black': '#111827',
+        'paper-white': '#FFFFFF',
+        'off-white': '#F7F7F5',
+        'border': '#E5E7EB',
+        'muted-text': '#64748B',
+        'accent-gold': '#D6A84B',
+        'on-accent-gold': '#261900',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-variant': '#F7F7F5',
+        'on-surface-variant': '#404758',
+        'outline': '#E5E7EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'article-body': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-off-white text-ink-black font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent CMS Sidebar -->
+  <aside data-component-id="cms-sidebar" data-component-type="navigation" class="w-64 shrink-0 bg-ink-black text-paper-white border-r border-border flex flex-col justify-between">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="p-md border-b border-muted-text/30 flex items-center justify-between">
+        <a href="#dashboard" class="flex items-center gap-xs">
+          <svg width="28" height="28" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="56" height="56" fill="#111827"></rect>
+            <rect x="0" y="0" width="56" height="4" fill="#D6A84B"></rect>
+            <path d="M13 15H20.5L28 36.5L35.5 15H43L31 43H25L13 15Z" fill="#FFFFFF"></path>
+            <path d="M31 43L43 15H38.5L28.5 38.5L31 43Z" fill="#B4232D"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-paper-white uppercase" data-design-text-token="headline-sm">VANTAGE <span class="text-accent-gold">CMS</span></span>
+        </a>
+        <button type="button" aria-label="Collapse sidebar" class="text-border hover:text-paper-white">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">dock_to_right</span>
+        </button>
+      </div>
+
+      <!-- Nav Groups -->
+      <nav aria-label="CMS Navigation" class="p-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-accent-gold uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          <a href="#dashboard" class="px-sm py-xs bg-primary text-on-primary rounded font-body text-label-md flex items-center gap-sm" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">dashboard</span>Dashboard
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Editorial</span>
+          <a href="#articles" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">All Articles</a>
+          <a href="#create" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Create Article</a>
+          <a href="#review" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md flex items-center justify-between" data-design-text-token="label-md">
+            <span>Pending Review</span><span class="px-xs bg-accent-gold text-on-accent-gold rounded-sm text-label-sm tabular-nums">7</span>
+          </a>
+          <a href="#scheduled" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Scheduled (4)</a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Content Management</span>
+          <a href="#categories" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Categories &amp; Tags</a>
+          <a href="#authors" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Authors</a>
+          <a href="#media" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Media Library</a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Audience &amp; Ads</span>
+          <a href="#readers" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Readers</a>
+          <a href="#comments" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md flex items-center justify-between" data-design-text-token="label-md">
+            <span>Moderation</span><span class="px-xs bg-primary text-on-primary rounded-sm text-label-sm tabular-nums">14</span>
+          </a>
+          <a href="#subscribers" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Subscribers</a>
+          <a href="#ads" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Advertisements</a>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+          <span class="px-sm py-xs font-body text-label-sm text-border uppercase tracking-wider" data-design-text-token="label-sm">Administration</span>
+          <a href="#users" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Users &amp; Roles</a>
+          <a href="#logs" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Activity Logs</a>
+          <a href="#settings" class="px-sm py-xs text-paper-white hover:bg-paper-white/10 rounded font-body text-label-md" data-design-text-token="label-md">Website &amp; SEO</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-muted-text/30 flex items-center gap-sm">
+      <span class="w-2 h-2 rounded-full bg-accent-gold shrink-0"></span>
+      <span class="font-body text-caption text-border" data-design-text-token="caption">Production · Live Edition</span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Admin Bar -->
+    <header class="bg-paper-white border-b border-border px-lg py-sm flex items-center justify-between gap-md">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-body text-label-md">
+        <span class="text-on-surface-variant" data-design-text-token="label-md">CMS</span>
+        <span class="text-muted-text">/</span>
+        <span class="text-ink-black" data-design-text-token="label-md">Newsroom Dashboard</span>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <div class="relative w-72">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-base" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search articles, authors, logs..." aria-label="Global CMS search" class="w-full pl-9 pr-md py-xs border border-border rounded bg-off-white font-body text-body-sm">
+        </div>
+        <button type="button" aria-label="Notifications" class="relative p-xs border border-border rounded bg-paper-white">
+          <span class="material-symbols-outlined text-ink-black text-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -right-1 px-1 bg-primary text-on-primary text-label-sm rounded-sm tabular-nums">5</span>
+        </button>
+        <div class="flex items-center gap-sm pl-sm border-l border-border">
+          <img src="images/image_1.png" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Chidi Nwosu</span>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Editor-in-Chief</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="p-lg flex flex-col gap-lg">
+
+      <!-- Page Header + Date Filter -->
+      <section class="flex items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-ink-black" data-design-text-token="headline-lg">Newsroom Overview</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Monday, December 21, 2026 · Editorial throughput, reader reach, and moderation queues.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <select aria-label="Date range" class="px-md py-xs border border-border rounded bg-paper-white font-body text-label-md text-ink-black">
+            <option>Last 7 Days</option>
+            <option>Last 30 Days</option>
+            <option>Today</option>
+          </select>
+          <a href="#create" class="px-md py-xs bg-primary text-on-primary rounded font-body text-label-md flex items-center gap-xs" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>New Article
+          </a>
+        </div>
+      </section>
+
+      <!-- 8 Summary KPI Cards (4x2 grid) -->
+      <section class="grid grid-cols-4 gap-md">
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">TOTAL ARTICLES</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">4,812</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+42 this week</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PUBLISHED (7D)</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">184</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">26.3 stories / day</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">ACTIVE DRAFTS</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">39</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">12 updated today</span>
+        </div>
+        <div class="bg-paper-white border border-border border-t-2 border-t-primary p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">PENDING APPROVALS</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">7</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">2 urgent investigations</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">SCHEDULED</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">4</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Next at 6:00 AM WAT</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">TOTAL READERS</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">128,450</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">+4.2% vs prior 7d</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">NEWSLETTER SUBSCRIBERS</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">46,920</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">68.4% avg open rate</span>
+        </div>
+        <div class="bg-paper-white border border-border p-md flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">PENDING COMMENTS</span>
+          <span class="font-headline text-headline-lg text-ink-black tabular-nums" data-design-text-token="headline-lg">14</span>
+          <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">3 flagged by readers</span>
+        </div>
+      </section>
+
+      <!-- Middle Row: Publishing Activity Chart + Articles Awaiting Review -->
+      <div class="grid grid-cols-12 gap-md">
+
+        <!-- Publishing & Traffic Overview (7 cols) -->
+        <section class="col-span-7 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Publishing Activity &amp; Reader Traffic (7 Days)</h2>
+            <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">1.42M pageviews</span>
+          </div>
+          <!-- Clean CSS Bar Chart -->
+          <div class="h-44 flex items-end justify-between gap-md pt-md border-b border-border pb-sm">
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-ink-black h-24"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Mon</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-ink-black h-32"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Tue</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-ink-black h-28"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Wed</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-primary h-36"></div>
+              <span class="font-body text-caption text-ink-black" data-design-text-token="caption">Thu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-ink-black h-28"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Fri</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-border h-20"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Sat</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-xs">
+              <div class="w-full bg-ink-black h-24"></div>
+              <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Sun</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between font-body text-caption text-on-surface-variant">
+            <span data-design-text-token="caption">Peak: Thursday (CBN Policy Report · 284K views)</span>
+            <span data-design-text-token="caption">Newsletter growth: +1,140 net</span>
+          </div>
+        </section>
+
+        <!-- Articles Awaiting Review (5 cols) -->
+        <section class="col-span-5 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Editorial Review</h2>
+            <a href="#review" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Open Queue (7) →</a>
+          </div>
+          <div class="divide-y divide-border flex flex-col">
+            <div class="py-sm flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-primary uppercase" data-design-text-token="label-sm">INVESTIGATION · UNDER REVIEW</span>
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Inside the Grid: Industrial Power Contracts</span>
+                <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Adebayo Ogunlesi · 24m ago</span>
+              </div>
+              <a href="#review-detail" class="px-sm py-xs border border-ink-black rounded font-body text-label-sm text-ink-black shrink-0" data-design-text-token="label-sm">Review</a>
+            </div>
+            <div class="py-sm flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">POLITICS · SUBMITTED</span>
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Senate Committee Reviews Electoral Reform Bill</span>
+                <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Fatima Mohammed · 1h ago</span>
+              </div>
+              <a href="#review-detail" class="px-sm py-xs border border-ink-black rounded font-body text-label-sm text-ink-black shrink-0" data-design-text-token="label-sm">Review</a>
+            </div>
+            <div class="py-sm flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <span class="font-body text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">BUSINESS · CHANGES REQUESTED</span>
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Apapa Freight Corridor: Q1 Throughput Data</span>
+                <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Ngozi Eze · 3h ago</span>
+              </div>
+              <a href="#review-detail" class="px-sm py-xs border border-border rounded font-body text-label-sm text-ink-black shrink-0" data-design-text-token="label-sm">Open</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Row: Top-Performing Articles + Recent Activity & Scheduled -->
+      <div class="grid grid-cols-12 gap-md">
+
+        <section class="col-span-7 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Top-Performing Articles (Today)</h2>
+            <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Views · Avg Read</span>
+          </div>
+          <div class="divide-y divide-border flex flex-col">
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Nigeria&#39;s Economic Outlook: What Businesses Should Expect</span>
+                <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Business · Ngozi Eze</span>
+              </div>
+              <span class="font-body text-label-md text-ink-black tabular-nums shrink-0" data-design-text-token="label-md">94,210 · 4m 18s</span>
+            </div>
+            <div class="py-sm flex items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-md text-ink-black" data-design-text-token="label-md">Lagos Blue Line Extends Night Commuter Schedule</span>
+                <span class="font-body text-caption text-on-surface-variant" data-design-text-token="caption">Metro · Adebayo Ogunlesi</span>
+              </div>
+              <span class="font-body text-label-md text-ink-black tabular-nums shrink-0" data-design-text-token="label-md">61,880 · 3m 05s</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="col-span-5 bg-paper-white border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-border pb-sm">
+            <h2 class="font-headline text-headline-sm text-ink-black" data-design-text-token="headline-sm">Upcoming Scheduled &amp; Moderation</h2>
+            <a href="#logs" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Activity Log →</a>
+          </div>
+          <div class="divide-y divide-border flex flex-col">
+            <div class="py-sm flex items-center justify-between">
+              <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">Morning Briefing: Dec 22 Edition</span>
+              <span class="font-body text-caption text-on-surface-variant tabular-nums" data-design-text-token="caption">Tomorrow 06:00</span>
+            </div>
+            <div class="py-sm flex items-center justify-between">
+              <span class="font-body text-body-sm text-ink-black" data-design-text-token="body-sm">3 flagged comments on &#34;CBN Liquidity&#34;</span>
+              <a href="#moderation" class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Moderate</a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+
+
+</body></html>
