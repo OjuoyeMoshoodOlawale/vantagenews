@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS users (
   role enum('journalist','admin') NOT NULL DEFAULT 'journalist',
   approval_status enum('PENDING','APPROVED','REJECTED','SUSPENDED') NOT NULL DEFAULT 'PENDING',
   created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS user_sessions (
   token_hash char(64) PRIMARY KEY,
   user_id char(36) NOT NULL,
@@ -32,4 +32,4 @@ CREATE TABLE IF NOT EXISTS articles (
   avg_read_seconds int NOT NULL DEFAULT 0,
   completion_pct tinyint NOT NULL DEFAULT 0,
   FOREIGN KEY (author_id) REFERENCES users(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;

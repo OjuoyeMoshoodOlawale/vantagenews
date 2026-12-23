@@ -18,6 +18,9 @@ Front-end gaps and build order: HANDOVER.md.
 - Start with `git pull --rebase`. Finish: run `npm test`, update Status above, commit, `git push origin main`. Never force-push.
 - The repo is public: never commit `.env`, tokens, passwords or real user data. Ask the owner for access; do not store a token in the remote URL or any file.
 
+## Database compatibility
+Tables must not set their own charset or collation: they inherit the database default, or foreign keys fail on MySQL. Test on MySQL 8 as well as MariaDB.
+
 ## Source of truth
 The Stitch export in `design/`: `vantage_news_design_system.md`, screens 99/100, and `phase_6.1` to `6.4` specs.
 Do not redesign the public newspaper. Keep diffs small and match existing conventions.
