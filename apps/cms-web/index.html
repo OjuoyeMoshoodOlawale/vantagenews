@@ -3,7 +3,7 @@
 <h1>VANTAGE CMS</h1><p id="msg" role="status"></p>
 <form id="auth"><label>Full name (sign-up only)<input name="fullName" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password (10+ characters)<input name="password" type="password" required></label><button value="login">Sign in</button><button value="register">Request journalist access</button><p><button type="button" data-mail="forgot">Forgot password</button><button type="button" data-mail="resend">Resend verification</button></p></form>
 <form id="reset" hidden><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><button>Set new password</button></form>
-<div id="app" hidden><p id="who"></p><div id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><p><a href="/cms/analytics">Open analytics dashboard</a></p></div><h2>Write an article</h2><form id="art"><input name="headline" placeholder="Headline" aria-label="Headline" required minlength="10"><select name="desk" aria-label="Desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><textarea name="body" rows="8" style="width:100%" aria-label="Article text" placeholder="Article text (50+ characters)" required minlength="50"></textarea><button>Submit for review</button></form><h2>My articles</h2><ul id="mine"></ul><div id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></div><button id="out">Sign out</button></div>
+<div id="app" hidden><p id="who"></p><div id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><p><a href="/cms/analytics">Open analytics dashboard</a></p></div><h2>Write an article</h2><form id="art"><input name="headline" placeholder="Headline" aria-label="Headline" required minlength="10"><select name="desk" aria-label="Desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><textarea name="body" rows="8" style="width:100%" aria-label="Article text" placeholder="Article text (50+ characters)" required minlength="50"></textarea><label>Photo (optional; JPEG, PNG or WebP, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form><h2>My articles</h2><ul id="mine"></ul><div id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></div><button id="out">Sign out</button></div>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t;
 async function api(path,body,method=body?'POST':'GET'){
@@ -28,12 +28,15 @@ async function queue(){
   const rows=await api('articles/submitted');
   $('#queue').replaceChildren(...rows.map(a=>{
     const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input','');body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
-    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),body,note,
+    const pic=el('img','');if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
+    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,
       btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue)));
     li.append(d);return li}));
   if(!rows.length)$('#queue').textContent='Nothing to review.'}
 $('#art').onsubmit=async e=>{e.preventDefault();say('');
-  try{await api(editing?`articles/${editing}`:'articles',Object.fromEntries(new FormData(e.target)),editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}};
+  try{const d=Object.fromEntries(new FormData(e.target)),file=d.photo;delete d.photo;
+    if(file&&file.size){const f=new FormData();f.append('photo',file);const r=await fetch('/api/v1/uploads',{method:'POST',headers:{'x-requested-with':'vantage'},body:f}),u=await r.json();if(!r.ok)throw Error(u.message);d.image=u.image}
+    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}};
 $('#auth').onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntries(new FormData(e.target));
   try{if(e.submitter.value=='register'){await api('auth/register',d);return say('Request sent. Verify your email using the link we sent; an administrator then has to approve you.')}
     const u=await api('auth/login',d);$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;

@@ -58,6 +58,14 @@ test('journalist approval is enforced by the API', async () => {
     assert.deepStrictEqual([sum.views, sum.clicks, sum.average, sum.median, sum.depth], [1, 1, 40, 40, [100, 100, 100, 100]]);
     assert.equal((await call('/admin/analytics/summary?days=5', 'GET', undefined, admin)).status, 400);
     assert.equal((await call('/admin/analytics/summary', 'GET', undefined, writer)).status, 403);
+    const upload = (bytes) => { const f = new FormData(); f.append('photo', new Blob([bytes]), 'p.png'); return fetch(base + '/uploads', { method: 'POST', headers: { cookie: writer, 'x-requested-with': 'vantage' }, body: f }); };
+    assert.equal((await upload(Buffer.from('<svg onload=alert(1)>'))).status, 400);
+    const png = await require('sharp')({ create: { width: 20, height: 20, channels: 3, background: '#000' } }).png().toBuffer();
+    const { image } = await (await upload(png)).json();
+    assert.match(image, /^[a-f0-9]{32}\.jpg$/);
+    assert.equal((await call('/articles', 'POST', { ...art, headline: 'Another story with a photo', image: '../x.jpg' }, writer)).status, 400);
+    assert.equal((await call('/articles', 'POST', { ...art, headline: 'Another story with a photo', image }, writer)).status, 200 + 1);
+    require('node:fs').unlinkSync(require('node:path').join(__dirname, '../public/img', image));
     await db.query(`UPDATE articles SET headline = '<script>x</script>' WHERE id = ?`, [id]);
     const html = await (await fetch(base.replace('/api/v1', `/news/${id}`))).text();
     assert.ok(html.includes('&#60;script&#62;x') && !html.includes('<script>x'));

@@ -1,11 +1,17 @@
 import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { Admin, Staff, text } from './auth';
 import { all, run } from './db';
+import { UPLOADED } from './uploads';
 
 const DESKS = ['Business', 'Politics', 'Investigations', 'Metro'];
 const fields = (b: any) => {
   if (!DESKS.includes(b?.desk)) throw new BadRequestException('Unknown desk');
   return [text(b.headline, 10, 255).trim(), b.desk, text(b.body, 50, 50_000)];
+};
+const photo = (v: unknown) => {
+  if (v === undefined || v === null || v === '') return null;
+  if (typeof v !== 'string' || !UPLOADED.test(v)) throw new BadRequestException('Invalid image');
+  return v;
 };
 const unique = (e: any): never => {
   if (e.code === 'ER_DUP_ENTRY') throw new ConflictException('An article already has that headline');
@@ -16,27 +22,27 @@ const unique = (e: any): never => {
 export class ArticlesController {
   @Get('mine')
   mine(@Req() req: any) {
-    return all('SELECT id, headline, desk, body, status, review_note FROM articles WHERE author_id = ? ORDER BY id DESC', [req.user.id]);
+    return all('SELECT id, headline, desk, body, image, status, review_note FROM articles WHERE author_id = ? ORDER BY id DESC', [req.user.id]);
   }
 
   @Post()
   async create(@Body() b: any, @Req() req: any) {
-    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, status) VALUES (?,?,?,?,'SUBMITTED')`, [req.user.id, ...fields(b)]).catch(unique);
+    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status) VALUES (?,?,?,?,?,'SUBMITTED')`, [req.user.id, ...fields(b), photo(b.image)]).catch(unique);
     return { id: r.insertId, status: 'SUBMITTED' };
   }
 
   // Only the author can change an article, and only after it was returned.
   @Put(':id')
   async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
-    const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
-      [...fields(b), id, req.user.id]).catch(unique);
+    const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
+      [...fields(b), photo(b.image), id, req.user.id]).catch(unique);
     if (!r.affectedRows) throw new NotFoundException();
     return { id, status: 'SUBMITTED' };
   }
 
   @Get('submitted') @UseGuards(Admin)
   submitted() {
-    return all(`SELECT a.id, a.headline, a.desk, a.body, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'SUBMITTED' ORDER BY a.id`);
+    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'SUBMITTED' ORDER BY a.id`);
   }
 
   @Post(':id/:action') @HttpCode(200) @UseGuards(Admin)

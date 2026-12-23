@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { all, db, run } from './db';
 import { Admin, Csrf, Staff, cookie, sha, text, token } from './auth';
 import { sendLink } from './mail';
+import { UploadsController } from './uploads';
 import { ArticlesController } from './articles';
 import { NewsController, TrackController } from './public';
 
@@ -167,7 +168,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, UploadsController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}
