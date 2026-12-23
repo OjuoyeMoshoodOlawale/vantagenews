@@ -14,7 +14,8 @@ nav{border-block:1px solid var(--ink);border-bottom-width:2px}nav .wrap{display:
 .lead h2{font-size:42px;margin:6px 0 12px}.dek{font:18px/1.6 'Source Serif 4',Georgia,serif;color:#475569;margin:0 0 10px}small{color:var(--mut)}
 .rail h2{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:0}.rail a{display:block;border-bottom:1px solid var(--line);padding:12px 0}.rail h3{margin:4px 0;font-size:17px}.rail i{font:700 22px 'Playfair Display',serif;color:var(--red);margin-right:10px}
 article h1{font-size:40px;margin:8px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{white-space:pre-wrap;font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
-@media(max-width:800px){.cols{grid-template-columns:1fr}.lead h2,article h1{font-size:30px}nav .wrap{gap:20px}}`;
+img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}.band{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:40px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lead h2,article h1{font-size:30px}nav .wrap{gap:20px}}`;
 
 const page = (title: string, path: string, main: string, desk = '', head = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
@@ -26,6 +27,8 @@ const page = (title: string, path: string, main: string, desk = '', head = '') =
 <main class="wrap">${main}</main></body></html>`;
 const link = (a: any, inner: string) => `<a data-id="${a.id}" href="/news/${a.id}">${inner}</a>`;
 const dek = (body: string | null) => esc((body ?? '').replace(/\s+/g, ' ').slice(0, 160));
+const img = (a: any) => (a.image ? `<img src="/img/${esc(a.image)}" alt="" loading="lazy">` : '');
+const card = (a: any) => link(a, `${img(a)}<span class="kick">${esc(a.desk)}</span><h3>${esc(a.headline)}</h3><small>By ${esc(a.author)}</small>`);
 const clicks = `<script>document.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a)navigator.sendBeacon('/api/v1/track/'+a.dataset.id,new Blob(['{"kind":"click"}'],{type:'application/json'}))})</script>`;
 
 @Controller('news')
@@ -33,20 +36,20 @@ export class NewsController {
   @Get()
   async list(@Query('desk') q: string, @Res() res: any) {
     const desk = DESKS.includes(q) ? q : '';
-    const [lead, ...rest] = await all(`SELECT a.id, a.headline, a.desk, a.body, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id
+    const [lead, ...rest] = await all(`SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id
       WHERE a.status = 'PUBLISHED' AND (? = '' OR a.desk = ?) ORDER BY a.id DESC LIMIT 20`, [desk, desk]);
     const main = lead
-      ? `<div class="cols"><section class="lead">${link(lead, `<span class="kick">${esc(lead.desk)} · Lead report</span><h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead.body)}</p><small>By ${esc(lead.author)}</small>`)}</section>
-        <aside class="rail"><h2>Top stories</h2>${rest.map((a) => link(a, `<span class="kick">${esc(a.desk)}</span><h3>${esc(a.headline)}</h3>`)).join('')}</aside></div>`
+      ? `${desk ? `<h1 class="band">${desk}</h1>` : ''}<div class="cols"><section class="lead">${link(lead, `${img(lead)}<span class="kick">${esc(lead.desk)} · Lead report</span><h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead.body)}</p><small>By ${esc(lead.author)}</small>`)}</section>
+        <aside class="rail"><h2>Top stories</h2>${rest.slice(0, 4).map((a) => link(a, `<span class="kick">${esc(a.desk)}</span><h3>${esc(a.headline)}</h3>`)).join('')}</aside></div>${rest.length > 4 ? `<h2 class="band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; the World'}</h2><div class="grid">${rest.slice(4).map(card).join('')}</div>` : ''}`
       : '<p>No stories in this section yet.</p>';
     res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk));
   }
 
   @Get(':id')
   async article(@Param('id', ParseIntPipe) id: number, @Res() res: any) {
-    const [a] = await all(`SELECT a.headline, a.body, a.desk, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.id = ? AND a.status = 'PUBLISHED'`, [id]);
+    const [a] = await all(`SELECT a.headline, a.body, a.desk, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.id = ? AND a.status = 'PUBLISHED'`, [id]);
     if (!a) throw new NotFoundException();
-    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.headline, author: { '@type': 'Person', name: a.author } }).replace(/</g, '\\u003c');
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.headline, author: { '@type': 'Person', name: a.author }, ...(a.image ? { image: `${site()}/img/${a.image}` } : {}) }).replace(/</g, '\\u003c');
     // Counts visible time and deepest scroll; sent once, when the reader first leaves or hides the page.
     const track = `<script>const send=b=>navigator.sendBeacon('/api/v1/track/${id}',new Blob([JSON.stringify(b)],{type:'application/json'}));
 send({kind:'view'});let seconds=0,depth=0,sent=false;
@@ -56,9 +59,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sen
     const most = await all(`SELECT a.id, a.headline FROM articles a LEFT JOIN article_events e ON e.article_id = a.id AND e.kind = 'view'
       WHERE a.status = 'PUBLISHED' AND a.id <> ? GROUP BY a.id ORDER BY a.views + COUNT(e.id) DESC LIMIT 3`, [id]);
     const minutes = Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 200));
-    const main = `<div class="cols"><article><span class="kick">${esc(a.desk)}</span><h1>${esc(a.headline)}</h1><p class="by"><b>${esc(a.author)}</b><br><small>${minutes} min read</small></p><div class="text">${esc(a.body ?? '')}</div></article>
+    const main = `<div class="cols"><article><span class="kick">${esc(a.desk)}</span><h1>${esc(a.headline)}</h1><p class="by"><b>${esc(a.author)}</b><br><small>${minutes} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
       <aside class="rail"><h2>Most read</h2>${most.map((m, i) => link(m, `<h3><i>0${i + 1}</i>${esc(m.headline)}</h3>`)).join('')}</aside></div>`;
-    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>`));
+    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : ''}`));
   }
 }
 

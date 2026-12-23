@@ -22,6 +22,8 @@ import { all, db, migrate, run } from './db';
   ]) await run(`INSERT IGNORE INTO articles (author_id,headline,desk,views,clicks,avg_read_seconds,completion_pct,status) VALUES (?,?,?,?,?,?,?,'PUBLISHED')`, [author.id, ...a]);
   await run(`UPDATE articles SET body = 'Sample article text for local testing. This is not a real news report.' WHERE body IS NULL`);
   await run(`UPDATE users SET email_verified_at = now() WHERE email LIKE '%@demo.test' AND email_verified_at IS NULL`);
+  for (const [start, n] of [['Nigeria’s 2027', 1], ['Senate tax', 2], ['Apapa port', 3], ['Fuel queue', 8]])
+    await run('UPDATE articles SET image = ? WHERE headline LIKE ? AND image IS NULL', [`demo-${n}.jpg`, `${start}%`]);
   console.log('Demo data ready');
   await db.end();
 })();
