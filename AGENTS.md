@@ -1,6 +1,8 @@
 # VANTAGE NEWS: agent handover
 Read this first in every new session. Update "Status" before you finish.
 
+Front-end gaps and build order: HANDOVER.md.
+
 ## Status
 - Done: MySQL schema and seed, sign-up/login/approval API and screens, admin-only analytics page (static sample data), one end-to-end test; article lists read from MySQL via `/api/v1/admin/analytics/articles`. Setup is in README.md.
 - Also done: article submit, return and publish (`articles.ts`, `002_review.sql`).
