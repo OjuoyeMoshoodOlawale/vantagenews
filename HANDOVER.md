@@ -10,7 +10,8 @@ Read a screen's `screen.png` and `code.html` before building it.
 | 99 analytics dashboard (desktop) | Built from it, adapted rather than pixel-exact. Some data is sample. |
 | 100 analytics dashboard (mobile) | Responsive version of 99; not compared with screen 100. |
 | 33-42 sign in, register, verify, reset | Working logic on one plain page. Design NOT applied. |
-| 11-12 article detail | Plain `/news/:id` placeholder. Design NOT applied. |
+| 04-07 homepage | Partly built at `/news`: masthead, sections, lead story, top stories. No images, ads, breaking bar or lower sections. |
+| 11-12 article detail | Partly built at `/news/:id`: headline, byline, body, most read. No images, sharing or comments. |
 | All other screens | Not built. 73-74 review has a plain working version on the sign-in page. |
 
 ## Build order

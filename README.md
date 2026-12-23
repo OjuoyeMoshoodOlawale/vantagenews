@@ -49,4 +49,4 @@ Do not seed. Set `NODE_ENV=production`, use HTTPS and a non-root database user. 
 4. Review the diff, then ask Claude to update the Status section of AGENTS.md and push to `main`.
 
 ## Not built yet
-the approved public website design (`/news` is a plain placeholder), date ranges for article lists, and the other dashboard figures (marked "sample") from real data, bot filtering.
+the rest of the public website design (see HANDOVER.md), date ranges for article lists, and the other dashboard figures (marked "sample") from real data, bot filtering.
