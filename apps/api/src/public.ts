@@ -1,6 +1,7 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
 import { sectionNames } from './sections';
 import { HUBS } from './hubs';
+import { adSlot } from './ads';
 import { settings } from './settings';
 import { all, run } from './db';
 
@@ -28,6 +29,7 @@ input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:3p
 .tabs{display:flex;gap:22px;overflow-x:auto;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap;margin-bottom:14px}.tabs .on{color:var(--red);border-bottom:2px solid var(--red)}.hub{font-size:40px;border:0}
 .feature{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;background:var(--off);border-top:3px solid var(--gold);padding:24px;margin-top:20px}.feature h2{font-size:32px;margin:10px 0}.feature>div:only-child{grid-column:1/-1}
 .feature.dark{background:var(--ink);color:#fff;border-color:var(--red)}.feature.dark small{color:#cbd5e1}@media(max-width:700px){.feature{grid-template-columns:1fr}.hub{font-size:28px}}
+.ad{background:var(--off);border:1px solid var(--line);text-align:center;padding:12px;margin-top:32px}.ad small{display:block;font-size:10px;letter-spacing:.1em}.ad a{display:block}.ad img{aspect-ratio:auto;max-height:200px;width:auto;max-width:100%;margin:8px auto}
 footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
@@ -37,7 +39,7 @@ export const page = (title: string, path: string, main: string, desk = '', head 
 <meta name="description" content="${esc(settings.description)}">${settings.indexable ? '' : '<meta name="robots" content="noindex,nofollow">'}
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"><style>${CSS}</style>${head}</head>
-<body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
+<body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
 <div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>${esc(settings.tagline)}</b></div><a href="/login">Staff sign in</a></div></div>
 <header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">${esc(settings.motto)}</div><div><a href="/news/search">Search</a> &nbsp; <a href="/news/newsletter">Newsletter</a> &nbsp; <a class="btn" href="/register">Write for us</a></div></header>
 <nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${sections.map((d) => `<a href="/news?desk=${encodeURIComponent(d)}"${d === desk ? ' class="on"' : ''}>${esc(d)}</a>`).join('')}</div></nav>${flash}
@@ -75,6 +77,7 @@ export class NewsController {
       const tail = rest.slice(10, 14);
       main = `${desk ? `<h1 class="head band" style="margin-top:0">${desk}</h1>` : ''}<div class="cols"><section class="lead">${link(lead, `${img(lead)}${kicker(lead)}<h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead)}</p><small><b>By ${esc(lead.author)}</b> · ${minutes(lead.body)} min read</small>`)}</section>
         <aside><h2 class="head">Top Stories</h2>${top.map((a) => link(a, `${kicker(a)}<h3>${esc(a.headline)}</h3><p>${dek(a, 100)}</p>`, 'item')).join('')}</aside></div>
+        ${await adSlot('home')}
         ${more.length ? `<h2 class="head band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; The World'}</h2><div class="grid">${more.map(card).join('')}</div>` : ''}
         ${tail.length ? `<h2 class="head band">In Case You Missed It</h2><div class="four">${tail.map(card).join('')}</div>` : ''}
         <section class="most"><h2 class="head">Most Read</h2><div class="four">${await mostRead()}</div></section>`;
@@ -109,7 +112,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sen
       <form id="cf"><p><input name="name" required minlength="2" maxlength="60" placeholder="Your name" aria-label="Your name" style="width:100%"></p><p><textarea name="body" required minlength="3" maxlength="1000" rows="4" placeholder="Join the discussion" aria-label="Comment" style="width:100%;font:inherit;padding:10px"></textarea></p><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn">Post comment</button> <span id="cm" role="status"></span><p><small>Comments appear after an editor approves them.</small></p></form></section>
       <script>document.getElementById('cf').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('cm');fetch('/api/v1/comments/${id}',{method:'POST',headers:{'content-type':'application/json','x-requested-with':'vantage'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(r=>{if(!r.ok)throw 0;f.reset();m.textContent='Thank you. Your comment is waiting for approval.'}).catch(()=>m.textContent='That did not work. Please try again shortly.')}</script>`;
     const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${hero}<div class="text">${esc(a.body ?? '')}</div></article>
-      <aside><h2 class="head">Most Read</h2>${await mostRead(id)}</aside></div>`;
+      <aside><h2 class="head">Most Read</h2>${await mostRead(id)}${await adSlot('article')}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
     res.type('html').send(page(a.headline, `/news/${id}`, main + discussion + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
   }

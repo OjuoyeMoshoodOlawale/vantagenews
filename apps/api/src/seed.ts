@@ -28,6 +28,9 @@ import { all, db, migrate, run } from './db';
   for (const [start, n] of [['Nigeria’s 2027', 1], ['Senate tax', 2], ['Apapa port', 3], ['Fuel queue', 8]])
     await run('UPDATE articles SET image = ? WHERE headline LIKE ? AND image IS NULL', [`demo-${n}.jpg`, `${start}%`]);
   await demo();
+  if (!(await all('SELECT 1 FROM ads LIMIT 1')).length)
+    await run(`INSERT INTO ads (title, advertiser, url, placement, starts, ends) VALUES ('Get the Vantage Briefing in your inbox', 'House ad (demo)', ?, 'home', CURDATE(), CURDATE() + INTERVAL 90 DAY)`,
+      [`${(process.env.PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, '')}/news/newsletter`]);
   console.log('Demo data ready');
   await db.end();
 })();

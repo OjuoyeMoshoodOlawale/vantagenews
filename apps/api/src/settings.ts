@@ -36,7 +36,7 @@ export class SeoController {
   @Get('robots.txt')
   robots(@Res() res: any) {
     res.type('text/plain').send(settings.indexable
-      ? `User-agent: *\nDisallow: /api/\nDisallow: /cms/\nDisallow: /news/search\nSitemap: ${base()}/sitemap.xml\n`
+      ? `User-agent: *\nDisallow: /api/\nDisallow: /cms/\nDisallow: /ads/\nDisallow: /news/search\nSitemap: ${base()}/sitemap.xml\n`
       : 'User-agent: *\nDisallow: /\n');
   }
 

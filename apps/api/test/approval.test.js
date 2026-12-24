@@ -10,7 +10,7 @@ test('journalist approval is enforced by the API', async () => {
   await migrate();
   assert.match(process.env.DATABASE_URL ?? '', /_test$/, 'DATABASE_URL must end in _test');
   await db.query(`DELETE FROM sections WHERE name = 'Health'`);
-  for (const t of ['comments', 'subscribers', 'media', 'articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
+  for (const t of ['ads', 'comments', 'subscribers', 'media', 'articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
   await db.query(`INSERT INTO users (id,email,password_hash,full_name,role,approval_status) VALUES (UUID(),'admin@x.ng',?,'Admin','admin','APPROVED')`, [await argon2.hash('admin-password-1')]);
   const app = await NestFactory.create(AppModule, { logger: false });
   await app.listen(0);
@@ -132,6 +132,17 @@ test('journalist approval is enforced by the API', async () => {
     const [waiting] = await (await call('/admin/comments', 'GET', undefined, admin)).json();
     assert.equal((await call(`/admin/comments/${waiting.id}/approve`, 'POST', {}, admin)).status, 204);
     assert.ok((await (await fetch(site + '/' + id)).text()).includes('&#60;b&#62;Great story'));
+    const ad = { title: 'Buy <now>', advertiser: 'Acme', url: 'https://example.com/x', placement: 'home', starts: '2000-01-01', ends: '2999-01-01' };
+    assert.equal((await call('/admin/ads', 'POST', ad, writer)).status, 403);
+    assert.equal((await call('/admin/ads', 'POST', { ...ad, url: 'javascript:alert(1)' }, admin)).status, 400);
+    assert.equal((await call('/admin/ads', 'POST', { ...ad, starts: '2026-02-31' }, admin)).status, 400);
+    const { id: adId } = await (await call('/admin/ads', 'POST', ad, admin)).json();
+    assert.ok((await (await fetch(site)).text()).includes('Buy &#60;now&#62;'));
+    const click = () => fetch(`${root2}/ads/${adId}`, { redirect: 'manual' });
+    const root2 = base.replace('/api/v1', '');
+    assert.equal((await click()).headers.get('location'), ad.url);
+    await call(`/admin/ads/${adId}`, 'PUT', { active: false }, admin);
+    assert.equal((await click()).status, 404);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);
