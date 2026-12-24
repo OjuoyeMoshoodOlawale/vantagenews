@@ -64,6 +64,10 @@ test('journalist approval is enforced by the API', async () => {
     assert.ok((await (await call('/sections')).json()).includes('Health'));
     const post = await (await call('/articles', 'POST', { ...art, headline: 'Admin posts in the health section', desk: 'Health' }, admin)).json();
     assert.equal(post.status, 'PUBLISHED');
+    const edit = { ...art, headline: 'Admin edited the health headline', desk: 'Health' };
+    assert.equal((await call(`/articles/${post.id}`, 'PUT', edit, writer)).status, 404);
+    assert.equal((await (await call(`/articles/${post.id}`, 'PUT', edit, admin)).json()).status, 'PUBLISHED');
+    assert.equal((await call('/admin/analytics/daily', 'GET', undefined, admin)).status, 200);
     await call('/sections/Health', 'PUT', { visible: false }, admin);
     assert.equal((await call('/articles', 'POST', { ...art, headline: 'Posting to a hidden section', desk: 'Health' }, writer)).status, 400);
     const upload = (bytes) => { const f = new FormData(); f.append('photo', new Blob([bytes]), 'p.png'); return fetch(base + '/uploads', { method: 'POST', headers: { cookie: writer, 'x-requested-with': 'vantage' }, body: f }); };

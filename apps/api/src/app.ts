@@ -152,6 +152,12 @@ class AnalyticsController {
     };
   }
 
+  @Get('daily')
+  daily() {
+    return all(`SELECT DATE_FORMAT(created_at, '%a %d') label, COUNT(*) views FROM article_events
+      WHERE kind = 'view' AND created_at >= CURDATE() - INTERVAL 6 DAY GROUP BY DATE(created_at), label ORDER BY DATE(created_at)`);
+  }
+
   @Get('articles')
   articles() {
     // Seeded demo figures are the starting point; tracked events add to or replace them.

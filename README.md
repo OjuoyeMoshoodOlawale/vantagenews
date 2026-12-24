@@ -1,64 +1,35 @@
-# VANTAGE NEWS CMS
+# VANTAGE NEWS
 
-One repository: NestJS API (`apps/api`), CMS pages (`apps/cms-web`), MySQL.
+Newspaper website and editorial CMS in one repository: NestJS (`apps/api`), CMS pages (`apps/cms-web`), MySQL, approved design in `design/`.
 
-## Setup, step by step
-1. Install Node.js 22 and XAMPP (or any MySQL 8 / MariaDB server with phpMyAdmin).
-2. Start MySQL, open phpMyAdmin, create a database `vantage` with collation `utf8mb4_unicode_ci`.
-3. Copy `.env.example` to `.env` and set your database user and password (URL-encode special characters).
-4. `npm install`
-5. `npm run build`
-6. `npm run seed` creates the tables, demo accounts and sample articles.
-7. `npm start`, then open http://localhost:3000 (staff sign in at /login)
+## Progress
+24 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
 
-## Demo accounts (local only), password `Demo-Pass-2026!`
-| Email | Role | State |
-|---|---|---|
-| admin@demo.test | admin | approved |
-| chidi@demo.test | journalist | approved |
-| amina@demo.test, emeka@demo.test | journalist | waiting for approval |
+**Working:** news homepage, sections and articles; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing; photo upload; admin-managed sections; view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
 
-Try it: sign in as amina (refused), sign in as admin and approve her, sign out, sign in as amina again.
+**Not built:** search and hubs, reader accounts, comments, newsletters, ads, media library, roles, settings.
 
-## Articles
-A journalist signs in, writes and submits. An admin opens it under "Articles to review", then publishes it or returns it with a note. A returned article can be edited and resubmitted. Published articles appear at http://localhost:3000/news.
-
-## Readership tracking
-The news pages record views, headline clicks, visible reading time and scroll depth, with no cookies or IP addresses. Seeded figures are demo starting values; views and clicks add to them, and the first tracked read replaces the demo reading time and completion. The figures are not bot-filtered and can be inflated by anyone calling the tracking endpoint, so do not bill advertisers on them.
-
-## Email verification and password reset
-New journalists must open the emailed link before an admin can approve them. "Forgot password" sends a 30-minute link. Without `SMTP_URL` the links are printed in the terminal (development only). In production set `SMTP_URL`, `MAIL_FROM` and `PUBLIC_URL`.
-
-## Login protection
-Five wrong passwords lock an account for 15 minutes; a password reset unlocks it. Every POST or PUT to the API (except tracking) must send `X-Requested-With: vantage`, so add it in Postman or any new client.
-
-## Sections and admin posts
-Sign in at `/login` as an admin. Under **Sections** add a section (it appears in the site menu) or hide one. Under **Publish an article** choose the section and publish; admin posts skip review.
-
-## Photos
-Journalists can attach one JPEG, PNG or WebP (up to 5 MB) to an article. Uploads are saved in `apps/api/public/img`, which git ignores except the demo files, so back that folder up on your server.
-
-## Pages
-`/` opens the newspaper (`/news`). Staff pages: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`.
+## First setup
+1. Install Node.js 22+ and MySQL 8+ (Docker, XAMPP or a server with phpMyAdmin).
+2. Create a database: `vantage`, `utf8mb4`.
+   Docker: `docker run --name my-mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -p 3306:3306 -d mysql:latest`, then
+   `docker exec my-mysql mysql -uroot -e "CREATE DATABASE vantage CHARACTER SET utf8mb4"` (local use only).
+3. Copy `.env.example` to `.env` and set `DATABASE_URL`.
+4. `npm install`, `npm run build`, `npm run seed`.
 
 ## Daily development (two terminals)
-Terminal 1: `npm run dev` and leave it running. Terminal 2: `git pull`. The app rebuilds and restarts itself; refresh the browser. Run `npm install` only when `package.json` changed, and `npm run seed` for new demo data.
+Terminal 1: `npm run dev`, left running. Terminal 2: `git pull`, then refresh the browser. Run `npm install` only when `package.json` changed.
+
+## Pages and demo accounts
+`http://localhost:3000` opens the news. Staff sign in at `/login`; new journalists use `/register`.
+Password for all demo accounts: `Demo-Pass-2026!` (local only). `admin@demo.test` (admin), `chidi@demo.test` (journalist), `amina@demo.test` (waiting for approval).
 
 ## Tests
-Create a second database `vantage_test`. The test **deletes all rows**.
+The test **deletes all rows**. Use a separate database ending in `_test`:
 
-    DATABASE_URL=mysql://root@localhost:3306/vantage_test npm test
-
-PowerShell: `$env:DATABASE_URL="mysql://root@localhost:3306/vantage_test"; npm test`
+    $env:DATABASE_URL="mysql://root@localhost:3306/vantage_test"; npm test
 
 ## Production
-Do not seed. Set `NODE_ENV=production`, use HTTPS and a non-root database user. Create the first admin from `apps/api` with `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters) set: `npm run create-admin`.
+Never seed. Set `NODE_ENV=production`, `PUBLIC_URL`, `SMTP_URL`, `MAIL_FROM`; use HTTPS and a non-root database user. Create the first admin from `apps/api` with `ADMIN_EMAIL` and `ADMIN_PASSWORD` set: `npm run create-admin`. Back up the database and `apps/api/public/img`.
 
-## Working with Claude
-1. Open this folder in Claude Code (or attach the repo to a chat).
-2. Start with: "Read AGENTS.md and README.md, run the tests, then tell me the next task."
-3. Ask for one feature at a time, with a test.
-4. Review the diff, then ask Claude to update the Status section of AGENTS.md and push to `main`.
-
-## Not built yet
-the rest of the public website design (see HANDOVER.md), date ranges for article lists, and the other dashboard figures (marked "sample") from real data, bot filtering.
+API writes need the header `X-Requested-With: vantage` (except reader tracking). Tracking stores no cookies or IP addresses and is not bot-filtered.

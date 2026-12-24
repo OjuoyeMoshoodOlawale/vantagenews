@@ -4,16 +4,11 @@ Read this first in every new session. Update "Status" before you finish.
 Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on every page. Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
 
 ## Status
-- Done: MySQL schema and seed, sign-up/login/approval API and screens, admin-only analytics page (static sample data), one end-to-end test; article lists read from MySQL via `/api/v1/admin/analytics/articles`. Setup is in README.md.
-- Also done: article submit, return and publish (`articles.ts`, `002_review.sql`).
-- Also done: email verification and password reset (`mail.ts`, `004_email.sql`); not yet tried against a real SMTP server.
-- Also done: 5-failure lockout and CSRF header guard (send `X-Requested-With: vantage` on every API write; this replaces a CSRF token, so never enable CORS without revisiting it).
-- Also done: photo upload (`uploads.ts`, re-encoded with sharp); no media library yet.
-- Also done: admin-managed sections (`sections.ts`, `007_sections.sql`); admin posts publish directly.
-- Also done: placeholder `/news` pages and event tracking (`public.ts`, `003_events.sql`).
-- Next: (done: date-ranged totals and engagement from `article_events`); date ranges for article lists, unique visitors, other dashboard sections; public pages from the approved Stitch design; email verification and password reset; event collection and date-ranged analytics endpoints.
-- Database is **MySQL/MariaDB** (phpMyAdmin), overriding PostgreSQL in the phase 6 specs. Raw SQL via `mysql2`, UUIDs made in the app.
-- Also differs from spec: 8-hour session cookie, single `role` column, no Redis or worker yet.
+- 24 of 97 screens started (PROGRESS.md). Update PROGRESS.md, README.md and this file with every feature.
+- Done: auth with approval, verification, reset, lockout; articles (submit, return, publish, admin edit, photo); sections; tracking; public pages; CMS layout; analytics (part sample).
+- Next: review queue claim and filters (73), media library (75-76), search and hubs (15-32), reader accounts (43-66), ads and settings (81-98).
+- Known gaps: no edit history, SMTP untried with a real provider, HANDOVER.md build order is older than PROGRESS.md.
+- Stack as built: NestJS + raw SQL (`mysql2`), static HTML in `apps/cms-web`, server-rendered news in `public.ts`, session cookie, `journalist`/`admin` roles. No worker, Redis or separate public app.
 
 ## Git (do this after every completed feature)
 - Repo: https://github.com/OjuoyeMoshoodOlawale/vantagenews (public), branch `main`.
@@ -27,8 +22,8 @@ Tables must not set their own charset or collation: they inherit the database de
 The Stitch export in `design/`: `vantage_news_design_system.md`, screens 99/100, and `phase_6.1` to `6.4` specs.
 Do not redesign the public newspaper. Keep diffs small and match existing conventions.
 
-## Layout (one repo, modular monolith)
-`apps/api` (NestJS), `apps/worker`, `apps/public-web`, `apps/cms-web`, `packages/shared`; MySQL.
+## Layout
+One repo: `apps/api` (NestJS, `sql/` migrations, `public/` assets), `apps/cms-web` (HTML pages), `design/` (Stitch export), `scripts/dev.js`.
 
 ## Journalist approval (required)
 - Sign-up creates `status=PENDING` with no staff role. Email verification does not approve.

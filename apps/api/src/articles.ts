@@ -35,9 +35,14 @@ export class ArticlesController {
     return { id: r.insertId, status };
   }
 
-  // Only the author can change an article, and only after it was returned.
+  // Admins can edit published articles. Authors can change only their returned ones.
   @Put(':id')
   async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
+    if (req.user.role === 'admin') {
+      const e = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image) WHERE id = ? AND status = 'PUBLISHED'`,
+        [...(await fields(b)), photo(b.image), id]).catch(unique);
+      if (e.affectedRows) return { id, status: 'PUBLISHED' };
+    }
     const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
       [...(await fields(b)), photo(b.image), id, req.user.id]).catch(unique);
     if (!r.affectedRows) throw new NotFoundException();
@@ -46,7 +51,7 @@ export class ArticlesController {
 
   @Get('all') @UseGuards(Admin)
   every() {
-    return all('SELECT a.id, a.headline, a.desk, a.image, a.status, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id ORDER BY a.id DESC LIMIT 200');
+    return all('SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id ORDER BY a.id DESC LIMIT 200');
   }
 
   @Get('submitted') @UseGuards(Admin)

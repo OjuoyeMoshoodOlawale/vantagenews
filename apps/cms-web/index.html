@@ -20,6 +20,7 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;color:var(--mut)}td img{width:56px;height:38px;object-fit:cover;vertical-align:middle;margin-right:8px}
 .chip{font-size:10px;font-weight:700;padding:3px 7px;border-radius:2px;background:var(--ink);color:#fff}.chip.SUBMITTED{background:var(--gold);color:var(--ink)}.chip.RETURNED{background:var(--red)}
 @media(max-width:800px){#app{grid-template-columns:1fr}#side{display:flex;overflow-x:auto;white-space:nowrap;align-items:center}#side p{display:none}#work{padding:14px}}
+.chart{display:flex;gap:10px;align-items:flex-end;height:170px}.chart div{flex:1;text-align:center;font-size:11px}.chart i{display:block;background:var(--ink);margin:4px 0}.chart div:last-child i{background:var(--red)}
 </style><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"></head><body>
 <div id="bar" role="progressbar" aria-label="Loading" hidden></div>
 <header><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><a id="top" href="/news">← Back to newspaper</a></header>
@@ -33,8 +34,8 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <div id="app" hidden>
 <nav id="side" aria-label="CMS"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>CMS</span></a><p>Overview</p><a href="#dashboard">Dashboard</a><a href="/cms/analytics" data-admin>Analytics</a><p>Editorial</p><a href="#articles">Articles</a><a href="#write">Create Article</a><a href="#review" data-admin>Pending Review</a><p data-admin>Manage</p><a href="#sections" data-admin>Sections</a><a href="#journalists" data-admin>Journalists</a></nav>
 <div id="work"><div class="userbar"><span id="who"></span><button id="out" class="alt">Sign out</button></div>
-<div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
-<div data-p="articles"><h1>All Articles</h1><section><div class="scroll" id="table"></div></section></div>
+<div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section id="traffic" data-admin><h2>Reader traffic (7 days)</h2><div id="chart"></div></section><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
+<div data-p="articles"><h1>All Articles</h1><section><form id="filters" style="display:flex;gap:10px;flex-wrap:wrap" onsubmit="return false"><input name="q" type="search" placeholder="Search headline or author" aria-label="Search" style="flex:2 1 200px;width:auto"><select name="desk" aria-label="Section filter" style="flex:1;width:auto"><option value="">All sections</option></select><select name="status" aria-label="Status filter" style="flex:1;width:auto"><option value="">All statuses</option><option>PUBLISHED</option><option>SUBMITTED</option><option>RETURNED</option></select></form><div class="scroll" id="table"></div></section></div>
 <div data-p="write"><h1 id="writeh">Write an article</h1><section><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section></div>
 <div data-p="review"><h1>Pending Review Queue</h1><section><ul id="queue"></ul></section></div>
 <div data-p="sections"><h1>Sections</h1><section><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section></div>
@@ -61,19 +62,27 @@ let isAdmin=false,cache=[];
 function table(rows){
   const t=el('table',''),tr=(cells,tag)=>{const r=el('tr','');for(const c of cells){const d=el(tag,'');d.append(c);r.append(d)}return r};
   t.append(tr(['Article','Section','Author','Status',''],'th'),...rows.map(a=>{const title=el('span','');if(a.image){const i=el('img','');i.src='/img/'+a.image;i.alt='';title.append(i)}title.append(a.headline);
-    const chip=el('span',a.status);chip.className='chip '+a.status;let act='';
-    if(a.status=='PUBLISHED'){act=el('a','View');act.href='/news/'+a.id}
-    else if(a.status=='RETURNED'&&!isAdmin){act=el('div',a.review_note);act.append(btn('Edit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';location.hash='write'}))}
+    const chip=el('span',a.status);chip.className='chip '+a.status;const act=el('div','');const edit=()=>btn('Edit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';$('#writeh').textContent='Edit article';f.querySelector('button').textContent=isAdmin?'Save changes':'Resubmit';location.hash='write'});
+    if(a.status=='PUBLISHED'){const v=el('a','View ');v.href='/news/'+a.id;act.append(v);if(isAdmin)act.append(edit())}
+    else if(a.status=='RETURNED'&&!isAdmin)act.append(el('p',a.review_note),edit())
     return tr([title,a.desk,a.author||'You',chip,act],'td')}));
   return rows.length?t:el('p','No articles yet.')}
 async function mine(){
   cache=await api(isAdmin?'articles/all':'articles/mine');
-  $('#table').replaceChildren(table(cache));$('#latest').replaceChildren(table(cache.slice(0,5)));
+  draw();$('#latest').replaceChildren(table(cache.slice(0,5)));
   const count=s=>cache.filter(a=>a.status==s).length;
   $('#cards').replaceChildren(...[['Total articles',cache.length],['Published',count('PUBLISHED')],['Awaiting review',count('SUBMITTED')],['Returned',count('RETURNED')]].map(([l,n])=>{const d=el('div',l);d.append(el('b',n));return d}))}
+function draw(){const f=$('#filters').elements,q=f.q.value.trim().toLowerCase();
+  $('#table').replaceChildren(table(cache.filter(a=>(!q||(a.headline+' '+(a.author||'')).toLowerCase().includes(q))&&(!f.desk.value||a.desk==f.desk.value)&&(!f.status.value||a.status==f.status.value))))}
+$('#filters').oninput=draw;
+async function chart(){const d=await api('admin/analytics/daily'),max=Math.max(1,...d.map(x=>x.views)),c=el('div','');c.className='chart';
+  for(const x of d){const col=el('div',x.views),bar=el('i','');bar.style.height=x.views/max*120+'px';col.append(bar,x.label);c.append(col)}
+  $('#chart').replaceChildren(d.length?c:el('p','No views tracked yet.'))}
+function reset(){editing=null;$('#art').reset();$('#writeh').textContent=isAdmin?'Publish an article':'Write an article';$('#art').querySelector('button').textContent=isAdmin?'Publish now':'Submit for review'}
 function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!document.querySelector(`[data-p="${p}"]`)||(!isAdmin&&['review','sections','journalists'].includes(p)))p='dashboard';
   for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!=p;for(const a of document.querySelectorAll('#side a[href^="#"]'))a.classList.toggle('on',a.hash=='#'+p)}
 addEventListener('hashchange',route);
+$('#side a[href="#write"]').onclick=reset;
 async function queue(){
   fill('#queue',(await api('articles/submitted')).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
     body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
@@ -81,14 +90,14 @@ async function queue(){
     d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue).then(mine)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue).then(mine)));
     li.append(d);return li}),'Nothing to review.')}
 async function sections(admin){
-  const sel=$('#art').elements.desk,keep=sel.value;sel.replaceChildren(...(await api('sections')).map(n=>new Option(n)));if(keep)sel.value=keep;
+  const sel=$('#art').elements.desk,keep=sel.value;const names=await api('sections');sel.replaceChildren(...names.map(n=>new Option(n)));$('#filters').elements.desk.replaceChildren(new Option('All sections',''),...names.map(n=>new Option(n)));if(keep)sel.value=keep;
   if(admin)fill('#seclist',(await api('sections/all')).map(s=>{const li=el('li',`${s.name}${s.visible?'':' (hidden)'} `);
     li.append(btn(s.visible?'Hide':'Show',()=>api('sections/'+encodeURIComponent(s.name),{visible:!s.visible},'PUT').then(()=>sections(true))));return li}),'No sections.')}
 async function enter(u){
   show('');document.body.classList.add('app');$('#app').hidden=false;$('#who').textContent=u.fullName;isAdmin=u.role=='admin';
   if(isAdmin){$('#writeh').textContent='Publish an article';$('#art').querySelector('button').textContent='Publish now'}
   for(const e of document.querySelectorAll('[data-admin]'))e.hidden=!isAdmin;
-  route();await sections(isAdmin);await mine();if(isAdmin){await pending();await queue()}}
+  route();await sections(isAdmin);await mine();if(isAdmin){await chart();await pending();await queue()}}
 $('#newsec').onsubmit=async e=>{e.preventDefault();say('');try{await api('sections',Object.fromEntries(new FormData(e.target)));e.target.reset();await sections(true);say('Section added.')}catch(err){say(err.message)}};
 let view=location.pathname.slice(1);
 function show(v){view=v;for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;
@@ -109,7 +118,7 @@ for(const form of document.querySelectorAll('[data-do]'))form.onsubmit=async e=>
 $('#art').onsubmit=async e=>{e.preventDefault();say('');const b=e.target.querySelector('button');b.disabled=true;
   try{const d=Object.fromEntries(new FormData(e.target)),file=d.photo;delete d.photo;
     if(file&&file.size){const f=new FormData();f.append('photo',file);d.image=(await http('/api/v1/uploads',{method:'POST',body:f})).image}
-    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say($('#writeh').textContent=='Publish an article'?'Published.':'Submitted for review.');await sections();await mine()}catch(err){say(err.message)}
+    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');const done=$('#art').querySelector('button').textContent;reset();say(done=='Submit for review'||done=='Resubmit'?'Submitted for review.':'Saved and live.');await sections();await mine()}catch(err){say(err.message)}
   b.disabled=false};
 const [kind,token]=location.hash.slice(1).split('=');
 if(token){history.replaceState(null,'',location.pathname);
