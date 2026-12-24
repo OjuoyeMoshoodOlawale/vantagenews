@@ -1,5 +1,6 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
 import { sectionNames } from './sections';
+import { HUBS } from './hubs';
 import { all, run } from './db';
 
 export const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -23,6 +24,9 @@ article h1{font-size:40px;margin:10px 0 14px}.by{border-bottom:1px solid var(--l
 input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:3px}.find{display:flex;flex-wrap:wrap;gap:10px;background:var(--off);padding:18px}.find input[type=search]{flex:1 1 220px}button.btn{border:0;cursor:pointer}
 .result{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.result h3{font-size:22px;margin:4px 0}.result p{color:#475569;margin:4px 0}.result>div:only-child{grid-column:1/-1}
 .person{border:1px solid var(--line);padding:18px}.person i{display:inline-block;background:var(--ink);color:#fff;font:700 20px var(--head);padding:12px;margin-bottom:8px}@media(max-width:600px){.result{grid-template-columns:100px minmax(0,1fr)}.result p{display:none}.result h3{font-size:17px}}
+.tabs{display:flex;gap:22px;overflow-x:auto;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap;margin-bottom:14px}.tabs .on{color:var(--red);border-bottom:2px solid var(--red)}.hub{font-size:40px;border:0}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;background:var(--off);border-top:3px solid var(--gold);padding:24px;margin-top:20px}.feature h2{font-size:32px;margin:10px 0}.feature>div:only-child{grid-column:1/-1}
+.feature.dark{background:var(--ink);color:#fff;border-color:var(--red)}.feature.dark small{color:#cbd5e1}@media(max-width:700px){.feature{grid-template-columns:1fr}.hub{font-size:28px}}
 footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
@@ -72,6 +76,15 @@ export class NewsController {
         ${more.length ? `<h2 class="head band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; The World'}</h2><div class="grid">${more.map(card).join('')}</div>` : ''}
         ${tail.length ? `<h2 class="head band">In Case You Missed It</h2><div class="four">${tail.map(card).join('')}</div>` : ''}
         <section class="most"><h2 class="head">Most Read</h2><div class="four">${await mostRead()}</div></section>`;
+    }
+    if (HUBS[desk]) {
+      const [title, intro] = HUBS[desk];
+      const tabs = Object.keys(HUBS).filter((h) => sections.includes(h))
+        .map((h) => `<a href="/news?desk=${encodeURIComponent(h)}"${h === desk ? ' class="on"' : ''}>${h}</a>`).join('');
+      main = `<div class="tabs">${tabs}</div><h1 class="head hub">${esc(title)}</h1><p class="dek">${esc(intro)}</p>` + (lead
+        ? `${link(lead, `${img(lead)}<div>${kicker(lead)}<h2>${esc(lead.headline)}</h2><p>${dek(lead)}</p><small>By ${esc(lead.author)} · ${minutes(lead.body)} min read</small></div>`, desk === 'Investigations' ? 'feature dark' : 'feature')}
+          ${rest.length ? `<h2 class="head band">More ${esc(desk)}</h2><div class="grid">${rest.map(card).join('')}</div>` : ''}`
+        : '<p>No stories here yet.</p>');
     }
     res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk, '', flash, sections));
   }

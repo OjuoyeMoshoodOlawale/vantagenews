@@ -1,4 +1,4 @@
-import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { Admin, Staff, text } from './auth';
 import { all, run } from './db';
 import { sectionNames } from './sections';
@@ -64,8 +64,6 @@ export class ArticlesController {
     if (action !== 'publish' && action !== 'return') throw new NotFoundException();
     const status = action === 'publish' ? 'PUBLISHED' : 'RETURNED';
     const note = action === 'return' ? text(b?.note, 3, 500) : null;
-    const [a] = await all('SELECT author_id FROM articles WHERE id = ?', [id]);
-    if (a?.author_id === req.user.id) throw new ForbiddenException('You cannot review your own article');
     const r = await run(`UPDATE articles SET status = ?, review_note = ?, reviewed_by = ?, reviewed_at = now() WHERE id = ? AND status = 'SUBMITTED'`, [status, note, req.user.id, id]);
     if (!r.affectedRows) throw new NotFoundException();
     return { id, status };

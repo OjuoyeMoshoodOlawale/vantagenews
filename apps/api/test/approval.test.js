@@ -90,6 +90,10 @@ test('journalist approval is enforced by the API', async () => {
     assert.ok(people.includes(userId) && !people.includes(j.email));
     assert.equal((await fetch(site + '/authors/' + userId)).status, 200);
     assert.equal((await fetch(site + '/authors/00000000-0000-0000-0000-000000000000')).status, 404);
+    const [own] = await db.query(`INSERT INTO articles (author_id, headline, desk, body, status) SELECT id, 'Admin own submission', 'Metro', 'x', 'SUBMITTED' FROM users WHERE email = 'admin@x.ng'`);
+    assert.equal((await call(`/articles/${own.insertId}/publish`, 'POST', {}, admin)).status, 200);
+    for (const hub of ['Investigations', 'Opinion', 'Special%20Reports', 'Explainers'])
+      assert.equal((await fetch(site + '?desk=' + hub)).status, 200);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);

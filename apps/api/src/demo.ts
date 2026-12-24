@@ -12,6 +12,9 @@ const STORIES: [string, string, number, string][] = [
   ['Business', 'Port operators trial appointment system for container trucks', 3, 'Drivers book arrival slots in advance, with the aim of shortening queues on access roads.'],
   ['Metro', 'Neighbourhood groups map flood-prone drains before the rains', 8, 'Volunteers are recording blocked channels and sharing the list with sanitation officials.'],
   ['Politics', 'State assembly committee reviews rural road spending', 2, 'Members have asked for project lists, completion dates and photographs before the next sitting.'],
+  ['Special Reports', 'Inside the classrooms preparing students for technical work', 6, 'Over several weeks, reporters visited workshops and laboratories to see what students practise.'],
+  ['Explainers', 'How a state budget moves from proposal to spending', 2, 'A budget is drafted, examined by lawmakers, approved and then released in stages.'],
+  ['Investigations', 'Following the paperwork behind a delayed road project', 3, 'Reporters compared project notices with what residents say has been built so far.'],
   ['Technology', 'Coding clubs bring software skills to secondary schools', 5, 'Mentors meet students weekly and help them build small tools for problems in their communities.'],
 ];
 

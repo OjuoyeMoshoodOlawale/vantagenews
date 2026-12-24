@@ -1,6 +1,6 @@
 # Design progress
 
-32 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+40 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -34,14 +34,14 @@ Update this file with every front-end change.
 | 18 author profile mobile | Partial: name and articles; no photo or bio |
 | 19 author directory desktop | Partial: list with initials; no filters, roles or bios |
 | 20 author directory mobile | Partial: list with initials; no filters, roles or bios |
-| 21 investigations hub desktop | To do |
-| 22 investigations hub mobile | To do |
-| 23 editorial and opinion hub desktop | To do |
-| 24 editorial and opinion hub mobile | To do |
-| 25 special reports hub desktop | To do |
-| 26 special reports hub mobile | To do |
-| 27 explainers hub desktop | To do |
-| 28 explainers hub mobile | To do |
+| 21 investigations hub desktop | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 22 investigations hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 23 editorial and opinion hub desktop | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 24 editorial and opinion hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 25 special reports hub desktop | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 26 special reports hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 27 explainers hub desktop | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
+| 28 explainers hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
 | 29 topic page desktop | To do |
 | 30 topic page mobile | To do |
 | 31 news archive desktop | Partial: keyword, section and month filters |

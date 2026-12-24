@@ -3,11 +3,11 @@
 Newspaper website and editorial CMS in one repository: NestJS (`apps/api`), CMS pages (`apps/cms-web`), MySQL, approved design in `design/`.
 
 ## Progress
-32 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
+40 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
 
-**Working:** news homepage, sections, articles, search, archive and author pages; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing; photo upload; admin-managed sections; view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
+**Working:** news homepage, sections, articles, search, archive and author pages; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing (admins can publish their own); photo upload; admin-managed sections; view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
 
-**Not built:** topic and special hubs, reader accounts, comments, newsletters, ads, media library, roles, settings.
+**Not built:** topic pages, reader accounts, comments, newsletters, ads, media library, roles, settings.
 
 ## First setup
 1. Install Node.js 22+ and MySQL 8+ (Docker, XAMPP or a server with phpMyAdmin).
