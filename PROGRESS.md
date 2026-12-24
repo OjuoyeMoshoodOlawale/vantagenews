@@ -1,6 +1,6 @@
 # Design progress
 
-62 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+63 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -83,9 +83,9 @@ Update this file with every front-end change.
 | 67 admin login desktop | Partial: compared; no 2FA or keep-signed-in |
 | 68 admin dashboard desktop | Partial: sidebar, counts, latest articles, traffic chart |
 | 69 article management list desktop | Partial: table, search, filters; no bulk actions |
-| 70 create article desktop | Partial: form in CMS layout |
-| 71 edit article desktop | Partial: admin edits published articles; no history |
-| 72 article preview desktop | To do |
+| 70 create article desktop | Partial: formatting toolbar, photos, topics; no drafts or scheduling |
+| 71 edit article desktop | Partial: admin and editor edits; no history |
+| 72 article preview desktop | Partial: inline preview of the text; no full-page preview |
 | 73 pending review queue desktop | Partial: claim, state and section filters; layout not compared |
 | 74 editorial review detail desktop | To do |
 | 75 media library desktop | Partial: upload, grid, reuse; no search or folders |

@@ -1,6 +1,7 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
 import { sectionNames } from './sections';
 import { HUBS } from './hubs';
+import { plain, render } from './format';
 import { adSlot } from './ads';
 import { settings } from './settings';
 import { all, run } from './db';
@@ -22,7 +23,7 @@ nav{border-block:1px solid var(--ink);border-bottom-width:2px}nav .wrap{display:
 .item{display:block;border-bottom:1px solid var(--line);padding:14px 0}.item h3{font-size:17px;margin:4px 0}.item p{margin:4px 0;color:#475569;font-size:13px}
 img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.grid h3{font-size:20px;margin:6px 0}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.most{background:var(--off);padding:20px;margin-top:40px}.item h3 i{font:700 26px 'Playfair Display',serif;color:var(--red);margin-right:10px}
-article h1{font-size:40px;margin:10px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{white-space:pre-wrap;font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
+article h1{font-size:40px;margin:10px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
 input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:3px}.find{display:flex;flex-wrap:wrap;gap:10px;background:var(--off);padding:18px}.find input[type=search]{flex:1 1 220px}button.btn{border:0;cursor:pointer}
 .result{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}.result h3{font-size:22px;margin:4px 0}.result p{color:#475569;margin:4px 0}.result>div:only-child{grid-column:1/-1}
 .person{border:1px solid var(--line);padding:18px}.person i{display:inline-block;background:var(--ink);color:#fff;font:700 20px var(--head);padding:12px;margin-bottom:8px}@media(max-width:600px){.result{grid-template-columns:100px minmax(0,1fr)}.result p{display:none}.result h3{font-size:17px}}
@@ -37,6 +38,7 @@ nav .wrap{gap:16px;font-size:11px}.actions{display:flex;gap:16px;align-items:cen
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #334155}.foot a{display:block;margin-top:6px}.foot .logo{font-size:22px;margin:0}.foot .logo span{color:var(--gold)}.legal{padding-top:14px;flex-wrap:wrap}
 .who{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.who i{font:700 15px var(--head);font-style:normal;background:var(--ink);color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}.who div{margin-right:auto}
 @media(max-width:700px){.foot{grid-template-columns:1fr}}
+.text h2{font-size:26px;margin:28px 0 10px}.text blockquote{margin:24px 0;padding:14px 20px;border-left:3px solid var(--red);background:var(--off);font:italic 700 22px/1.4 var(--head)}.text figure{margin:24px 0}.text figcaption{font:12px var(--ui);color:var(--mut)}.text a{color:var(--red);text-decoration:underline}
 footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
@@ -57,7 +59,7 @@ export const page = (title: string, path: string, main: string, desk = '', head 
 
 export const link = (a: any, inner: string, cls = '') => `<a data-id="${a.id}" href="/news/${a.id}"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
 export const img = (a: any) => (a.image ? `<img src="/img/${esc(a.image)}" alt="" loading="lazy">` : '');
-export const dek = (a: any, n = 180) => esc((a.body ?? '').replace(/\s+/g, ' ').slice(0, n).replace(/\s\S*$/, '…'));
+export const dek = (a: any, n = 180) => esc(plain(a.body ?? '').slice(0, n).replace(/\s\S*$/, '…'));
 const minutes = (body: string | null) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 200));
 const ago = (m: number | null) => (m == null ? '' : m < 60 ? `${Math.max(1, m)} mins ago` : m < 1440 ? `${Math.floor(m / 60)} hr${m < 120 ? '' : 's'} ago` : `${Math.floor(m / 1440)} day${m < 2880 ? '' : 's'} ago`);
 const kicker = (a: any) => `<span class="kick">${esc(a.desk)}</span> <small>${ago(a.age)}</small>`;
@@ -140,7 +142,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sen
       .map((t) => `<a class="topic" href="/news/topic/${encodeURIComponent(t.tag)}">${esc(t.tag)}</a>`).join('');
     const related = await all(`${published} AND a.desk = ? AND a.id <> ? ORDER BY a.reviewed_at DESC LIMIT 2`, [a.desk, id]);
     const more = (related.length ? `<h2 class="head band">Related Stories</h2><div class="grid">${related.map(card).join('')}</div>` : '') + briefing;
-    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><div class="who"><i>${esc(a.author.split(' ').map((w: string) => w[0]).slice(0, 2).join(''))}</i><div><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></div><button class="btn" type="button" onclick="(navigator.share?navigator.share({url:location.href,title:document.title}):navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied')).catch(()=>{})">Share</button></div>${hero}<div class="text">${esc(a.body ?? '')}</div><p>${topics}</p></article>
+    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><div class="who"><i>${esc(a.author.split(' ').map((w: string) => w[0]).slice(0, 2).join(''))}</i><div><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></div><button class="btn" type="button" onclick="(navigator.share?navigator.share({url:location.href,title:document.title}):navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied')).catch(()=>{})">Share</button></div>${hero}<div class="text">${render(a.body ?? '')}</div><p>${topics}</p></article>
       <aside><h2 class="head">Most Read</h2>${await mostRead(id)}${await adSlot('article')}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
     res.type('html').send(page(a.headline, `/news/${id}`, main + more + discussion + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));

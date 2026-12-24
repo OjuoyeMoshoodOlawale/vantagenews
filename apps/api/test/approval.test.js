@@ -159,6 +159,10 @@ test('journalist approval is enforced by the API', async () => {
     assert.ok((await (await fetch(site + '/topic/power%20grid')).text()).includes(`/news/${tid}`));
     assert.equal((await call('/tags/power%20grid', 'DELETE', undefined, writer)).status, 403);
     assert.equal((await call('/tags/power%20grid', 'DELETE', undefined, admin)).status, 204);
+    const body = '## Head\n\n> Quote\n\n- one\n- two\n\n[x](javascript:alert(1)) [ok](https://a.ng/?q="><i>) <script>\n\n![a" onerror="b](demo-1.jpg)\n\n![z](../x.jpg)';
+    const { html: shown } = await (await call('/articles/preview', 'POST', { body }, writer)).json();
+    for (const want of ['<h2>Head</h2>', '<blockquote>Quote</blockquote>', '<li>two</li>', '<img src="/img/demo-1.jpg"']) assert.ok(shown.includes(want), want);
+    for (const bad of ['href="javascript', '<script', '<i>', 'onerror="', 'src="/img/..']) assert.ok(!shown.includes(bad), bad);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 4);

@@ -2,6 +2,7 @@ import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode
 import { Editor, Staff, isEditor, text } from './auth';
 import { all, run } from './db';
 import { sectionNames } from './sections';
+import { render } from './format';
 import { parseTags, saveTags } from './tags';
 
 const fields = async (b: any) => {
@@ -22,6 +23,12 @@ const unique = (e: any): never => {
 
 @Controller('api/v1/articles') @UseGuards(Staff)
 export class ArticlesController {
+  // Same renderer as the public page, so the preview cannot drift from what readers see.
+  @Post('preview') @HttpCode(200)
+  preview(@Body() b: any) {
+    return { html: render(typeof b?.body === 'string' ? b.body.slice(0, 50_000) : '') };
+  }
+
   @Get('mine')
   mine(@Req() req: any) {
     return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, a.review_note, (SELECT GROUP_CONCAT(tag ORDER BY tag SEPARATOR ', ') FROM article_tags t WHERE t.article_id = a.id) tags FROM articles a WHERE a.author_id = ? ORDER BY a.id DESC`, [req.user.id]);
