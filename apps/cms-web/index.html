@@ -12,7 +12,15 @@ label{display:block;font-weight:600;font-size:12px;margin-bottom:12px}input,sele
 button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3px;background:var(--red);color:#fff;cursor:pointer;margin:0 6px 6px 0}button.wide{width:100%}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.6;cursor:wait}
 #app{width:100%;max-width:760px}#app section{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ink);padding:20px;margin-bottom:16px}li{margin:10px 0}
 #msg{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;max-width:90vw}#msg:empty{display:none}
-#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s ease-in-out infinite}@keyframes go{from{left:-40%}to{left:100%}}footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:16px 24px;font-size:12px}</style></head><body>
+#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s ease-in-out infinite}@keyframes go{from{left:-40%}to{left:100%}}footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:16px 24px;font-size:12px}body.app>header,body.app>footer{display:none}body.app main{max-width:none;margin:0;padding:0;align-items:stretch;gap:0}
+#app{max-width:none;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}#app[hidden]{display:none}
+#side{background:var(--ink);color:#fff;padding:18px 10px}#side .logo{color:#fff;font-size:17px;display:block;padding:0 8px 14px}#side .logo span{color:var(--gold)}#side a{display:block;color:#fff;padding:8px;border-radius:3px;font-weight:500}#side a.on,#side a:hover{background:var(--red)}
+#side p{color:var(--gold);font-size:11px;font-weight:700;text-transform:uppercase;margin:16px 8px 4px}#work{padding:24px;min-width:0}#work h1{margin:0 0 16px;font-size:30px}.userbar{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.cards div{background:#fff;border:1px solid var(--line);padding:14px;font-size:11px;font-weight:700;text-transform:uppercase}.cards b{display:block;font:800 30px var(--head)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;color:var(--mut)}td img{width:56px;height:38px;object-fit:cover;vertical-align:middle;margin-right:8px}
+.chip{font-size:10px;font-weight:700;padding:3px 7px;border-radius:2px;background:var(--ink);color:#fff}.chip.SUBMITTED{background:var(--gold);color:var(--ink)}.chip.RETURNED{background:var(--red)}
+@media(max-width:800px){#app{grid-template-columns:1fr}#side{display:flex;overflow-x:auto;white-space:nowrap;align-items:center}#side p{display:none}#work{padding:14px}}
+</style><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"></head><body>
 <div id="bar" role="progressbar" aria-label="Loading" hidden></div>
 <header><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><a id="top" href="/news">← Back to newspaper</a></header>
 <main>
@@ -22,12 +30,16 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <form class="card" data-v="verify-email" data-do="resend" hidden><p class="kick">Verify your email</p><h2>Check your inbox</h2><p>Open the link we sent you. It is valid for 24 hours.</p><label>Email address<input name="email" type="email" required></label><button>Resend verification link</button></form>
 <form class="card" data-v="forgot-password" data-do="forgot" hidden><p class="kick">Account recovery</p><h2>Forgot your password?</h2><label>Email address<input name="email" type="email" required></label><button class="wide">Send reset instructions</button><p><a href="/login">Return to sign in</a></p></form>
 <form class="card" data-v="reset-password" data-do="reset" hidden><p class="kick">Security update</p><h2>Set a new password</h2><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><label>Confirm new password<input name="confirm" type="password" required autocomplete="new-password"></label><button class="wide">Reset password</button><p><a href="/login">Return to sign in</a></p></form>
-<div id="app" hidden><section><p id="who"></p><button id="out" class="alt">Sign out</button></section>
-<section id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><a href="/cms/analytics">Open analytics dashboard →</a></section>
-<section id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></section>
-<section id="sections" hidden><h2>Sections</h2><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section>
-<section><h2 id="writeh">Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
-<section><h2>My articles</h2><ul id="mine"></ul></section></div>
+<div id="app" hidden>
+<nav id="side" aria-label="CMS"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>CMS</span></a><p>Overview</p><a href="#dashboard">Dashboard</a><a href="/cms/analytics" data-admin>Analytics</a><p>Editorial</p><a href="#articles">Articles</a><a href="#write">Create Article</a><a href="#review" data-admin>Pending Review</a><p data-admin>Manage</p><a href="#sections" data-admin>Sections</a><a href="#journalists" data-admin>Journalists</a></nav>
+<div id="work"><div class="userbar"><span id="who"></span><button id="out" class="alt">Sign out</button></div>
+<div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
+<div data-p="articles"><h1>All Articles</h1><section><div class="scroll" id="table"></div></section></div>
+<div data-p="write"><h1 id="writeh">Write an article</h1><section><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section></div>
+<div data-p="review"><h1>Pending Review Queue</h1><section><ul id="queue"></ul></section></div>
+<div data-p="sections"><h1>Sections</h1><section><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section></div>
+<div data-p="journalists"><h1>Waiting for approval</h1><section><ul id="list"></ul></section></div>
+</div></div>
 </main>
 <p id="msg" role="status"></p>
 <footer>© 2026 Vantage News. All rights reserved.</footer>
@@ -45,24 +57,38 @@ const fill=(id,items,empty)=>{$(id).replaceChildren(...items);if(!items.length)$
 async function pending(){
   fill('#list',(await api('admin/users/pending')).map(u=>{const li=el('li',`${u.full_name} (${u.email}) ${u.email_verified_at?'':'[email not verified] '}`);
     li.append(btn('Approve',()=>api(`admin/users/${u.id}/approve`,null,'POST').then(pending)),btn('Reject',()=>api(`admin/users/${u.id}/reject`,null,'POST').then(pending)));return li}),'No sign-ups waiting.')}
+let isAdmin=false,cache=[];
+function table(rows){
+  const t=el('table',''),tr=(cells,tag)=>{const r=el('tr','');for(const c of cells){const d=el(tag,'');d.append(c);r.append(d)}return r};
+  t.append(tr(['Article','Section','Author','Status',''],'th'),...rows.map(a=>{const title=el('span','');if(a.image){const i=el('img','');i.src='/img/'+a.image;i.alt='';title.append(i)}title.append(a.headline);
+    const chip=el('span',a.status);chip.className='chip '+a.status;let act='';
+    if(a.status=='PUBLISHED'){act=el('a','View');act.href='/news/'+a.id}
+    else if(a.status=='RETURNED'&&!isAdmin){act=el('div',a.review_note);act.append(btn('Edit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';location.hash='write'}))}
+    return tr([title,a.desk,a.author||'You',chip,act],'td')}));
+  return rows.length?t:el('p','No articles yet.')}
 async function mine(){
-  fill('#mine',(await api('articles/mine')).map(a=>{const li=el('li',`${a.headline} [${a.status}] `);
-    if(a.status=='RETURNED')li.append(el('p','Editor: '+a.review_note),btn('Edit and resubmit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';f.scrollIntoView()}));return li}),'No articles yet.')}
+  cache=await api(isAdmin?'articles/all':'articles/mine');
+  $('#table').replaceChildren(table(cache));$('#latest').replaceChildren(table(cache.slice(0,5)));
+  const count=s=>cache.filter(a=>a.status==s).length;
+  $('#cards').replaceChildren(...[['Total articles',cache.length],['Published',count('PUBLISHED')],['Awaiting review',count('SUBMITTED')],['Returned',count('RETURNED')]].map(([l,n])=>{const d=el('div',l);d.append(el('b',n));return d}))}
+function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!document.querySelector(`[data-p="${p}"]`)||(!isAdmin&&['review','sections','journalists'].includes(p)))p='dashboard';
+  for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!=p;for(const a of document.querySelectorAll('#side a[href^="#"]'))a.classList.toggle('on',a.hash=='#'+p)}
+addEventListener('hashchange',route);
 async function queue(){
   fill('#queue',(await api('articles/submitted')).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
     body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
     if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
-    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue)));
+    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue).then(mine)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue).then(mine)));
     li.append(d);return li}),'Nothing to review.')}
 async function sections(admin){
   const sel=$('#art').elements.desk,keep=sel.value;sel.replaceChildren(...(await api('sections')).map(n=>new Option(n)));if(keep)sel.value=keep;
   if(admin)fill('#seclist',(await api('sections/all')).map(s=>{const li=el('li',`${s.name}${s.visible?'':' (hidden)'} `);
     li.append(btn(s.visible?'Hide':'Show',()=>api('sections/'+encodeURIComponent(s.name),{visible:!s.visible},'PUT').then(()=>sections(true))));return li}),'No sections.')}
 async function enter(u){
-  show('');$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;const admin=u.role=='admin';
-  if(admin){$('#writeh').textContent='Publish an article';$('#art').querySelector('button').textContent='Publish now'}
-  $('#admin').hidden=$('#review').hidden=$('#sections').hidden=!admin;
-  await sections(admin);await mine();if(admin){await pending();await queue()}}
+  show('');document.body.classList.add('app');$('#app').hidden=false;$('#who').textContent=u.fullName;isAdmin=u.role=='admin';
+  if(isAdmin){$('#writeh').textContent='Publish an article';$('#art').querySelector('button').textContent='Publish now'}
+  for(const e of document.querySelectorAll('[data-admin]'))e.hidden=!isAdmin;
+  route();await sections(isAdmin);await mine();if(isAdmin){await pending();await queue()}}
 $('#newsec').onsubmit=async e=>{e.preventDefault();say('');try{await api('sections',Object.fromEntries(new FormData(e.target)));e.target.reset();await sections(true);say('Section added.')}catch(err){say(err.message)}};
 let view=location.pathname.slice(1);
 function show(v){view=v;for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;

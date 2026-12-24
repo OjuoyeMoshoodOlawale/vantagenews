@@ -1,7 +1,7 @@
 # VANTAGE NEWS: agent handover
 Read this first in every new session. Update "Status" before you finish.
 
-Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
+Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on every page. Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
 
 ## Status
 - Done: MySQL schema and seed, sign-up/login/approval API and screens, admin-only analytics page (static sample data), one end-to-end test; article lists read from MySQL via `/api/v1/admin/analytics/articles`. Setup is in README.md.

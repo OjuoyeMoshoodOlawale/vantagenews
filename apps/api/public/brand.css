@@ -1,0 +1,4 @@
+/* Brand rules from design screens 01-03. Use these tokens on every page. */
+:root{--red:#B4232D;--ink:#111827;--paper:#FFF;--off:#F7F7F5;--line:#E5E7EB;--mut:#64748B;--gold:#D6A84B;--head:'Playfair Display',Georgia,serif;--read:'Source Serif 4',Georgia,serif;--ui:Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:var(--head)}
+.mono{width:30px;height:30px;vertical-align:-5px;margin-right:8px;display:inline-block;aspect-ratio:1}

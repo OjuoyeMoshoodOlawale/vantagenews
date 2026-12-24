@@ -1,9 +1,7 @@
 # Design progress
 
-19 of 100 screens started, none signed off. A screen is Done only after a visual comparison at its design width.
+23 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
-
-Note: section management and admin publishing work on the plain workspace; screens 68-78 are not yet applied to it.
 
 ## Order
 1. Homepage, section, article (04-14)
@@ -16,9 +14,9 @@ Note: section management and admin publishing work on the plain workspace; scree
 ## Screens
 | Screen | Status |
 |---|---|
-| 01 brand identity board | To do |
-| 02 logo variations | To do |
-| 03 typography and colour system | To do |
+| 01 brand identity board | Done: branding, applied as global styling (not a screen) |
+| 02 logo variations | Done: branding, applied as global styling (not a screen) |
+| 03 typography and colour system | Done: branding, applied as global styling (not a screen) |
 | 04 desktop homepage 1440px | Partial: homepage redesigned, no ads or newsletter box |
 | 05 tablet homepage 768px | Partial: homepage redesigned, no ads or newsletter box |
 | 06 mobile homepage 390px | Partial: homepage redesigned, no ads or newsletter box |
@@ -83,12 +81,12 @@ Note: section management and admin publishing work on the plain workspace; scree
 | 65 reader preferences desktop | To do |
 | 66 reader preferences mobile | To do |
 | 67 admin login desktop | Partial: no 2FA |
-| 68 admin dashboard desktop | To do |
-| 69 article management list desktop | To do |
-| 70 create article desktop | To do |
+| 68 admin dashboard desktop | Partial: sidebar, counts, latest articles; no traffic chart |
+| 69 article management list desktop | Partial: table; no search, filters or bulk actions |
+| 70 create article desktop | Partial: form in CMS layout |
 | 71 edit article desktop | To do |
 | 72 article preview desktop | To do |
-| 73 pending review queue desktop | To do |
+| 73 pending review queue desktop | Partial: queue; no claim or filters |
 | 74 editorial review detail desktop | To do |
 | 75 media library desktop | To do |
 | 76 media upload detail desktop | To do |

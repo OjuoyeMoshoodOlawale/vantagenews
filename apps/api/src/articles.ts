@@ -44,6 +44,11 @@ export class ArticlesController {
     return { id, status: 'SUBMITTED' };
   }
 
+  @Get('all') @UseGuards(Admin)
+  every() {
+    return all('SELECT a.id, a.headline, a.desk, a.image, a.status, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id ORDER BY a.id DESC LIMIT 200');
+  }
+
   @Get('submitted') @UseGuards(Admin)
   submitted() {
     return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'SUBMITTED' ORDER BY a.id`);
