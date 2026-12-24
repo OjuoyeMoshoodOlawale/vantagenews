@@ -9,7 +9,7 @@ One repository: NestJS API (`apps/api`), CMS pages (`apps/cms-web`), MySQL.
 4. `npm install`
 5. `npm run build`
 6. `npm run seed` creates the tables, demo accounts and sample articles.
-7. `npm start`, then open http://localhost:3000
+7. `npm start`, then open http://localhost:3000 (staff sign in at /login)
 
 ## Demo accounts (local only), password `Demo-Pass-2026!`
 | Email | Role | State |
@@ -34,6 +34,9 @@ Five wrong passwords lock an account for 15 minutes; a password reset unlocks it
 
 ## Photos
 Journalists can attach one JPEG, PNG or WebP (up to 5 MB) to an article. Uploads are saved in `apps/api/public/img`, which git ignores except the demo files, so back that folder up on your server.
+
+## Pages
+`/` opens the newspaper (`/news`). Staff pages: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`.
 
 ## Tests
 Create a second database `vantage_test`. The test **deletes all rows**.

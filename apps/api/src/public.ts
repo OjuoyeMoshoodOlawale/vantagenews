@@ -15,13 +15,14 @@ nav{border-block:1px solid var(--ink);border-bottom-width:2px}nav .wrap{display:
 .rail h2{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:0}.rail a{display:block;border-bottom:1px solid var(--line);padding:12px 0}.rail h3{margin:4px 0;font-size:17px}.rail i{font:700 22px 'Playfair Display',serif;color:var(--red);margin-right:10px}
 article h1{font-size:40px;margin:8px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{white-space:pre-wrap;font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
 img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}.band{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:40px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lead h2,article h1{font-size:30px}nav .wrap{gap:20px}}`;
 
 const page = (title: string, path: string, main: string, desk = '', head = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><style>${CSS}</style>${head}</head>
-<body><div class="top"><div class="wrap"><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b><a href="/">Staff sign in</a></div></div>
+<body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script><div class="top"><div class="wrap"><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b><a href="/login">Staff sign in</a></div></div>
 <header class="wrap"><a class="logo" href="/news">VANTAGE <span>NEWS</span></a></header>
 <nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${DESKS.map((d) => `<a href="/news?desk=${d}"${d === desk ? ' class="on"' : ''}>${d}</a>`).join('')}</div></nav>
 <main class="wrap">${main}</main></body></html>`;

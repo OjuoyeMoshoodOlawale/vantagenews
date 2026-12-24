@@ -17,7 +17,7 @@ export async function sendLink(userId: string, email: string, purpose: 'verify' 
   const t = randomBytes(32).toString('hex');
   await run('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ?', [userId, purpose]);
   await run('INSERT INTO email_tokens VALUES (?,?,?, now() + INTERVAL ? MINUTE)', [sha(t), userId, purpose, purpose === 'verify' ? 1440 : 30]);
-  const link = `${(process.env.PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, '')}/#${purpose}=${t}`;
+  const link = `${(process.env.PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, '')}/${purpose === 'verify' ? 'verify-email' : 'reset-password'}#${purpose}=${t}`;
   const subject = purpose === 'verify' ? 'Verify your VANTAGE CMS email' : 'Reset your VANTAGE CMS password';
   void mailer.send(email, subject, `${subject}: ${link}`).catch((e) => console.error('Mail failed:', e.message));
 }

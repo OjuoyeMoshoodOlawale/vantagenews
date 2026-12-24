@@ -1,52 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sign in · VANTAGE CMS</title>
-<style>body{font:14px/1.5 Inter,system-ui,sans-serif;background:#F7F7F5;color:#111827;max-width:460px;margin:40px auto;padding:0 16px}h1{font:800 30px 'Playfair Display',Georgia,serif;border-bottom:3px solid #111827}input,button{font:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:4px}input{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px}button{background:#111827;color:#fff;cursor:pointer;margin-right:6px}li{margin:10px 0}#msg{color:#B4232D}</style></head><body>
-<h1>VANTAGE CMS</h1><p id="msg" role="status"></p>
-<form id="auth"><label>Full name (sign-up only)<input name="fullName" autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password (10+ characters)<input name="password" type="password" required></label><button value="login">Sign in</button><button value="register">Request journalist access</button><p><button type="button" data-mail="forgot">Forgot password</button><button type="button" data-mail="resend">Resend verification</button></p></form>
-<form id="reset" hidden><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><button>Set new password</button></form>
-<div id="app" hidden><p id="who"></p><div id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><p><a href="/cms/analytics">Open analytics dashboard</a></p></div><h2>Write an article</h2><form id="art"><input name="headline" placeholder="Headline" aria-label="Headline" required minlength="10"><select name="desk" aria-label="Desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><textarea name="body" rows="8" style="width:100%" aria-label="Article text" placeholder="Article text (50+ characters)" required minlength="50"></textarea><label>Photo (optional; JPEG, PNG or WebP, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form><h2>My articles</h2><ul id="mine"></ul><div id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></div><button id="out">Sign out</button></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>VANTAGE NEWS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>:root{--ink:#111827;--red:#B4232D;--off:#F7F7F5;--line:#E5E7EB;--mut:#64748B}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.55 Inter,system-ui,sans-serif;background:var(--off);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.logo{font-family:'Playfair Display',Georgia,serif;line-height:1.2}a{color:var(--red);text-decoration:none;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid var(--ink)}.logo{font-size:21px;font-weight:800;color:var(--ink)}.logo span{color:var(--red)}
+body.staff header{background:var(--ink)}body.staff .logo,body.staff header a{color:#fff}
+main{flex:1;width:100%;max-width:1040px;margin:auto;padding:40px 20px;display:flex;gap:48px;justify-content:center;align-items:center;flex-wrap:wrap}
+.intro{flex:1 1 300px;max-width:420px}.intro h1{font-size:36px;margin:8px 0}.kick{color:var(--red);font-weight:700;font-size:12px;text-transform:uppercase}
+.card{flex:0 1 460px;width:100%;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);padding:28px}.card h2{font-size:28px;margin:4px 0 14px}
+label{display:block;font-weight:600;font-size:12px;margin-bottom:12px}input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #cbd5e1;border-radius:3px}
+button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3px;background:var(--red);color:#fff;cursor:pointer;margin:0 6px 6px 0}button.wide{width:100%}button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.6;cursor:wait}
+#app{width:100%;max-width:760px}#app section{background:#fff;border:1px solid var(--line);border-top:2px solid var(--ink);padding:20px;margin-bottom:16px}li{margin:10px 0}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;max-width:90vw}#msg:empty{display:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s ease-in-out infinite}@keyframes go{from{left:-40%}to{left:100%}}footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:16px 24px;font-size:12px}</style></head><body>
+<div id="bar" role="progressbar" aria-label="Loading" hidden></div>
+<header><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><a id="top" href="/news">← Back to newspaper</a></header>
+<main>
+<div class="intro" data-v="register" hidden><p class="kick">Newsroom contributors</p><h1>Join Vantage News</h1><p>Request a journalist account. Verify your email, then an administrator reviews your request before you get access.</p></div>
+<form class="card" data-v="login" data-do="login" hidden><p class="kick">Internal editorial workspace</p><h2>Newsroom Sign In</h2><label>Newsroom email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><p><a href="/forgot-password">Forgot password?</a></p><button class="wide">Sign in to Editorial CMS</button><p>New journalist? <a href="/register">Create an account →</a></p></form>
+<form class="card" data-v="register" data-do="register" hidden><h2>Create Account</h2><label>Full name<input name="fullName" required minlength="2" autocomplete="name"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><label>Password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><label>Confirm password<input name="confirm" type="password" required autocomplete="new-password"></label><button class="wide">Create Account</button><p>Already have an account? <a href="/login">Sign in →</a></p></form>
+<form class="card" data-v="verify-email" data-do="resend" hidden><p class="kick">Verify your email</p><h2>Check your inbox</h2><p>Open the link we sent you. It is valid for 24 hours.</p><label>Email address<input name="email" type="email" required></label><button>Resend verification link</button></form>
+<form class="card" data-v="forgot-password" data-do="forgot" hidden><p class="kick">Account recovery</p><h2>Forgot your password?</h2><label>Email address<input name="email" type="email" required></label><button class="wide">Send reset instructions</button><p><a href="/login">Return to sign in</a></p></form>
+<form class="card" data-v="reset-password" data-do="reset" hidden><p class="kick">Security update</p><h2>Set a new password</h2><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><label>Confirm new password<input name="confirm" type="password" required autocomplete="new-password"></label><button class="wide">Reset password</button><p><a href="/login">Return to sign in</a></p></form>
+<div id="app" hidden><section><p id="who"></p><button id="out" class="alt">Sign out</button></section>
+<section id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><a href="/cms/analytics">Open analytics dashboard →</a></section>
+<section id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></section>
+<section><h2>Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Desk<select name="desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
+<section><h2>My articles</h2><ul id="mine"></ul></section></div>
+</main>
+<p id="msg" role="status"></p>
+<footer>© 2026 Vantage News. All rights reserved.</footer>
 <script>
 const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t;
-async function api(path,body,method=body?'POST':'GET'){
-  const r=await fetch('/api/v1/'+path,{method,headers:{'content-type':'application/json','x-requested-with':'vantage'},body:body&&JSON.stringify(body)});
-  const d=r.status==204?null:await r.json();if(!r.ok)throw Error(d.message);return d}
-async function pending(){
-  const rows=await api('admin/users/pending');$('#list').replaceChildren(...rows.map(u=>{
-    const li=document.createElement('li');li.textContent=`${u.full_name} (${u.email}) ${u.email_verified_at?'':'[email not verified] '}`;
-    for(const a of ['approve','reject']){const b=document.createElement('button');b.textContent=a=='approve'?'Approve':'Reject';
-      b.onclick=()=>api(`admin/users/${u.id}/${a}`,null,'POST').then(pending).catch(e=>say(e.message));li.append(b)}
-    return li}));
-  if(!rows.length)$('#list').textContent='No sign-ups waiting.'}
-let editing=null;
+let pendingCalls=0,editing=null;
+async function http(url,opts={}){
+  $('#bar').hidden=false;pendingCalls++;
+  try{const r=await fetch(url,{...opts,headers:{'x-requested-with':'vantage',...opts.headers}});const d=r.status==204?null:await r.json();if(!r.ok)throw Error(d.message);return d}
+  finally{if(!--pendingCalls)$('#bar').hidden=true}}
+const api=(path,body,method=body?'POST':'GET')=>http('/api/v1/'+path,{method,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)});
 const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
-const btn=(t,fn)=>{const b=el('button',t);b.onclick=()=>Promise.resolve(fn()).catch(e=>say(e.message));return b};
+const btn=(t,fn)=>{const b=el('button',t);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){say(e.message)}b.disabled=false};return b};
+const fill=(id,items,empty)=>{$(id).replaceChildren(...items);if(!items.length)$(id).textContent=empty};
+async function pending(){
+  fill('#list',(await api('admin/users/pending')).map(u=>{const li=el('li',`${u.full_name} (${u.email}) ${u.email_verified_at?'':'[email not verified] '}`);
+    li.append(btn('Approve',()=>api(`admin/users/${u.id}/approve`,null,'POST').then(pending)),btn('Reject',()=>api(`admin/users/${u.id}/reject`,null,'POST').then(pending)));return li}),'No sign-ups waiting.')}
 async function mine(){
-  $('#mine').replaceChildren(...(await api('articles/mine')).map(a=>{
-    const li=el('li',`${a.headline} [${a.status}] `);
-    if(a.status=='RETURNED')li.append(el('p','Editor: '+a.review_note),btn('Edit and resubmit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';f.scrollIntoView()}));
-    return li}))}
+  fill('#mine',(await api('articles/mine')).map(a=>{const li=el('li',`${a.headline} [${a.status}] `);
+    if(a.status=='RETURNED')li.append(el('p','Editor: '+a.review_note),btn('Edit and resubmit',()=>{editing=a.id;const f=$('#art');for(const k of ['headline','desk','body'])f.elements[k].value=a[k]||'';f.scrollIntoView()}));return li}),'No articles yet.')}
 async function queue(){
-  const rows=await api('articles/submitted');
-  $('#queue').replaceChildren(...rows.map(a=>{
-    const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input','');body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
-    const pic=el('img','');if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
-    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,
-      btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue)));
-    li.append(d);return li}));
-  if(!rows.length)$('#queue').textContent='Nothing to review.'}
-$('#art').onsubmit=async e=>{e.preventDefault();say('');
+  fill('#queue',(await api('articles/submitted')).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
+    body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
+    if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
+    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue)));
+    li.append(d);return li}),'Nothing to review.')}
+let view=location.pathname.slice(1);
+function show(v){view=v;for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;
+  document.body.classList.toggle('staff',v=='login');document.title=(v=='login'?'Sign in':v.replace('-',' '))+' · VANTAGE NEWS'}
+show(view);
+for(const form of document.querySelectorAll('[data-do]'))form.onsubmit=async e=>{e.preventDefault();say('');
+  const d=Object.fromEntries(new FormData(form)),act=form.dataset.do,b=form.querySelector('button');
+  if('confirm' in d&&d.confirm!=d.password)return say('The passwords do not match.');
+  b.disabled=true;
+  try{
+    if(act=='login'){const u=await api('auth/login',d);show('');$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;
+      await mine();if(u.role=='admin'){$('#admin').hidden=$('#review').hidden=false;await pending();await queue()}}
+    else if(act=='register'){await api('auth/register',d);show('verify-email');$('[data-do=resend]').elements.email.value=d.email}
+    else if(act=='reset'){await api('auth/reset',{token,password:d.password});show('login');say('Password changed. You can sign in.')}
+    else{await api('auth/'+act,d);say('If that account needs it, we have sent a link.')}
+  }catch(err){say(err.message)}
+  b.disabled=false};
+$('#art').onsubmit=async e=>{e.preventDefault();say('');const b=e.target.querySelector('button');b.disabled=true;
   try{const d=Object.fromEntries(new FormData(e.target)),file=d.photo;delete d.photo;
-    if(file&&file.size){const f=new FormData();f.append('photo',file);const r=await fetch('/api/v1/uploads',{method:'POST',headers:{'x-requested-with':'vantage'},body:f}),u=await r.json();if(!r.ok)throw Error(u.message);d.image=u.image}
-    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}};
-$('#auth').onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntries(new FormData(e.target));
-  try{if(e.submitter.value=='register'){await api('auth/register',d);return say('Request sent. Verify your email using the link we sent; an administrator then has to approve you.')}
-    const u=await api('auth/login',d);$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;
-    await mine();if(u.role=='admin'){$('#admin').hidden=false;$('#review').hidden=false;await pending();await queue()}}catch(err){say(err.message)}};
-for(const b of document.querySelectorAll('[data-mail]'))b.onclick=async()=>{const email=$('#auth').elements.email;if(!email.reportValidity()||!email.value)return say('Enter your email first.');
-  try{await api('auth/'+b.dataset.mail,{email:email.value});say('If that account needs it, we have sent a link.')}catch(e){say(e.message)}};
+    if(file&&file.size){const f=new FormData();f.append('photo',file);d.image=(await http('/api/v1/uploads',{method:'POST',body:f})).image}
+    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}
+  b.disabled=false};
 const [kind,token]=location.hash.slice(1).split('=');
-if(token){history.replaceState(null,'','/');
-  if(kind=='verify')api('auth/verify',{token}).then(()=>say('Email verified.')).catch(e=>say(e.message));
-  if(kind=='reset'){$('#auth').hidden=true;$('#reset').hidden=false;
-    $('#reset').onsubmit=async e=>{e.preventDefault();try{await api('auth/reset',{token,password:e.target.elements.password.value});$('#reset').hidden=true;$('#auth').hidden=false;say('Password changed. You can sign in.')}catch(err){say(err.message)}}}}
-$('#out').onclick=async()=>{await api('auth/logout',{});location.reload()};
+if(token){history.replaceState(null,'',location.pathname);
+  if(kind=='verify')api('auth/verify',{token}).then(()=>{show('login');say('Email verified. An administrator now has to approve you.')}).catch(e=>say(e.message))}
+$('#out').onclick=()=>api('auth/logout',{}).then(()=>location.assign('/login'));
 </script></body></html>
