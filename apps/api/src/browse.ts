@@ -1,0 +1,72 @@
+import { Controller, Get, NotFoundException, Param, ParseUUIDPipe, Query, Res } from '@nestjs/common';
+import { all } from './db';
+import { clicks, dek, esc, img, link, page, published } from './public';
+import { sectionNames } from './sections';
+
+// Search (design 15-16), archive (31-32) and authors (17-20).
+const SIZE = 10;
+const str = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, 80) : '');
+const row = (a: any) => link(a, `${img(a)}<div><span class="kick">${esc(a.desk)}</span> <small>${esc(a.day)}</small><h3>${esc(a.headline)}</h3><p>${dek(a, 140)}</p></div>`, 'result');
+
+async function listing(path: string, query: any, res: any) {
+  const archive = path === '/news/archive';
+  const sections = await sectionNames();
+  const q = str(query.q);
+  const desk = sections.includes(str(query.desk)) ? str(query.desk) : '';
+  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(str(query.month)) ? str(query.month) : '';
+  const n = Math.min(Math.max(parseInt(str(query.page), 10) || 1, 1), 500);
+  let where = '';
+  const args: unknown[] = [];
+  if (q) {
+    const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
+    where += ' AND (a.headline LIKE ? OR a.body LIKE ? OR u.full_name LIKE ?)';
+    args.push(like, like, like);
+  }
+  if (desk) (where += ' AND a.desk = ?'), args.push(desk);
+  if (month) (where += " AND DATE_FORMAT(a.reviewed_at, '%Y-%m') = ?"), args.push(month);
+  const sql = `${published}${where}`;
+  const [{ total }] = await all(`SELECT COUNT(*) total FROM (${sql}) x`, args);
+  const rows = archive || q || desk
+    ? await all(`SELECT x.*, DATE_FORMAT(x.at, '%e %b %Y') day FROM (${sql.replace('SELECT a.id,', 'SELECT a.reviewed_at at, a.id,')}) x ORDER BY x.at DESC, x.id DESC LIMIT ${SIZE} OFFSET ${(n - 1) * SIZE}`, args)
+    : [];
+  const pages = Math.ceil(total / SIZE);
+  const to = (p: number) => esc(`${path}?${new URLSearchParams({ q, desk, month, page: String(p) })}`);
+  const title = archive ? 'Vantage News Archive' : q ? `Results for “${q}”` : 'Search';
+  const main = `<h1 class="head band" style="margin-top:0">${esc(title)}</h1>
+    <form class="find" action="${path}"><input type="search" name="q" value="${esc(q)}" placeholder="Keywords, headline or reporter" aria-label="Keywords">
+    <select name="desk" aria-label="Section"><option value="">All sections</option>${sections.map((s) => `<option${s === desk ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+    ${archive ? `<input type="month" name="month" value="${month}" aria-label="Month">` : ''}<button class="btn">Search</button></form>
+    ${rows.length ? `<p><small>${total} stor${total === 1 ? 'y' : 'ies'}</small></p>${rows.map(row).join('')}` : `<p>${archive || q || desk ? 'No matching stories found. Try broader words or all sections.' : 'Enter a word to search.'}</p>`}
+    ${rows.length && pages > 1 ? `<p class="row">${n > 1 ? `<a href="${to(n - 1)}">← Previous</a>` : '<span></span>'}<small>Page ${n} of ${pages}</small>${n < pages ? `<a href="${to(n + 1)}">Next →</a>` : '<span></span>'}</p>` : ''}`;
+  res.type('html').send(page(title, path, main + clicks, '', '<meta name="robots" content="noindex,follow">', '', sections));
+}
+
+@Controller('news')
+export class BrowseController {
+  @Get('search')
+  search(@Query() q: any, @Res() res: any) {
+    return listing('/news/search', q, res);
+  }
+
+  @Get('archive')
+  archive(@Query() q: any, @Res() res: any) {
+    return listing('/news/archive', q, res);
+  }
+
+  @Get('authors')
+  async authors(@Res() res: any) {
+    // Only people with published work, and never their email.
+    const rows = await all(`SELECT u.id, u.full_name name, COUNT(*) n FROM users u JOIN articles a ON a.author_id = u.id AND a.status = 'PUBLISHED' GROUP BY u.id, u.full_name ORDER BY name`);
+    const main = `<p class="kick">Vantage newsroom directory</p><h1 class="head band" style="margin-top:0">Journalists, Editors &amp; Contributors</h1><div class="grid">${rows.map((u) =>
+      `<a class="person" href="/news/authors/${u.id}"><i>${esc(u.name.split(' ').map((w: string) => w[0]).slice(0, 2).join(''))}</i><h3>${esc(u.name)}</h3><small>${u.n} article${u.n === 1 ? '' : 's'} · View profile →</small></a>`).join('')}</div>`;
+    res.type('html').send(page('Authors', '/news/authors', main, '', '', '', await sectionNames()));
+  }
+
+  @Get('authors/:id')
+  async author(@Param('id', ParseUUIDPipe) id: string, @Res() res: any) {
+    const rows = await all(`SELECT x.*, DATE_FORMAT(x.at, '%e %b %Y') day FROM (${published.replace('SELECT a.id,', 'SELECT a.reviewed_at at, a.id,')} AND u.id = ?) x ORDER BY x.at DESC LIMIT 50`, [id]);
+    if (!rows.length) throw new NotFoundException();
+    const main = `<p class="kick">Author</p><h1 class="head band" style="margin-top:0">${esc(rows[0].author)}</h1>${rows.map(row).join('')}`;
+    res.type('html').send(page(rows[0].author, `/news/authors/${id}`, main + clicks, '', '', '', await sectionNames()));
+  }
+}

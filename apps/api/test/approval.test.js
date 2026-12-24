@@ -81,6 +81,15 @@ test('journalist approval is enforced by the API', async () => {
     await db.query(`UPDATE articles SET headline = '<script>x</script>' WHERE id = ?`, [id]);
     const html = await (await fetch(base.replace('/api/v1', `/news/${id}`))).text();
     assert.ok(html.includes('&#60;script&#62;x') && !html.includes('<script>x'));
+    const site = base.replace('/api/v1', '/news');
+    const found = await (await fetch(site + '/search?q=' + encodeURIComponent('<script>x'))).text();
+    assert.ok(found.includes(`/news/${id}`) && !found.includes('<script>x'));
+    assert.ok((await (await fetch(site + '/search?q=%25%25%25')).text()).includes('No matching stories'));
+    assert.equal((await fetch(site + '/archive?month=2026-13&page=-4')).status, 200);
+    const people = await (await fetch(site + '/authors')).text();
+    assert.ok(people.includes(userId) && !people.includes(j.email));
+    assert.equal((await fetch(site + '/authors/' + userId)).status, 200);
+    assert.equal((await fetch(site + '/authors/00000000-0000-0000-0000-000000000000')).status, 404);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);

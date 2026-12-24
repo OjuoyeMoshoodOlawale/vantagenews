@@ -1,6 +1,6 @@
 # Design progress
 
-24 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+32 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -28,12 +28,12 @@ Update this file with every front-end change.
 | 12 article detail mobile | Partial: no sharing or comments |
 | 13 opinion article desktop | To do |
 | 14 opinion article mobile | To do |
-| 15 search results desktop | To do |
-| 16 search results mobile | To do |
-| 17 author profile desktop | To do |
-| 18 author profile mobile | To do |
-| 19 author directory desktop | To do |
-| 20 author directory mobile | To do |
+| 15 search results desktop | Partial: search with section filter; no timeframe or trending topics |
+| 16 search results mobile | Partial: search with section filter; no timeframe or trending topics |
+| 17 author profile desktop | Partial: name and articles; no photo or bio |
+| 18 author profile mobile | Partial: name and articles; no photo or bio |
+| 19 author directory desktop | Partial: list with initials; no filters, roles or bios |
+| 20 author directory mobile | Partial: list with initials; no filters, roles or bios |
 | 21 investigations hub desktop | To do |
 | 22 investigations hub mobile | To do |
 | 23 editorial and opinion hub desktop | To do |
@@ -44,8 +44,8 @@ Update this file with every front-end change.
 | 28 explainers hub mobile | To do |
 | 29 topic page desktop | To do |
 | 30 topic page mobile | To do |
-| 31 news archive desktop | To do |
-| 32 news archive mobile | To do |
+| 31 news archive desktop | Partial: keyword, section and month filters |
+| 32 news archive mobile | Partial: keyword, section and month filters |
 | 33 sign in desktop | To do |
 | 34 sign in mobile | To do |
 | 35 create account desktop | Partial: layout followed |

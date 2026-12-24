@@ -11,6 +11,7 @@ import { sendLink } from './mail';
 import { UploadsController } from './uploads';
 import { SectionsController } from './sections';
 import { ArticlesController } from './articles';
+import { BrowseController } from './browse';
 import { NewsController, TrackController } from './public';
 
 // Links are single use: whoever deletes the row wins.
@@ -180,7 +181,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, UploadsController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}

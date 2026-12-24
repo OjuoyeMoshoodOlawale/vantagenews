@@ -4,9 +4,9 @@ Read this first in every new session. Update "Status" before you finish.
 Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on every page. Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
 
 ## Status
-- 24 of 97 screens started (PROGRESS.md). Update PROGRESS.md, README.md and this file with every feature.
-- Done: auth with approval, verification, reset, lockout; articles (submit, return, publish, admin edit, photo); sections; tracking; public pages; CMS layout; analytics (part sample).
-- Next: review queue claim and filters (73), media library (75-76), search and hubs (15-32), reader accounts (43-66), ads and settings (81-98).
+- 32 of 97 screens started (PROGRESS.md). Update PROGRESS.md, README.md and this file with every feature.
+- Done: auth with approval, verification, reset, lockout; articles (submit, return, publish, admin edit, photo); sections; tracking; public pages, search, archive, authors (`browse.ts`); CMS layout; analytics (part sample).
+- Next: review queue claim and filters (73), media library (75-76), topic and special hubs (21-30), reader accounts (43-66), ads and settings (81-98).
 - Known gaps: no edit history, SMTP untried with a real provider, HANDOVER.md build order is older than PROGRESS.md.
 - Stack as built: NestJS + raw SQL (`mysql2`), static HTML in `apps/cms-web`, server-rendered news in `public.ts`, session cookie, `journalist`/`admin` roles. No worker, Redis or separate public app.
 
