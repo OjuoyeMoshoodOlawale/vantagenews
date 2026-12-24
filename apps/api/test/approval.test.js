@@ -100,6 +100,12 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await call(`/articles/${own.insertId}/publish`, 'POST', {}, admin)).status, 200);
     for (const hub of ['Investigations', 'Opinion', 'Special%20Reports', 'Explainers'])
       assert.equal((await fetch(site + '?desk=' + hub)).status, 200);
+    assert.equal((await call('/admin/activity', 'GET', undefined, writer)).status, 403);
+    assert.equal((await call('/admin/users', 'GET', undefined, writer)).status, 403);
+    const users = await (await call('/admin/users', 'GET', undefined, admin)).json();
+    assert.ok(users.length >= 2 && !users.some((u) => 'password_hash' in u));
+    const log = await (await call('/admin/activity', 'GET', undefined, admin)).json();
+    assert.ok(log.some((l) => l.action === 'APPROVED'));
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);

@@ -3,9 +3,9 @@
 Newspaper website and editorial CMS in one repository: NestJS (`apps/api`), CMS pages (`apps/cms-web`), MySQL, approved design in `design/`.
 
 ## Progress
-42 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
+44 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
 
-**Working:** news homepage, sections, articles, search, archive and author pages; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing (admins can publish their own); photo upload and media library; admin-managed sections; view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
+**Working:** news homepage, sections, articles, search, archive and author pages; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing (admins can publish their own); photo upload and media library; admin-managed sections; user management and activity log; view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
 
 **Not built:** topic pages, reader accounts, comments, newsletters, ads, roles, settings.
 

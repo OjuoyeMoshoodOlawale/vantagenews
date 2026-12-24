@@ -11,6 +11,7 @@ import { sendLink } from './mail';
 import { UploadsController } from './uploads';
 import { SectionsController } from './sections';
 import { MediaController } from './media';
+import { ActivityController } from './activity';
 import { ArticlesController } from './articles';
 import { BrowseController } from './browse';
 import { NewsController, TrackController } from './public';
@@ -107,6 +108,11 @@ class AuthController {
 
 @Controller('api/v1/admin/users') @UseGuards(Staff, Admin)
 class UsersController {
+  @Get()
+  every() {
+    return all('SELECT id, email, full_name, role, approval_status, email_verified_at FROM users ORDER BY full_name LIMIT 500');
+  }
+
   @Get('pending')
   async pending() {
     return all(`SELECT id, email, full_name, email_verified_at, created_at FROM users WHERE approval_status = 'PENDING' ORDER BY created_at`);
@@ -182,7 +188,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, ActivityController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}
