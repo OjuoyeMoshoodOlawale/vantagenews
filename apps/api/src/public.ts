@@ -1,54 +1,80 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
+import { DESKS } from './desks';
 import { all, run } from './db';
 
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const site = () => (process.env.PUBLIC_URL ?? 'http://localhost:3000').replace(/\/$/, '');
-const DESKS = ['Politics', 'Business', 'Metro', 'Investigations'];
-// Tokens and masthead follow design screens 04 and 11.
-const CSS = `:root{--ink:#111827;--red:#B4232D;--gold:#D6A84B;--line:#E5E7EB;--mut:#64748B}
-*{box-sizing:border-box}body{margin:0;font:15px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}a:hover h2,a:hover h3{color:var(--red)}
-.wrap{max-width:1232px;margin:auto;padding:0 16px}.top{background:var(--ink);color:#fff;font-size:12px}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:6px}.top b{color:var(--gold)}
-h1,h2,h3,.logo{font-family:'Playfair Display',Georgia,serif;line-height:1.2}.logo{font-size:32px;font-weight:800;padding-block:18px;display:block}.logo span{color:var(--red)}
-nav{border-block:1px solid var(--ink);border-bottom-width:2px}nav .wrap{display:flex;gap:40px;overflow-x:auto;padding-block:10px;font-size:12px;font-weight:700;text-transform:uppercase}nav .on,.kick{color:var(--red)}
-.kick{font-size:12px;font-weight:700;text-transform:uppercase}main{padding-block:24px 48px}.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
-.lead h2{font-size:42px;margin:6px 0 12px}.dek{font:18px/1.6 'Source Serif 4',Georgia,serif;color:#475569;margin:0 0 10px}small{color:var(--mut)}
-.rail h2{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:0}.rail a{display:block;border-bottom:1px solid var(--line);padding:12px 0}.rail h3{margin:4px 0;font-size:17px}.rail i{font:700 22px 'Playfair Display',serif;color:var(--red);margin-right:10px}
-article h1{font-size:40px;margin:8px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{white-space:pre-wrap;font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}.band{border-bottom:2px solid var(--ink);padding-bottom:8px;margin-top:40px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
-#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.lead h2,article h1{font-size:30px}nav .wrap{gap:20px}}`;
 
-const page = (title: string, path: string, main: string, desk = '', head = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+// Follows design screens 04-07 (homepage) and 11 (article).
+const CSS = `:root{--ink:#111827;--red:#B4232D;--gold:#D6A84B;--line:#E5E7EB;--mut:#64748B;--off:#F7F7F5}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}a:hover h2,a:hover h3{color:var(--red)}
+.wrap{max-width:1248px;margin:auto;padding:0 24px}.row{display:flex;justify-content:space-between;align-items:center;gap:16px}.top{background:var(--ink);color:#fff;font-size:12px;padding:6px 0}.top b{color:var(--gold);letter-spacing:.04em}
+h1,h2,h3,.logo{font-family:'Playfair Display',Georgia,serif;line-height:1.18;margin:0}.mast{padding-block:20px}.logo{font-size:36px;font-weight:800}.logo i{font-style:normal;background:var(--ink);color:#fff;border-top:3px solid var(--gold);padding:0 8px;margin-right:6px}.logo span{color:var(--red)}
+.motto{font-size:12px;font-weight:700;letter-spacing:.18em}.btn{background:var(--red);color:#fff;border-radius:3px;padding:9px 16px;font-weight:600}
+nav{border-block:1px solid var(--ink);border-bottom-width:2px}nav .wrap{display:flex;justify-content:space-between;gap:24px;overflow-x:auto;padding-block:11px;font-size:12px;font-weight:700;text-transform:uppercase;white-space:nowrap}nav .on,.kick{color:var(--red)}
+.flash{background:var(--off);border-bottom:1px solid var(--line);padding:8px 0;font-weight:500}.flash b{background:var(--red);color:#fff;font-size:11px;padding:3px 8px;margin-right:12px}
+.kick{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}small{color:var(--mut)}main.wrap{padding-block:28px 56px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.6fr);gap:40px}.lead h2{font-size:40px;margin:12px 0}.dek{font:17px/1.65 'Source Serif 4',Georgia,serif;color:#475569;margin:8px 0}
+.head{border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 4px}.band{margin:48px 0 18px;font-size:30px}
+.item{display:block;border-bottom:1px solid var(--line);padding:14px 0}.item h3{font-size:17px;margin:4px 0}.item p{margin:4px 0;color:#475569;font-size:13px}
+img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.grid h3{font-size:20px;margin:6px 0}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.most{background:var(--off);padding:20px;margin-top:40px}.most i{font:700 26px 'Playfair Display',serif;color:var(--red);margin-right:10px}
+article h1{font-size:40px;margin:10px 0 14px}.by{border-bottom:1px solid var(--line);padding-bottom:16px}.text{white-space:pre-wrap;font:18px/1.75 'Source Serif 4',Georgia,serif;max-width:640px}
+footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
+#bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
+@media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
+
+const page = (title: string, path: string, main: string, desk = '', head = '', flash = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><style>${CSS}</style>${head}</head>
-<body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script><div class="top"><div class="wrap"><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b><a href="/login">Staff sign in</a></div></div>
-<header class="wrap"><a class="logo" href="/news">VANTAGE <span>NEWS</span></a></header>
-<nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${DESKS.map((d) => `<a href="/news?desk=${d}"${d === desk ? ' class="on"' : ''}>${d}</a>`).join('')}</div></nav>
-<main class="wrap">${main}</main></body></html>`;
-const link = (a: any, inner: string) => `<a data-id="${a.id}" href="/news/${a.id}">${inner}</a>`;
-const dek = (body: string | null) => esc((body ?? '').replace(/\s+/g, ' ').slice(0, 160));
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><style>${CSS}</style>${head}</head>
+<body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
+<div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b></div><a href="/login">Staff sign in</a></div></div>
+<header class="wrap row mast"><a class="logo" href="/news"><i>V</i>VANTAGE <span>NEWS</span></a><div class="motto">NIGERIA. AFRICA. THE WORLD.</div><a class="btn" href="/register">Write for us</a></header>
+<nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${DESKS.map((d) => `<a href="/news?desk=${d}"${d === desk ? ' class="on"' : ''}>${d}</a>`).join('')}</div></nav>${flash}
+<main class="wrap">${main}</main><footer><div class="wrap row"><div>© 2026 Vantage News. All rights reserved.</div><div>NIGERIA. AFRICA. THE WORLD.</div></div></footer></body></html>`;
+
+const link = (a: any, inner: string, cls = '') => `<a data-id="${a.id}" href="/news/${a.id}"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
 const img = (a: any) => (a.image ? `<img src="/img/${esc(a.image)}" alt="" loading="lazy">` : '');
-const card = (a: any) => link(a, `${img(a)}<span class="kick">${esc(a.desk)}</span><h3>${esc(a.headline)}</h3><small>By ${esc(a.author)}</small>`);
+const dek = (a: any, n = 180) => esc((a.body ?? '').replace(/\s+/g, ' ').slice(0, n).replace(/\s\S*$/, '…'));
+const minutes = (body: string | null) => Math.max(1, Math.round((body ?? '').split(/\s+/).length / 200));
+const ago = (m: number | null) => (m == null ? '' : m < 60 ? `${Math.max(1, m)} mins ago` : m < 1440 ? `${Math.floor(m / 60)} hr${m < 120 ? '' : 's'} ago` : `${Math.floor(m / 1440)} day${m < 2880 ? '' : 's'} ago`);
+const kicker = (a: any) => `<span class="kick">${esc(a.desk)}</span> <small>${ago(a.age)}</small>`;
+const card = (a: any) => link(a, `${img(a)}${kicker(a)}<h3>${esc(a.headline)}</h3><small>By ${esc(a.author)} · ${minutes(a.body)} min read</small>`);
 const clicks = `<script>document.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(a)navigator.sendBeacon('/api/v1/track/'+a.dataset.id,new Blob(['{"kind":"click"}'],{type:'application/json'}))})</script>`;
+const published = `SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author, TIMESTAMPDIFF(MINUTE, a.reviewed_at, now()) age
+  FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'PUBLISHED'`;
+const mostRead = async (not = 0) => {
+  const rows = await all(`SELECT a.id, a.headline FROM articles a LEFT JOIN article_events e ON e.article_id = a.id AND e.kind = 'view'
+    WHERE a.status = 'PUBLISHED' AND a.id <> ? GROUP BY a.id ORDER BY a.views + COUNT(e.id) DESC LIMIT 4`, [not]);
+  return rows.map((m, i) => link(m, `<h3><i>0${i + 1}</i>${esc(m.headline)}</h3>`, 'item')).join('');
+};
 
 @Controller('news')
 export class NewsController {
   @Get()
   async list(@Query('desk') q: string, @Res() res: any) {
     const desk = DESKS.includes(q) ? q : '';
-    const [lead, ...rest] = await all(`SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id
-      WHERE a.status = 'PUBLISHED' AND (? = '' OR a.desk = ?) ORDER BY a.id DESC LIMIT 20`, [desk, desk]);
-    const main = lead
-      ? `${desk ? `<h1 class="band">${desk}</h1>` : ''}<div class="cols"><section class="lead">${link(lead, `${img(lead)}<span class="kick">${esc(lead.desk)} · Lead report</span><h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead.body)}</p><small>By ${esc(lead.author)}</small>`)}</section>
-        <aside class="rail"><h2>Top stories</h2>${rest.slice(0, 4).map((a) => link(a, `<span class="kick">${esc(a.desk)}</span><h3>${esc(a.headline)}</h3>`)).join('')}</aside></div>${rest.length > 4 ? `<h2 class="band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; the World'}</h2><div class="grid">${rest.slice(4).map(card).join('')}</div>` : ''}`
-      : '<p>No stories in this section yet.</p>';
-    res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk));
+    const [lead, ...rest] = await all(`${published} AND (? = '' OR a.desk = ?) ORDER BY a.reviewed_at DESC, a.id DESC LIMIT 40`, [desk, desk]);
+    let main = '<p>No stories in this section yet.</p>';
+    let flash = '';
+    if (lead) {
+      flash = `<div class="flash"><div class="wrap"><b>LATEST</b>${link(lead, esc(lead.headline))}</div></div>`;
+      const top = rest.slice(0, 4);
+      const more = rest.slice(4, 10);
+      const tail = rest.slice(10, 14);
+      main = `${desk ? `<h1 class="head band" style="margin-top:0">${desk}</h1>` : ''}<div class="cols"><section class="lead">${link(lead, `${img(lead)}${kicker(lead)}<h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead)}</p><small><b>By ${esc(lead.author)}</b> · ${minutes(lead.body)} min read</small>`)}</section>
+        <aside><h2 class="head">Top Stories</h2>${top.map((a) => link(a, `${kicker(a)}<h3>${esc(a.headline)}</h3><p>${dek(a, 100)}</p>`, 'item')).join('')}</aside></div>
+        ${more.length ? `<h2 class="head band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; The World'}</h2><div class="grid">${more.map(card).join('')}</div>` : ''}
+        ${tail.length ? `<h2 class="head band">In Case You Missed It</h2><div class="four">${tail.map(card).join('')}</div>` : ''}
+        <section class="most"><h2 class="head">Most Read</h2><div class="four">${await mostRead()}</div></section>`;
+    }
+    res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk, '', flash));
   }
 
   @Get(':id')
   async article(@Param('id', ParseIntPipe) id: number, @Res() res: any) {
-    const [a] = await all(`SELECT a.headline, a.body, a.desk, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.id = ? AND a.status = 'PUBLISHED'`, [id]);
+    const [a] = await all(`${published} AND a.id = ?`, [id]);
     if (!a) throw new NotFoundException();
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.headline, author: { '@type': 'Person', name: a.author }, ...(a.image ? { image: `${site()}/img/${a.image}` } : {}) }).replace(/</g, '\\u003c');
     // Counts visible time and deepest scroll; sent once, when the reader first leaves or hides the page.
@@ -57,12 +83,10 @@ send({kind:'view'});let seconds=0,depth=0,sent=false;
 const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100)))};addEventListener('scroll',scan);scan();
 setInterval(()=>{if(!document.hidden&&seconds<1800)seconds++},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sent=true;send({kind:'read',seconds,depth})}})</script>`;
-    const most = await all(`SELECT a.id, a.headline FROM articles a LEFT JOIN article_events e ON e.article_id = a.id AND e.kind = 'view'
-      WHERE a.status = 'PUBLISHED' AND a.id <> ? GROUP BY a.id ORDER BY a.views + COUNT(e.id) DESC LIMIT 3`, [id]);
-    const minutes = Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 200));
-    const main = `<div class="cols"><article><span class="kick">${esc(a.desk)}</span><h1>${esc(a.headline)}</h1><p class="by"><b>${esc(a.author)}</b><br><small>${minutes} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
-      <aside class="rail"><h2>Most read</h2>${most.map((m, i) => link(m, `<h3><i>0${i + 1}</i>${esc(m.headline)}</h3>`)).join('')}</aside></div>`;
-    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : ''}`));
+    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${esc(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b>${esc(a.author)}</b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
+      <aside><h2 class="head">Most Read</h2>${await mostRead(id)}</aside></div>`;
+    const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
+    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`));
   }
 }
 

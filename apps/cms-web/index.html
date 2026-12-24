@@ -25,7 +25,7 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <div id="app" hidden><section><p id="who"></p><button id="out" class="alt">Sign out</button></section>
 <section id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><a href="/cms/analytics">Open analytics dashboard →</a></section>
 <section id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></section>
-<section><h2>Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Desk<select name="desk"><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
+<section><h2>Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Desk<select name="desk"><option>Politics</option><option>Business</option><option>Metro</option><option>Sports</option><option>Entertainment</option><option>Technology</option><option>Education</option><option>Opinion</option><option>Investigations</option></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
 <section><h2>My articles</h2><ul id="mine"></ul></section></div>
 </main>
 <p id="msg" role="status"></p>

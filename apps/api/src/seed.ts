@@ -1,3 +1,4 @@
+import { demo } from './demo';
 import * as argon2 from 'argon2';
 import { randomUUID } from 'node:crypto';
 import { all, db, migrate, run } from './db';
@@ -8,6 +9,8 @@ import { all, db, migrate, run } from './db';
   const hash = await argon2.hash('Demo-Pass-2026!');
   for (const [email, name, role, status] of [
     ['admin@demo.test', 'Demo Admin', 'admin', 'APPROVED'],
+    ['adaeze@demo.test', 'Adaeze Okafor', 'journalist', 'APPROVED'],
+    ['tunde@demo.test', 'Tunde Bakare', 'journalist', 'APPROVED'],
     ['chidi@demo.test', 'Chidi Nwosu', 'journalist', 'APPROVED'],
     ['amina@demo.test', 'Amina Bello', 'journalist', 'PENDING'],
     ['emeka@demo.test', 'Emeka Obi', 'journalist', 'PENDING'],
@@ -24,6 +27,7 @@ import { all, db, migrate, run } from './db';
   await run(`UPDATE users SET email_verified_at = now() WHERE email LIKE '%@demo.test' AND email_verified_at IS NULL`);
   for (const [start, n] of [['Nigeria’s 2027', 1], ['Senate tax', 2], ['Apapa port', 3], ['Fuel queue', 8]])
     await run('UPDATE articles SET image = ? WHERE headline LIKE ? AND image IS NULL', [`demo-${n}.jpg`, `${start}%`]);
+  await demo();
   console.log('Demo data ready');
   await db.end();
 })();

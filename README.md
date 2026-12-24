@@ -38,6 +38,9 @@ Journalists can attach one JPEG, PNG or WebP (up to 5 MB) to an article. Uploads
 ## Pages
 `/` opens the newspaper (`/news`). Staff pages: `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`.
 
+## Daily development (two terminals)
+Terminal 1: `npm run dev` and leave it running. Terminal 2: `git pull`. The app rebuilds and restarts itself; refresh the browser. Run `npm install` only when `package.json` changed, and `npm run seed` for new demo data.
+
 ## Tests
 Create a second database `vantage_test`. The test **deletes all rows**.
 

@@ -1,0 +1,116 @@
+# Design progress
+
+19 of 100 screens started, none signed off. A screen is Done only after a visual comparison at its design width.
+Update this file with every front-end change.
+
+## Order
+1. Homepage, section, article (04-14)
+2. CMS dashboard, articles, review (68-74)
+3. Search, hubs, archive (15-32)
+4. Media and taxonomy (75-80)
+5. Reader accounts (33-34, 43-66)
+6. Admin (81-98)
+
+## Screens
+| Screen | Status |
+|---|---|
+| 01 brand identity board | To do |
+| 02 logo variations | To do |
+| 03 typography and colour system | To do |
+| 04 desktop homepage 1440px | Partial: homepage redesigned, no ads or newsletter box |
+| 05 tablet homepage 768px | Partial: homepage redesigned, no ads or newsletter box |
+| 06 mobile homepage 390px | Partial: homepage redesigned, no ads or newsletter box |
+| 07 mobile homepage 360px | Partial: homepage redesigned, no ads or newsletter box |
+| 08 reusable homepage components | To do |
+| 09 news section desktop | Partial: section page |
+| 10 news section mobile | Partial: section page |
+| 11 article detail desktop | Partial: no sharing or comments |
+| 12 article detail mobile | Partial: no sharing or comments |
+| 13 opinion article desktop | To do |
+| 14 opinion article mobile | To do |
+| 15 search results desktop | To do |
+| 16 search results mobile | To do |
+| 17 author profile desktop | To do |
+| 18 author profile mobile | To do |
+| 19 author directory desktop | To do |
+| 20 author directory mobile | To do |
+| 21 investigations hub desktop | To do |
+| 22 investigations hub mobile | To do |
+| 23 editorial and opinion hub desktop | To do |
+| 24 editorial and opinion hub mobile | To do |
+| 25 special reports hub desktop | To do |
+| 26 special reports hub mobile | To do |
+| 27 explainers hub desktop | To do |
+| 28 explainers hub mobile | To do |
+| 29 topic page desktop | To do |
+| 30 topic page mobile | To do |
+| 31 news archive desktop | To do |
+| 32 news archive mobile | To do |
+| 33 sign in desktop | To do |
+| 34 sign in mobile | To do |
+| 35 create account desktop | Partial: layout followed |
+| 36 create account mobile | Partial: layout followed |
+| 37 email verification desktop | Partial: layout followed |
+| 38 email verification mobile | Partial: layout followed |
+| 39 forgot password desktop | Partial: layout followed |
+| 40 forgot password mobile | Partial: layout followed |
+| 41 reset password desktop | Partial: layout followed |
+| 42 reset password mobile | Partial: layout followed |
+| 43 reader dashboard desktop | To do |
+| 44 reader dashboard mobile | To do |
+| 45 saved articles desktop | To do |
+| 46 saved articles mobile | To do |
+| 47 reading history desktop | To do |
+| 48 reading history mobile | To do |
+| 49 article comments desktop | To do |
+| 50 article comments mobile | To do |
+| 51 notification centre desktop | To do |
+| 52 notification centre mobile | To do |
+| 53 notification preferences desktop | To do |
+| 54 notification preferences mobile | To do |
+| 55 newsletter landing page desktop | To do |
+| 56 newsletter landing page mobile | To do |
+| 57 newsletter preferences desktop | To do |
+| 58 newsletter preferences mobile | To do |
+| 59 reader profile desktop | To do |
+| 60 reader profile mobile | To do |
+| 61 account security desktop | To do |
+| 62 account security mobile | To do |
+| 63 privacy settings desktop | To do |
+| 64 privacy settings mobile | To do |
+| 65 reader preferences desktop | To do |
+| 66 reader preferences mobile | To do |
+| 67 admin login desktop | Partial: no 2FA |
+| 68 admin dashboard desktop | To do |
+| 69 article management list desktop | To do |
+| 70 create article desktop | To do |
+| 71 edit article desktop | To do |
+| 72 article preview desktop | To do |
+| 73 pending review queue desktop | To do |
+| 74 editorial review detail desktop | To do |
+| 75 media library desktop | To do |
+| 76 media upload detail desktop | To do |
+| 77 category management desktop | To do |
+| 78 tag topic management desktop | To do |
+| 79 author management desktop | To do |
+| 80 author create edit desktop | To do |
+| 81 reader management desktop | To do |
+| 82 reader detail desktop | To do |
+| 83 comment moderation desktop | To do |
+| 84 comment review detail desktop | To do |
+| 85 newsletter subscribers desktop | To do |
+| 86 advertisement management desktop | To do |
+| 87 ad campaign create edit desktop | To do |
+| 88 user management desktop | To do |
+| 89 role permission management desktop | To do |
+| 90 activity logs desktop | To do |
+| 91 website settings desktop | To do |
+| 92 seo settings desktop | To do |
+| 93 admin dashboard tablet | To do |
+| 94 admin dashboard mobile | To do |
+| 95 article management mobile | To do |
+| 96 editorial review mobile | To do |
+| 97 comment moderation mobile | To do |
+| 98 cms components system states desktop | To do |
+| 99 cms analytics dashboard desktop | Partial: some sample data |
+| 100 cms analytics dashboard mobile | Partial: not compared |

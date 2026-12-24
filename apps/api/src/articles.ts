@@ -1,9 +1,9 @@
 import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { Admin, Staff, text } from './auth';
 import { all, run } from './db';
+import { DESKS } from './desks';
 import { UPLOADED } from './uploads';
 
-const DESKS = ['Business', 'Politics', 'Investigations', 'Metro'];
 const fields = (b: any) => {
   if (!DESKS.includes(b?.desk)) throw new BadRequestException('Unknown desk');
   return [text(b.headline, 10, 255).trim(), b.desk, text(b.body, 50, 50_000)];

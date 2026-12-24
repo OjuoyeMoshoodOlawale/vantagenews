@@ -26,7 +26,7 @@ svg{width:100%;max-height:260px;background:var(--off)}circle{fill:var(--red);opa
 <main>
 <span class="tag">Includes sample data</span><h1>Editorial intelligence</h1>
 <div class="bar"><select id="range" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
-<select id="desk" aria-label="Desk"><option>All desks</option><option>Business</option><option>Politics</option><option>Investigations</option><option>Metro</option></select><button id="csv">Export articles CSV</button><small id="period"></small></div>
+<select id="desk" aria-label="Desk"><option>All desks</option><option>Politics</option><option>Business</option><option>Metro</option><option>Sports</option><option>Entertainment</option><option>Technology</option><option>Education</option><option>Opinion</option><option>Investigations</option></select><button id="csv">Export articles CSV</button><small id="period"></small></div>
 <div class="grid" id="grid"></div></main>
 <script>
 let busy=0;const rawFetch=window.fetch.bind(window),spin=d=>{busy+=d;document.body.style.cursor=busy?'progress':'';const g=document.getElementById('grid');g.style.opacity=busy?.5:1;g.setAttribute('aria-busy',busy>0)};
