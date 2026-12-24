@@ -99,15 +99,19 @@ export class NewsController {
     // Counts visible time and deepest scroll; sent once, when the reader first leaves or hides the page.
     const track = `<script>const send=b=>navigator.sendBeacon('/api/v1/track/${id}',new Blob([JSON.stringify(b)],{type:'application/json'}));
 send({kind:'view'});let seconds=0,depth=0,sent=false;
-const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100)))};addEventListener('scroll',scan);scan();
+const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/(document.querySelector('article').getBoundingClientRect().bottom+scrollY)*100)))};addEventListener('scroll',scan);scan();
 setInterval(()=>{if(!document.hidden&&seconds<1800)seconds++},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sent=true;send({kind:'read',seconds,depth})}})</script>`;
     const [m] = a.image ? await all('SELECT alt, credit FROM media WHERE name = ?', [a.image]) : [];
     const hero = a.image ? `<figure style="margin:0 0 16px"><img src="/img/${esc(a.image)}" alt="${esc(m?.alt ?? '')}">${m?.credit ? `<figcaption><small>Photo: ${esc(m.credit)}</small></figcaption>` : ''}</figure>` : '';
-        const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${hero}<div class="text">${esc(a.body ?? '')}</div></article>
+        const comments = await all(`SELECT name, body, DATE_FORMAT(created_at, '%e %b %Y') day FROM comments WHERE article_id = ? AND status = 'APPROVED' ORDER BY id LIMIT 200`, [id]);
+    const discussion = `<section id="comments" style="max-width:640px;margin-top:40px"><h2 class="head">Comments (${comments.length})</h2>${comments.map((c) => `<div class="item"><b>${esc(c.name)}</b> <small>${esc(c.day)}</small><p style="white-space:pre-wrap">${esc(c.body)}</p></div>`).join('') || '<p>No comments yet.</p>'}
+      <form id="cf"><p><input name="name" required minlength="2" maxlength="60" placeholder="Your name" aria-label="Your name" style="width:100%"></p><p><textarea name="body" required minlength="3" maxlength="1000" rows="4" placeholder="Join the discussion" aria-label="Comment" style="width:100%;font:inherit;padding:10px"></textarea></p><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn">Post comment</button> <span id="cm" role="status"></span><p><small>Comments appear after an editor approves them.</small></p></form></section>
+      <script>document.getElementById('cf').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('cm');fetch('/api/v1/comments/${id}',{method:'POST',headers:{'content-type':'application/json','x-requested-with':'vantage'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(r=>{if(!r.ok)throw 0;f.reset();m.textContent='Thank you. Your comment is waiting for approval.'}).catch(()=>m.textContent='That did not work. Please try again shortly.')}</script>`;
+    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${hero}<div class="text">${esc(a.body ?? '')}</div></article>
       <aside><h2 class="head">Most Read</h2>${await mostRead(id)}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
-    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
+    res.type('html').send(page(a.headline, `/news/${id}`, main + discussion + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
   }
 }
 

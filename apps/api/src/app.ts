@@ -14,6 +14,7 @@ import { MediaController } from './media';
 import { ActivityController } from './activity';
 import { SeoController, SettingsController } from './settings';
 import { NewsletterController, SubscribersController } from './newsletter';
+import { CommentsController, ModerationController } from './comments';
 import { ArticlesController } from './articles';
 import { BrowseController } from './browse';
 import { NewsController, TrackController } from './public';
@@ -190,7 +191,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}

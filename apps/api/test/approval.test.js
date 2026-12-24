@@ -10,7 +10,7 @@ test('journalist approval is enforced by the API', async () => {
   await migrate();
   assert.match(process.env.DATABASE_URL ?? '', /_test$/, 'DATABASE_URL must end in _test');
   await db.query(`DELETE FROM sections WHERE name = 'Health'`);
-  for (const t of ['subscribers', 'media', 'articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
+  for (const t of ['comments', 'subscribers', 'media', 'articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
   await db.query(`INSERT INTO users (id,email,password_hash,full_name,role,approval_status) VALUES (UUID(),'admin@x.ng',?,'Admin','admin','APPROVED')`, [await argon2.hash('admin-password-1')]);
   const app = await NestFactory.create(AppModule, { logger: false });
   await app.listen(0);
@@ -124,6 +124,14 @@ test('journalist approval is enforced by the API', async () => {
     await call('/newsletter/unsubscribe', 'POST', { token });
     assert.equal((await (await call('/admin/subscribers', 'GET', undefined, admin)).json()).length, 0);
     assert.equal((await fetch(site + '/newsletter')).status, 200);
+    const note = { name: 'Reader', body: '<b>Great story</b>' };
+    assert.equal((await call(`/comments/${id}`, 'POST', note)).status, 204);
+    assert.equal((await call('/comments/999999', 'POST', note)).status, 404);
+    assert.ok(!(await (await fetch(site + '/' + id)).text()).includes('Great story'));
+    assert.equal((await call('/admin/comments', 'GET', undefined, writer)).status, 403);
+    const [waiting] = await (await call('/admin/comments', 'GET', undefined, admin)).json();
+    assert.equal((await call(`/admin/comments/${waiting.id}/approve`, 'POST', {}, admin)).status, 204);
+    assert.ok((await (await fetch(site + '/' + id)).text()).includes('&#60;b&#62;Great story'));
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);

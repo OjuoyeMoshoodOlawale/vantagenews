@@ -1,6 +1,6 @@
 # Design progress
 
-51 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+56 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -62,8 +62,8 @@ Update this file with every front-end change.
 | 46 saved articles mobile | To do |
 | 47 reading history desktop | To do |
 | 48 reading history mobile | To do |
-| 49 article comments desktop | To do |
-| 50 article comments mobile | To do |
+| 49 article comments desktop | Partial: named comments with approval; no replies or reactions |
+| 50 article comments mobile | Partial: named comments with approval; no replies or reactions |
 | 51 notification centre desktop | To do |
 | 52 notification centre mobile | To do |
 | 53 notification preferences desktop | To do |
@@ -96,8 +96,8 @@ Update this file with every front-end change.
 | 80 author create edit desktop | To do |
 | 81 reader management desktop | To do |
 | 82 reader detail desktop | To do |
-| 83 comment moderation desktop | To do |
-| 84 comment review detail desktop | To do |
+| 83 comment moderation desktop | Partial: approve and reject; no bulk actions or reports |
+| 84 comment review detail desktop | Partial: full text shown in the list; no detail page |
 | 85 newsletter subscribers desktop | Partial: list and CSV export; no sending |
 | 86 advertisement management desktop | To do |
 | 87 ad campaign create edit desktop | To do |
@@ -110,7 +110,7 @@ Update this file with every front-end change.
 | 94 admin dashboard mobile | To do |
 | 95 article management mobile | To do |
 | 96 editorial review mobile | To do |
-| 97 comment moderation mobile | To do |
+| 97 comment moderation mobile | Partial: responsive table; not compared |
 | 98 cms components system states desktop | To do |
 | 99 cms analytics dashboard desktop | Partial: some sample data |
 | 100 cms analytics dashboard mobile | Partial: not compared |
