@@ -6,7 +6,7 @@ import * as argon2 from 'argon2';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { all, db, run } from './db';
-import { Admin, Csrf, Staff, cookie, sha, text, token } from './auth';
+import { Admin, Csrf, Editor, Staff, cookie, sha, text, token } from './auth';
 import { sendLink } from './mail';
 import { UploadsController } from './uploads';
 import { SectionsController } from './sections';
@@ -122,6 +122,16 @@ class UsersController {
     return all(`SELECT id, email, full_name, email_verified_at, created_at FROM users WHERE approval_status = 'PENDING' ORDER BY created_at`);
   }
 
+  // Admin accounts are only created from the server (create-admin), never from the web.
+  @Post(':id/role/:role') @HttpCode(200)
+  async setRole(@Param('id', ParseUUIDPipe) id: string, @Param('role') role: string, @Req() req: any) {
+    if (role !== 'editor' && role !== 'journalist') throw new NotFoundException();
+    const r = await run(`UPDATE users SET role = ? WHERE id = ? AND role <> 'admin' AND approval_status = 'APPROVED'`, [role, id]);
+    if (!r.affectedRows) throw new NotFoundException();
+    await run('INSERT INTO audit_logs (actor_id, target_id, action) VALUES (?,?,?)', [req.user.id, id, `ROLE_${role.toUpperCase()}`]);
+    return { id, role };
+  }
+
   @Post(':id/:action') @HttpCode(200)
   async decide(@Param('id', ParseUUIDPipe) id: string, @Param('action') action: string, @Req() req: any) {
     const status = ({ approve: 'APPROVED', reject: 'REJECTED', suspend: 'SUSPENDED' } as Record<string, string>)[action];
@@ -134,7 +144,7 @@ class UsersController {
         const [[u]]: any = await c.query('SELECT email_verified_at FROM users WHERE id = ?', [id]);
         if (u && !u.email_verified_at) throw new ConflictException('This journalist has not verified their email yet');
       }
-      const [r]: any = await c.query(`UPDATE users SET approval_status = ? WHERE id = ? AND role = 'journalist'`, [status, id]);
+      const [r]: any = await c.query(`UPDATE users SET approval_status = ? WHERE id = ? AND role <> 'admin'`, [status, id]);
       if (!r.affectedRows) throw new NotFoundException();
       if (status !== 'APPROVED') await c.query('DELETE FROM user_sessions WHERE user_id = ?', [id]);
       await c.query('INSERT INTO audit_logs (actor_id, target_id, action) VALUES (?,?,?)', [req.user.id, id, status]);
@@ -144,7 +154,7 @@ class UsersController {
   }
 }
 
-@Controller('api/v1/admin/analytics') @UseGuards(Staff, Admin)
+@Controller('api/v1/admin/analytics') @UseGuards(Staff, Editor)
 class AnalyticsController {
   // Tracked events only, over a rolling window. No seeded demo figures.
   @Get('summary')
@@ -186,7 +196,7 @@ class AnalyticsController {
 // The dashboard is internal: approved admins only.
 @Controller('cms')
 class CmsController {
-  @Get('analytics') @UseGuards(Staff, Admin)
+  @Get('analytics') @UseGuards(Staff, Editor)
   analytics(@Res() res: any) { res.sendFile(join(__dirname, '../../cms-web/analytics.html')); }
 }
 

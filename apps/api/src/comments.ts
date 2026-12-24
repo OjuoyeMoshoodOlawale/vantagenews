@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { Admin, Staff, text } from './auth';
+import { Editor, Staff, text } from './auth';
 import { all, run } from './db';
 
 // Readers post with a name only. Nothing is shown until an admin approves it.
@@ -16,7 +16,7 @@ export class CommentsController {
   }
 }
 
-@Controller('api/v1/admin/comments') @UseGuards(Staff, Admin)
+@Controller('api/v1/admin/comments') @UseGuards(Staff, Editor)
 export class ModerationController {
   @Get()
   list() {

@@ -35,6 +35,15 @@ export class Csrf implements CanActivate {
   }
 }
 
+export const isEditor = (user: any) => user?.role === 'editor' || user?.role === 'admin';
+// Editors run the newsroom. Accounts, sections, ads and settings stay with Admin.
+export class Editor implements CanActivate {
+  canActivate(ctx: ExecutionContext) {
+    if (!isEditor(ctx.switchToHttp().getRequest().user)) throw new ForbiddenException();
+    return true;
+  }
+}
+
 export class Admin implements CanActivate {
   canActivate(ctx: ExecutionContext) {
     if (ctx.switchToHttp().getRequest().user?.role !== 'admin') throw new ForbiddenException();

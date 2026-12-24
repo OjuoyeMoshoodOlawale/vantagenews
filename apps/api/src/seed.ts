@@ -11,6 +11,7 @@ import { all, db, migrate, run } from './db';
     ['admin@demo.test', 'Demo Admin', 'admin', 'APPROVED'],
     ['adaeze@demo.test', 'Adaeze Okafor', 'journalist', 'APPROVED'],
     ['tunde@demo.test', 'Tunde Bakare', 'journalist', 'APPROVED'],
+    ['editor@demo.test', 'Ngozi Eze', 'editor', 'APPROVED'],
     ['chidi@demo.test', 'Chidi Nwosu', 'journalist', 'APPROVED'],
     ['amina@demo.test', 'Amina Bello', 'journalist', 'PENDING'],
     ['emeka@demo.test', 'Emeka Obi', 'journalist', 'PENDING'],

@@ -3,7 +3,7 @@
 Newspaper website and editorial CMS in one repository: NestJS (`apps/api`), CMS pages (`apps/cms-web`), MySQL, approved design in `design/`.
 
 ## Progress
-58 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
+59 of 97 design screens started, none signed off. Details: [PROGRESS.md](PROGRESS.md).
 
 **Working:** news homepage, sections, articles, search, archive and author pages; journalist sign-up, email verification and admin approval; password reset and lockout; article submit, review, publish and admin editing (admins can publish their own); photo upload and media library; moderated reader comments; advertisements with view and click counts; admin-managed sections; user management and activity log; website and SEO settings with sitemap; newsletter signup and subscriber export (sending not built); view, click and reading tracking; CMS dashboard and analytics (some figures are samples).
 
@@ -22,7 +22,10 @@ Terminal 1: `npm run dev`, left running. Terminal 2: `git pull`, then refresh th
 
 ## Pages and demo accounts
 `http://localhost:3000` opens the news. Staff sign in at `/login`; new journalists use `/register`.
-Password for all demo accounts: `Demo-Pass-2026!` (local only). `admin@demo.test` (admin), `chidi@demo.test` (journalist), `amina@demo.test` (waiting for approval).
+Password for all demo accounts: `Demo-Pass-2026!` (local only). `admin@demo.test` (admin), `editor@demo.test` (editor), `chidi@demo.test` (journalist), `amina@demo.test` (waiting for approval).
+
+## Roles
+Journalists write and submit. Editors also review, publish, edit, moderate comments and see analytics. Admins also manage accounts, sections, ads, subscribers and settings. Change a role under **Users**.
 
 ## Tests
 The test **deletes all rows**. Use a separate database ending in `_test`:

@@ -1,6 +1,6 @@
 # Design progress
 
-58 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+59 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -102,7 +102,7 @@ Update this file with every front-end change.
 | 86 advertisement management desktop | Partial: list, views, clicks, pause; no reports |
 | 87 ad campaign create edit desktop | Partial: create with banner and dates; no editing or targeting |
 | 88 user management desktop | Partial: list, search, approve, suspend; no role changes or invites |
-| 89 role permission management desktop | To do |
+| 89 role permission management desktop | Partial: fixed journalist, editor and admin roles; no custom permissions |
 | 90 activity logs desktop | Partial: account and review decisions; no filters or export |
 | 91 website settings desktop | Partial: tagline and motto; no logo, contacts or social links |
 | 92 seo settings desktop | Partial: description, indexing, sitemap, robots.txt; no redirects or analytics keys |

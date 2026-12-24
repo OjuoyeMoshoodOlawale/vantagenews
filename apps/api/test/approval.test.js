@@ -143,9 +143,17 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await click()).headers.get('location'), ad.url);
     await call(`/admin/ads/${adId}`, 'PUT', { active: false }, admin);
     assert.equal((await click()).status, 404);
+    const role = (r) => call(`/admin/users/${userId}/role/${r}`, 'POST', {}, admin);
+    assert.equal((await role('admin')).status, 404);
+    assert.equal((await role('editor')).status, 200);
+    assert.equal((await call('/articles/submitted', 'GET', undefined, writer)).status, 200);
+    assert.equal((await call('/admin/users', 'GET', undefined, writer)).status, 403);
+    assert.equal((await call('/admin/settings', 'GET', undefined, writer)).status, 403);
+    assert.equal((await role('journalist')).status, 200);
+    assert.equal((await call('/articles/submitted', 'GET', undefined, writer)).status, 403);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
-    assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);
+    assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 4);
   } finally { await app.close(); }
 });
 

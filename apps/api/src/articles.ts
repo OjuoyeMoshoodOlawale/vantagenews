@@ -1,5 +1,5 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
-import { Admin, Staff, text } from './auth';
+import { Editor, Staff, isEditor, text } from './auth';
 import { all, run } from './db';
 import { sectionNames } from './sections';
 
@@ -10,7 +10,7 @@ const fields = async (b: any) => {
 // Only a photo from the library can be attached, and journalists only their own.
 const photo = async (v: unknown, user: any) => {
   if (v === undefined || v === null || v === '') return null;
-  const found = typeof v === 'string' && (await all('SELECT 1 FROM media WHERE name = ? AND (? OR uploader_id = ?)', [v, user.role === 'admin', user.id])).length;
+  const found = typeof v === 'string' && (await all('SELECT 1 FROM media WHERE name = ? AND (? OR uploader_id = ?)', [v, isEditor(user), user.id])).length;
   if (!found) throw new BadRequestException('Invalid image');
   return v as string;
 };
@@ -29,7 +29,7 @@ export class ArticlesController {
   @Post()
   async create(@Body() b: any, @Req() req: any) {
     // Admins are the editors, so their own posts go live at once.
-    const live = req.user.role === 'admin';
+    const live = isEditor(req.user);
     const status = live ? 'PUBLISHED' : 'SUBMITTED';
     const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status, reviewed_by, reviewed_at) VALUES (?,?,?,?,?,?,?, IF(?, now(), NULL))`,
       [req.user.id, ...(await fields(b)), (await photo(b.image, req.user)), status, live ? req.user.id : null, live]).catch(unique);
@@ -39,7 +39,7 @@ export class ArticlesController {
   // Admins can edit published articles. Authors can change only their returned ones.
   @Put(':id')
   async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
-    if (req.user.role === 'admin') {
+    if (isEditor(req.user)) {
       const e = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image) WHERE id = ? AND status = 'PUBLISHED'`,
         [...(await fields(b)), (await photo(b.image, req.user)), id]).catch(unique);
       if (e.affectedRows) return { id, status: 'PUBLISHED' };
@@ -50,19 +50,19 @@ export class ArticlesController {
     return { id, status: 'SUBMITTED' };
   }
 
-  @Get('all') @UseGuards(Admin)
+  @Get('all') @UseGuards(Editor)
   every() {
     return all('SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id ORDER BY a.id DESC LIMIT 200');
   }
 
-  @Get('submitted') @UseGuards(Admin)
+  @Get('submitted') @UseGuards(Editor)
   submitted() {
     return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, a.review_note, u.full_name author, e.full_name editor
       FROM articles a JOIN users u ON u.id = a.author_id LEFT JOIN users e ON e.id = a.claimed_by
       WHERE a.status IN ('SUBMITTED','RETURNED') ORDER BY a.id`);
   }
 
-  @Post(':id/:action') @HttpCode(200) @UseGuards(Admin)
+  @Post(':id/:action') @HttpCode(200) @UseGuards(Editor)
   async review(@Param('id', ParseIntPipe) id: number, @Param('action') action: string, @Body() b: any, @Req() req: any) {
     // A claim tells other editors who is reading; it does not lock the article.
     if (action === 'claim') {
