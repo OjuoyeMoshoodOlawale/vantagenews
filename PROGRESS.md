@@ -1,6 +1,6 @@
 # Design progress
 
-46 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+51 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -68,10 +68,10 @@ Update this file with every front-end change.
 | 52 notification centre mobile | To do |
 | 53 notification preferences desktop | To do |
 | 54 notification preferences mobile | To do |
-| 55 newsletter landing page desktop | To do |
-| 56 newsletter landing page mobile | To do |
-| 57 newsletter preferences desktop | To do |
-| 58 newsletter preferences mobile | To do |
+| 55 newsletter landing page desktop | Partial: signup with email confirmation |
+| 56 newsletter landing page mobile | Partial: signup with email confirmation |
+| 57 newsletter preferences desktop | Partial: confirm and unsubscribe only; no topic choices |
+| 58 newsletter preferences mobile | Partial: confirm and unsubscribe only; no topic choices |
 | 59 reader profile desktop | To do |
 | 60 reader profile mobile | To do |
 | 61 account security desktop | To do |
@@ -98,7 +98,7 @@ Update this file with every front-end change.
 | 82 reader detail desktop | To do |
 | 83 comment moderation desktop | To do |
 | 84 comment review detail desktop | To do |
-| 85 newsletter subscribers desktop | To do |
+| 85 newsletter subscribers desktop | Partial: list and CSV export; no sending |
 | 86 advertisement management desktop | To do |
 | 87 ad campaign create edit desktop | To do |
 | 88 user management desktop | Partial: list, search, approve, suspend; no role changes or invites |

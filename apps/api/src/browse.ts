@@ -48,6 +48,18 @@ export class BrowseController {
     return listing('/news/search', q, res);
   }
 
+  @Get('newsletter')
+  async newsletter(@Res() res: any) {
+    const main = `<div style="max-width:620px;margin:auto"><p class="kick">Newsletter</p><h1 class="head hub">The Vantage Briefing</h1><p class="dek">News and analysis from Nigeria, Africa and the world, in your inbox.</p>
+      <form id="news" class="find"><input type="email" name="email" required placeholder="Your email address" aria-label="Email address" style="flex:1 1 220px"><button class="btn">Subscribe</button></form>
+      <p><button id="act" class="btn" hidden></button></p><p id="msg" role="status"></p><p><small>We send a confirmation link first. We store only your email address, and you can unsubscribe at any time.</small></p></div>
+      <script>const msg=document.getElementById('msg'),post=(p,b)=>fetch('/api/v1/newsletter'+p,{method:'POST',headers:{'content-type':'application/json','x-requested-with':'vantage'},body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0});
+      document.getElementById('news').onsubmit=e=>{e.preventDefault();post('',{email:e.target.email.value}).then(()=>msg.textContent='Check your inbox for the confirmation link.').catch(()=>msg.textContent='That did not work. Please try again shortly.')};
+      const [kind,token]=location.hash.slice(1).split('=');if(token&&(kind=='confirm'||kind=='unsubscribe')){history.replaceState(null,'',location.pathname);const b=document.getElementById('act');b.hidden=false;b.textContent=kind=='confirm'?'Confirm my subscription':'Unsubscribe me';
+      b.onclick=()=>post('/'+kind,{token}).then(()=>{b.hidden=true;msg.textContent=kind=='confirm'?'You are subscribed.':'You are unsubscribed.'}).catch(()=>msg.textContent='This link is no longer valid.')}</script>`;
+    res.type('html').send(page('Newsletter', '/news/newsletter', main, '', '', '', await sectionNames()));
+  }
+
   @Get('archive')
   archive(@Query() q: any, @Res() res: any) {
     return listing('/news/archive', q, res);

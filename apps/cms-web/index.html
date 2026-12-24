@@ -32,7 +32,7 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <form class="card" data-v="forgot-password" data-do="forgot" hidden><p class="kick">Account recovery</p><h2>Forgot your password?</h2><label>Email address<input name="email" type="email" required></label><button class="wide">Send reset instructions</button><p><a href="/login">Return to sign in</a></p></form>
 <form class="card" data-v="reset-password" data-do="reset" hidden><p class="kick">Security update</p><h2>Set a new password</h2><label>New password (10+ characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><label>Confirm new password<input name="confirm" type="password" required autocomplete="new-password"></label><button class="wide">Reset password</button><p><a href="/login">Return to sign in</a></p></form>
 <div id="app" hidden>
-<nav id="side" aria-label="CMS"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>CMS</span></a><p>Overview</p><a href="#dashboard">Dashboard</a><a href="/cms/analytics" data-admin>Analytics</a><p>Editorial</p><a href="#articles">Articles</a><a href="#write">Create Article</a><a href="#media">Media Library</a><a href="#review" data-admin>Pending Review</a><p data-admin>Manage</p><a href="#sections" data-admin>Sections</a><a href="#journalists" data-admin>Journalists</a><a href="#users" data-admin>Users</a><a href="#activity" data-admin>Activity Log</a><a href="#settings" data-admin>Website &amp; SEO</a></nav>
+<nav id="side" aria-label="CMS"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>CMS</span></a><p>Overview</p><a href="#dashboard">Dashboard</a><a href="/cms/analytics" data-admin>Analytics</a><p>Editorial</p><a href="#articles">Articles</a><a href="#write">Create Article</a><a href="#media">Media Library</a><a href="#review" data-admin>Pending Review</a><p data-admin>Manage</p><a href="#sections" data-admin>Sections</a><a href="#journalists" data-admin>Journalists</a><a href="#users" data-admin>Users</a><a href="#subscribers" data-admin>Subscribers</a><a href="#activity" data-admin>Activity Log</a><a href="#settings" data-admin>Website &amp; SEO</a></nav>
 <div id="work"><div class="userbar"><span id="who"></span><button id="out" class="alt">Sign out</button></div>
 <div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section id="traffic" data-admin><h2>Reader traffic (7 days)</h2><div id="chart"></div></section><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
 <div data-p="articles"><h1>All Articles</h1><section><form id="filters" style="display:flex;gap:10px;flex-wrap:wrap" onsubmit="return false"><input name="q" type="search" placeholder="Search headline or author" aria-label="Search" style="flex:2 1 200px;width:auto"><select name="desk" aria-label="Section filter" style="flex:1;width:auto"><option value="">All sections</option></select><select name="status" aria-label="Status filter" style="flex:1;width:auto"><option value="">All statuses</option><option>PUBLISHED</option><option>SUBMITTED</option><option>RETURNED</option></select></form><div class="scroll" id="table"></div></section></div>
@@ -43,6 +43,7 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <div data-p="users"><h1>User Management</h1><section><input id="uq" type="search" placeholder="Search name or email" aria-label="Search users"><div class="scroll" id="users"></div></section></div>
 <div data-p="activity"><h1>Activity Logs</h1><section><div class="scroll" id="log"></div></section></div>
 <div data-p="settings"><h1>Website &amp; SEO Settings</h1><section><form id="set"><label>Tagline<input name="tagline" required minlength="2" maxlength="120"></label><label>Motto<input name="motto" required minlength="2" maxlength="80"></label><label>Search engine description<textarea name="description" rows="3" required minlength="10" maxlength="300"></textarea></label><label><input type="checkbox" name="indexable" style="display:inline;width:auto"> Allow search engines to list this site</label><button>Save settings</button></form><p><a href="/sitemap.xml">View sitemap</a> · <a href="/robots.txt">View robots.txt</a></p></section></div>
+<div data-p="subscribers"><h1>Newsletter Subscribers</h1><section><p id="subcount"></p><button id="subcsv">Export confirmed (CSV)</button><div class="scroll" id="subs"></div></section></div>
 <div data-p="journalists"><h1>Waiting for approval</h1><section><ul id="list"></ul></section></div>
 </div></div>
 </main>
@@ -102,14 +103,18 @@ function drawUsers(){const q=$('#uq').value.trim().toLowerCase();
 async function users(){people=await api('admin/users');drawUsers()}
 $('#uq').oninput=drawUsers;
 async function activity(){$('#log').replaceChildren(grid(['When','Who','Action','On'],(await api('admin/activity')).map(a=>[new Date(a.at).toLocaleString('en-GB'),a.actor,a.action,a.target])))}
-const lazy=()=>{if($('#app').hidden||!isAdmin)return;const load={'#users':users,'#activity':activity,'#settings':loadSettings}[location.hash];if(load)load().catch(e=>say(e.message))};
+const lazy=()=>{if($('#app').hidden||!isAdmin)return;const load={'#users':users,'#activity':activity,'#settings':loadSettings,'#subscribers':loadSubs}[location.hash];if(load)load().catch(e=>say(e.message))};
 addEventListener('hashchange',lazy);
 function fillSettings(s){const f=$('#set').elements;for(const k of ['tagline','motto','description'])f[k].value=s[k];f.indexable.checked=s.indexable}
 async function loadSettings(){fillSettings(await api('admin/settings'))}
 $('#set').onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntries(new FormData(e.target));d.indexable=e.target.elements.indexable.checked;
   try{fillSettings(await api('admin/settings',d,'PUT'));say('Settings saved.')}catch(err){say(err.message)}};
+let subs=[];
+async function loadSubs(){subs=await api('admin/subscribers');$('#subcount').textContent=`${subs.filter(s=>s.confirmed_at).length} confirmed, ${subs.filter(s=>!s.confirmed_at).length} waiting`;
+  $('#subs').replaceChildren(grid(['Email','Status','Signed up'],subs.map(s=>[s.email,s.confirmed_at?'Confirmed':'Waiting',new Date(s.created_at).toLocaleDateString('en-GB')])))}
+$('#subcsv').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob([['email',...subs.filter(s=>s.confirmed_at).map(s=>`"${s.email.replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`)].join('\n')],{type:'text/csv'}));a.download='vantage-subscribers.csv';a.click()};
 function reset(){editing=null;$('#art').reset();pick('');$('#writeh').textContent=isAdmin?'Publish an article':'Write an article';$('#art').querySelector('button').textContent=isAdmin?'Publish now':'Submit for review'}
-function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!document.querySelector(`[data-p="${p}"]`)||(!isAdmin&&['review','sections','journalists','users','activity','settings'].includes(p)))p='dashboard';
+function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!document.querySelector(`[data-p="${p}"]`)||(!isAdmin&&['review','sections','journalists','users','activity','settings','subscribers'].includes(p)))p='dashboard';
   for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!=p;for(const a of document.querySelectorAll('#side a[href^="#"]'))a.classList.toggle('on',a.hash=='#'+p)}
 addEventListener('hashchange',route);
 $('#side a[href="#write"]').onclick=reset;
