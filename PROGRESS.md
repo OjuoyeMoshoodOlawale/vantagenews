@@ -1,6 +1,6 @@
 # Design progress
 
-40 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+42 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -88,8 +88,8 @@ Update this file with every front-end change.
 | 72 article preview desktop | To do |
 | 73 pending review queue desktop | Partial: claim, state and section filters; layout not compared |
 | 74 editorial review detail desktop | To do |
-| 75 media library desktop | To do |
-| 76 media upload detail desktop | To do |
+| 75 media library desktop | Partial: upload, grid, reuse; no search or folders |
+| 76 media upload detail desktop | Partial: description and credit; no crop or usage list |
 | 77 category management desktop | To do |
 | 78 tag topic management desktop | To do |
 | 79 author management desktop | To do |

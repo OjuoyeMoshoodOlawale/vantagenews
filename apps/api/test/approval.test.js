@@ -10,7 +10,7 @@ test('journalist approval is enforced by the API', async () => {
   await migrate();
   assert.match(process.env.DATABASE_URL ?? '', /_test$/, 'DATABASE_URL must end in _test');
   await db.query(`DELETE FROM sections WHERE name = 'Health'`);
-  for (const t of ['articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
+  for (const t of ['media', 'articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
   await db.query(`INSERT INTO users (id,email,password_hash,full_name,role,approval_status) VALUES (UUID(),'admin@x.ng',?,'Admin','admin','APPROVED')`, [await argon2.hash('admin-password-1')]);
   const app = await NestFactory.create(AppModule, { logger: false });
   await app.listen(0);
@@ -77,6 +77,9 @@ test('journalist approval is enforced by the API', async () => {
     assert.match(image, /^[a-f0-9]{32}\.jpg$/);
     assert.equal((await call('/articles', 'POST', { ...art, headline: 'Another story with a photo', image: '../x.jpg' }, writer)).status, 400);
     assert.equal((await call('/articles', 'POST', { ...art, headline: 'Another story with a photo', image }, writer)).status, 200 + 1);
+    const mine = await (await call('/media', 'GET', undefined, writer)).json();
+    assert.deepStrictEqual(mine.map((m) => m.name), [image]);
+    assert.equal((await call(`/media/${image}`, 'PUT', { alt: 'A black square', credit: 'Test' }, writer)).status, 200);
     require('node:fs').unlinkSync(require('node:path').join(__dirname, '../public/img', image));
     await db.query(`UPDATE articles SET headline = '<script>x</script>' WHERE id = ?`, [id]);
     const html = await (await fetch(base.replace('/api/v1', `/news/${id}`))).text();

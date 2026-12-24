@@ -100,7 +100,9 @@ send({kind:'view'});let seconds=0,depth=0,sent=false;
 const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100)))};addEventListener('scroll',scan);scan();
 setInterval(()=>{if(!document.hidden&&seconds<1800)seconds++},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sent=true;send({kind:'read',seconds,depth})}})</script>`;
-    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
+    const [m] = a.image ? await all('SELECT alt, credit FROM media WHERE name = ?', [a.image]) : [];
+    const hero = a.image ? `<figure style="margin:0 0 16px"><img src="/img/${esc(a.image)}" alt="${esc(m?.alt ?? '')}">${m?.credit ? `<figcaption><small>Photo: ${esc(m.credit)}</small></figcaption>` : ''}</figure>` : '';
+        const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${hero}<div class="text">${esc(a.body ?? '')}</div></article>
       <aside><h2 class="head">Most Read</h2>${await mostRead(id)}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
     res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));

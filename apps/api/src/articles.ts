@@ -2,16 +2,17 @@ import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode
 import { Admin, Staff, text } from './auth';
 import { all, run } from './db';
 import { sectionNames } from './sections';
-import { UPLOADED } from './uploads';
 
 const fields = async (b: any) => {
   if (!(await sectionNames()).includes(b?.desk)) throw new BadRequestException('Unknown section');
   return [text(b.headline, 10, 255).trim(), b.desk, text(b.body, 50, 50_000)];
 };
-const photo = (v: unknown) => {
+// Only a photo from the library can be attached, and journalists only their own.
+const photo = async (v: unknown, user: any) => {
   if (v === undefined || v === null || v === '') return null;
-  if (typeof v !== 'string' || !UPLOADED.test(v)) throw new BadRequestException('Invalid image');
-  return v;
+  const found = typeof v === 'string' && (await all('SELECT 1 FROM media WHERE name = ? AND (? OR uploader_id = ?)', [v, user.role === 'admin', user.id])).length;
+  if (!found) throw new BadRequestException('Invalid image');
+  return v as string;
 };
 const unique = (e: any): never => {
   if (e.code === 'ER_DUP_ENTRY') throw new ConflictException('An article already has that headline');
@@ -31,7 +32,7 @@ export class ArticlesController {
     const live = req.user.role === 'admin';
     const status = live ? 'PUBLISHED' : 'SUBMITTED';
     const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status, reviewed_by, reviewed_at) VALUES (?,?,?,?,?,?,?, IF(?, now(), NULL))`,
-      [req.user.id, ...(await fields(b)), photo(b.image), status, live ? req.user.id : null, live]).catch(unique);
+      [req.user.id, ...(await fields(b)), (await photo(b.image, req.user)), status, live ? req.user.id : null, live]).catch(unique);
     return { id: r.insertId, status };
   }
 
@@ -40,11 +41,11 @@ export class ArticlesController {
   async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
     if (req.user.role === 'admin') {
       const e = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image) WHERE id = ? AND status = 'PUBLISHED'`,
-        [...(await fields(b)), photo(b.image), id]).catch(unique);
+        [...(await fields(b)), (await photo(b.image, req.user)), id]).catch(unique);
       if (e.affectedRows) return { id, status: 'PUBLISHED' };
     }
     const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
-      [...(await fields(b)), photo(b.image), id, req.user.id]).catch(unique);
+      [...(await fields(b)), (await photo(b.image, req.user)), id, req.user.id]).catch(unique);
     if (!r.affectedRows) throw new NotFoundException();
     return { id, status: 'SUBMITTED' };
   }
