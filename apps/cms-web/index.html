@@ -25,7 +25,8 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <div id="app" hidden><section><p id="who"></p><button id="out" class="alt">Sign out</button></section>
 <section id="admin" hidden><h2>Waiting for approval</h2><ul id="list"></ul><a href="/cms/analytics">Open analytics dashboard →</a></section>
 <section id="review" hidden><h2>Articles to review</h2><ul id="queue"></ul></section>
-<section><h2>Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Desk<select name="desk"><option>Politics</option><option>Business</option><option>Metro</option><option>Sports</option><option>Entertainment</option><option>Technology</option><option>Education</option><option>Opinion</option><option>Investigations</option></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
+<section id="sections" hidden><h2>Sections</h2><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section>
+<section><h2 id="writeh">Write an article</h2><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section>
 <section><h2>My articles</h2><ul id="mine"></ul></section></div>
 </main>
 <p id="msg" role="status"></p>
@@ -53,6 +54,16 @@ async function queue(){
     if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
     d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue)));
     li.append(d);return li}),'Nothing to review.')}
+async function sections(admin){
+  const sel=$('#art').elements.desk,keep=sel.value;sel.replaceChildren(...(await api('sections')).map(n=>new Option(n)));if(keep)sel.value=keep;
+  if(admin)fill('#seclist',(await api('sections/all')).map(s=>{const li=el('li',`${s.name}${s.visible?'':' (hidden)'} `);
+    li.append(btn(s.visible?'Hide':'Show',()=>api('sections/'+encodeURIComponent(s.name),{visible:!s.visible},'PUT').then(()=>sections(true))));return li}),'No sections.')}
+async function enter(u){
+  show('');$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;const admin=u.role=='admin';
+  if(admin){$('#writeh').textContent='Publish an article';$('#art').querySelector('button').textContent='Publish now'}
+  $('#admin').hidden=$('#review').hidden=$('#sections').hidden=!admin;
+  await sections(admin);await mine();if(admin){await pending();await queue()}}
+$('#newsec').onsubmit=async e=>{e.preventDefault();say('');try{await api('sections',Object.fromEntries(new FormData(e.target)));e.target.reset();await sections(true);say('Section added.')}catch(err){say(err.message)}};
 let view=location.pathname.slice(1);
 function show(v){view=v;for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;
   document.body.classList.toggle('staff',v=='login');document.title=(v=='login'?'Sign in':v.replace('-',' '))+' · VANTAGE NEWS'}
@@ -63,8 +74,7 @@ for(const form of document.querySelectorAll('[data-do]'))form.onsubmit=async e=>
   if('confirm' in d&&d.confirm!=d.password)return say('The passwords do not match.');
   b.disabled=true;
   try{
-    if(act=='login'){const u=await api('auth/login',d);show('');$('#app').hidden=false;$('#who').textContent=`Signed in as ${u.fullName}`;
-      await mine();if(u.role=='admin'){$('#admin').hidden=$('#review').hidden=false;await pending();await queue()}}
+    if(act=='login'){await enter(await api('auth/login',d))}
     else if(act=='register'){await api('auth/register',d);show('verify-email');$('[data-do=resend]').elements.email.value=d.email}
     else if(act=='reset'){await api('auth/reset',{token,password:d.password});show('login');say('Password changed. You can sign in.')}
     else{await api('auth/'+act,d);say('If that account needs it, we have sent a link.')}
@@ -73,10 +83,11 @@ for(const form of document.querySelectorAll('[data-do]'))form.onsubmit=async e=>
 $('#art').onsubmit=async e=>{e.preventDefault();say('');const b=e.target.querySelector('button');b.disabled=true;
   try{const d=Object.fromEntries(new FormData(e.target)),file=d.photo;delete d.photo;
     if(file&&file.size){const f=new FormData();f.append('photo',file);d.image=(await http('/api/v1/uploads',{method:'POST',body:f})).image}
-    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say('Submitted for review.');await mine()}catch(err){say(err.message)}
+    await api(editing?`articles/${editing}`:'articles',d,editing?'PUT':'POST');editing=null;e.target.reset();say($('#writeh').textContent=='Publish an article'?'Published.':'Submitted for review.');await sections();await mine()}catch(err){say(err.message)}
   b.disabled=false};
 const [kind,token]=location.hash.slice(1).split('=');
 if(token){history.replaceState(null,'',location.pathname);
   if(kind=='verify')api('auth/verify',{token}).then(()=>{show('login');say('Email verified. An administrator now has to approve you.')}).catch(e=>say(e.message))}
+if(view=='login'&&!token)api('auth/me').then(enter).catch(()=>{});
 $('#out').onclick=()=>api('auth/logout',{}).then(()=>location.assign('/login'));
 </script></body></html>

@@ -1,5 +1,5 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
-import { DESKS } from './desks';
+import { sectionNames } from './sections';
 import { all, run } from './db';
 
 const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -24,14 +24,14 @@ footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
 
-const page = (title: string, path: string, main: string, desk = '', head = '', flash = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+const page = (title: string, path: string, main: string, desk = '', head = '', flash = '', sections: string[] = []) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><style>${CSS}</style>${head}</head>
 <body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
 <div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b></div><a href="/login">Staff sign in</a></div></div>
 <header class="wrap row mast"><a class="logo" href="/news"><i>V</i>VANTAGE <span>NEWS</span></a><div class="motto">NIGERIA. AFRICA. THE WORLD.</div><a class="btn" href="/register">Write for us</a></header>
-<nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${DESKS.map((d) => `<a href="/news?desk=${d}"${d === desk ? ' class="on"' : ''}>${d}</a>`).join('')}</div></nav>${flash}
+<nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${sections.map((d) => `<a href="/news?desk=${encodeURIComponent(d)}"${d === desk ? ' class="on"' : ''}>${esc(d)}</a>`).join('')}</div></nav>${flash}
 <main class="wrap">${main}</main><footer><div class="wrap row"><div>© 2026 Vantage News. All rights reserved.</div><div>NIGERIA. AFRICA. THE WORLD.</div></div></footer></body></html>`;
 
 const link = (a: any, inner: string, cls = '') => `<a data-id="${a.id}" href="/news/${a.id}"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
@@ -54,7 +54,8 @@ const mostRead = async (not = 0) => {
 export class NewsController {
   @Get()
   async list(@Query('desk') q: string, @Res() res: any) {
-    const desk = DESKS.includes(q) ? q : '';
+    const sections = await sectionNames();
+    const desk = sections.includes(q) ? q : '';
     const [lead, ...rest] = await all(`${published} AND (? = '' OR a.desk = ?) ORDER BY a.reviewed_at DESC, a.id DESC LIMIT 40`, [desk, desk]);
     let main = '<p>No stories in this section yet.</p>';
     let flash = '';
@@ -69,7 +70,7 @@ export class NewsController {
         ${tail.length ? `<h2 class="head band">In Case You Missed It</h2><div class="four">${tail.map(card).join('')}</div>` : ''}
         <section class="most"><h2 class="head">Most Read</h2><div class="four">${await mostRead()}</div></section>`;
     }
-    res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk, '', flash));
+    res.type('html').send(page(desk || 'Latest', '/news', main + clicks, desk, '', flash, sections));
   }
 
   @Get(':id')
@@ -83,10 +84,10 @@ send({kind:'view'});let seconds=0,depth=0,sent=false;
 const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100)))};addEventListener('scroll',scan);scan();
 setInterval(()=>{if(!document.hidden&&seconds<1800)seconds++},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sent=true;send({kind:'read',seconds,depth})}})</script>`;
-    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${esc(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b>${esc(a.author)}</b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
+    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b>${esc(a.author)}</b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${img(a)}<div class="text">${esc(a.body ?? '')}</div></article>
       <aside><h2 class="head">Most Read</h2>${await mostRead(id)}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
-    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`));
+    res.type('html').send(page(a.headline, `/news/${id}`, main + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
   }
 }
 

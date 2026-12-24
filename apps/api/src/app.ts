@@ -9,6 +9,7 @@ import { all, db, run } from './db';
 import { Admin, Csrf, Staff, cookie, sha, text, token } from './auth';
 import { sendLink } from './mail';
 import { UploadsController } from './uploads';
+import { SectionsController } from './sections';
 import { ArticlesController } from './articles';
 import { NewsController, TrackController } from './public';
 
@@ -87,6 +88,11 @@ class AuthController {
     await run('INSERT INTO user_sessions VALUES (?,?, now() + INTERVAL 8 HOUR)', [sha(t), u.id]);
     res.cookie('vn_session', t, cookie);
     return { fullName: u.full_name, role: u.role };
+  }
+
+  @Get('me') @UseGuards(Staff)
+  me(@Req() req: any) {
+    return { fullName: req.user.full_name, role: req.user.role };
   }
 
   @Post('logout') @HttpCode(204)
@@ -168,7 +174,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, UploadsController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, UploadsController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}

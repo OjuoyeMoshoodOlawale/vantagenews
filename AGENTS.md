@@ -9,6 +9,7 @@ Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it wit
 - Also done: email verification and password reset (`mail.ts`, `004_email.sql`); not yet tried against a real SMTP server.
 - Also done: 5-failure lockout and CSRF header guard (send `X-Requested-With: vantage` on every API write; this replaces a CSRF token, so never enable CORS without revisiting it).
 - Also done: photo upload (`uploads.ts`, re-encoded with sharp); no media library yet.
+- Also done: admin-managed sections (`sections.ts`, `007_sections.sql`); admin posts publish directly.
 - Also done: placeholder `/news` pages and event tracking (`public.ts`, `003_events.sql`).
 - Next: (done: date-ranged totals and engagement from `article_events`); date ranges for article lists, unique visitors, other dashboard sections; public pages from the approved Stitch design; email verification and password reset; event collection and date-ranged analytics endpoints.
 - Database is **MySQL/MariaDB** (phpMyAdmin), overriding PostgreSQL in the phase 6 specs. Raw SQL via `mysql2`, UUIDs made in the app.

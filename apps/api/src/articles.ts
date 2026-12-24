@@ -1,11 +1,11 @@
 import { BadRequestException, Body, ConflictException, Controller, ForbiddenException, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { Admin, Staff, text } from './auth';
 import { all, run } from './db';
-import { DESKS } from './desks';
+import { sectionNames } from './sections';
 import { UPLOADED } from './uploads';
 
-const fields = (b: any) => {
-  if (!DESKS.includes(b?.desk)) throw new BadRequestException('Unknown desk');
+const fields = async (b: any) => {
+  if (!(await sectionNames()).includes(b?.desk)) throw new BadRequestException('Unknown section');
   return [text(b.headline, 10, 255).trim(), b.desk, text(b.body, 50, 50_000)];
 };
 const photo = (v: unknown) => {
@@ -27,15 +27,19 @@ export class ArticlesController {
 
   @Post()
   async create(@Body() b: any, @Req() req: any) {
-    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status) VALUES (?,?,?,?,?,'SUBMITTED')`, [req.user.id, ...fields(b), photo(b.image)]).catch(unique);
-    return { id: r.insertId, status: 'SUBMITTED' };
+    // Admins are the editors, so their own posts go live at once.
+    const live = req.user.role === 'admin';
+    const status = live ? 'PUBLISHED' : 'SUBMITTED';
+    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status, reviewed_by, reviewed_at) VALUES (?,?,?,?,?,?,?, IF(?, now(), NULL))`,
+      [req.user.id, ...(await fields(b)), photo(b.image), status, live ? req.user.id : null, live]).catch(unique);
+    return { id: r.insertId, status };
   }
 
   // Only the author can change an article, and only after it was returned.
   @Put(':id')
   async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
     const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
-      [...fields(b), photo(b.image), id, req.user.id]).catch(unique);
+      [...(await fields(b)), photo(b.image), id, req.user.id]).catch(unique);
     if (!r.affectedRows) throw new NotFoundException();
     return { id, status: 'SUBMITTED' };
   }

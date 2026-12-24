@@ -26,7 +26,7 @@ svg{width:100%;max-height:260px;background:var(--off)}circle{fill:var(--red);opa
 <main>
 <span class="tag">Includes sample data</span><h1>Editorial intelligence</h1>
 <div class="bar"><select id="range" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
-<select id="desk" aria-label="Desk"><option>All desks</option><option>Politics</option><option>Business</option><option>Metro</option><option>Sports</option><option>Entertainment</option><option>Technology</option><option>Education</option><option>Opinion</option><option>Investigations</option></select><button id="csv">Export articles CSV</button><small id="period"></small></div>
+<select id="desk" aria-label="Desk"><option>All desks</option></select><button id="csv">Export articles CSV</button><small id="period"></small></div>
 <div class="grid" id="grid"></div></main>
 <script>
 let busy=0;const rawFetch=window.fetch.bind(window),spin=d=>{busy+=d;document.body.style.cursor=busy?'progress':'';const g=document.getElementById('grid');g.style.opacity=busy?.5:1;g.setAttribute('aria-busy',busy>0)};
@@ -78,6 +78,7 @@ $('#grid').onclick=e=>{const d=e.target.dataset;if(d.place)place=d.place;else if
 $('#grid').onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.pin){pick=+e.target.dataset.pin;render()}};
 $('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['"SAMPLE DATA"','headline,author,desk,views',...list().map(x=>[x[0],x[1],x[2],live?x[3]:Math.round(x[3]*days/30)].map(v=>`"${String(v).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')}"`).join(','))].join('\n')],{type:'text/csv'}));a.download='vantage-sample-articles.csv';a.click()};
 render();
+if(location.protocol.startsWith('http'))fetch('/api/v1/sections').then(r=>r.json()).then(a=>$('#desk').append(...a.map(n=>new Option(n))));
 if(location.protocol.startsWith('http'))load();
 if(location.protocol.startsWith('http'))fetch('/api/v1/admin/analytics/articles').then(r=>{if(!r.ok)throw 0;return r.json()}).then(rows=>{live=true;A=rows.map(r=>[r.headline,r.author,r.desk,r.views,r.clicks,r.seconds,r.completion]);render()}).catch(()=>{$('#period').textContent+=' Could not load database articles.'});
 </script></body></html>

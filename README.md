@@ -32,6 +32,9 @@ New journalists must open the emailed link before an admin can approve them. "Fo
 ## Login protection
 Five wrong passwords lock an account for 15 minutes; a password reset unlocks it. Every POST or PUT to the API (except tracking) must send `X-Requested-With: vantage`, so add it in Postman or any new client.
 
+## Sections and admin posts
+Sign in at `/login` as an admin. Under **Sections** add a section (it appears in the site menu) or hide one. Under **Publish an article** choose the section and publish; admin posts skip review.
+
 ## Photos
 Journalists can attach one JPEG, PNG or WebP (up to 5 MB) to an article. Uploads are saved in `apps/api/public/img`, which git ignores except the demo files, so back that folder up on your server.
 

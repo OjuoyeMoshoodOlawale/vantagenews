@@ -9,6 +9,7 @@ const linkToken = () => mails.at(-1).split('=').pop();
 test('journalist approval is enforced by the API', async () => {
   await migrate();
   assert.match(process.env.DATABASE_URL ?? '', /_test$/, 'DATABASE_URL must end in _test');
+  await db.query(`DELETE FROM sections WHERE name = 'Health'`);
   for (const t of ['articles', 'audit_logs', 'user_sessions', 'users']) await db.query(`DELETE FROM ${t}`);
   await db.query(`INSERT INTO users (id,email,password_hash,full_name,role,approval_status) VALUES (UUID(),'admin@x.ng',?,'Admin','admin','APPROVED')`, [await argon2.hash('admin-password-1')]);
   const app = await NestFactory.create(AppModule, { logger: false });
@@ -58,6 +59,13 @@ test('journalist approval is enforced by the API', async () => {
     assert.deepStrictEqual([sum.views, sum.clicks, sum.average, sum.median, sum.depth], [1, 1, 40, 40, [100, 100, 100, 100]]);
     assert.equal((await call('/admin/analytics/summary?days=5', 'GET', undefined, admin)).status, 400);
     assert.equal((await call('/admin/analytics/summary', 'GET', undefined, writer)).status, 403);
+    assert.equal((await call('/sections', 'POST', { name: 'Health' }, writer)).status, 403);
+    assert.equal((await call('/sections', 'POST', { name: 'Health' }, admin)).status, 201);
+    assert.ok((await (await call('/sections')).json()).includes('Health'));
+    const post = await (await call('/articles', 'POST', { ...art, headline: 'Admin posts in the health section', desk: 'Health' }, admin)).json();
+    assert.equal(post.status, 'PUBLISHED');
+    await call('/sections/Health', 'PUT', { visible: false }, admin);
+    assert.equal((await call('/articles', 'POST', { ...art, headline: 'Posting to a hidden section', desk: 'Health' }, writer)).status, 400);
     const upload = (bytes) => { const f = new FormData(); f.append('photo', new Blob([bytes]), 'p.png'); return fetch(base + '/uploads', { method: 'POST', headers: { cookie: writer, 'x-requested-with': 'vantage' }, body: f }); };
     assert.equal((await upload(Buffer.from('<svg onload=alert(1)>'))).status, 400);
     const png = await require('sharp')({ create: { width: 20, height: 20, channels: 3, background: '#000' } }).png().toBuffer();

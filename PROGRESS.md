@@ -3,6 +3,8 @@
 19 of 100 screens started, none signed off. A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
+Note: section management and admin publishing work on the plain workspace; screens 68-78 are not yet applied to it.
+
 ## Order
 1. Homepage, section, article (04-14)
 2. CMS dashboard, articles, review (68-74)
