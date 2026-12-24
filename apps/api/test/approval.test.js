@@ -106,6 +106,14 @@ test('journalist approval is enforced by the API', async () => {
     assert.ok(users.length >= 2 && !users.some((u) => 'password_hash' in u));
     const log = await (await call('/admin/activity', 'GET', undefined, admin)).json();
     assert.ok(log.some((l) => l.action === 'APPROVED'));
+    const conf = { tagline: 'News <first>', motto: 'Motto here', description: 'A description for search engines', indexable: true };
+    assert.equal((await call('/admin/settings', 'PUT', conf, writer)).status, 403);
+    assert.equal((await call('/admin/settings', 'PUT', conf, admin)).status, 200);
+    assert.ok((await (await fetch(site)).text()).includes('News &#60;first&#62;'));
+    const root = base.replace('/api/v1', '');
+    assert.ok((await (await fetch(root + '/sitemap.xml')).text()).includes(`/news/${id}<`));
+    await call('/admin/settings', 'PUT', { ...conf, indexable: false }, admin);
+    assert.ok((await (await fetch(root + '/robots.txt')).text()).includes('Disallow: /\n'));
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 2);

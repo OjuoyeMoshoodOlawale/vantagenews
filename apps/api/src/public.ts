@@ -1,6 +1,7 @@
 import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, Res } from '@nestjs/common';
 import { sectionNames } from './sections';
 import { HUBS } from './hubs';
+import { settings } from './settings';
 import { all, run } from './db';
 
 export const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -33,11 +34,12 @@ footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:
 
 export const page = (title: string, path: string, main: string, desk = '', head = '', flash = '', sections: string[] = []) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
+<meta name="description" content="${esc(settings.description)}">${settings.indexable ? '' : '<meta name="robots" content="noindex,nofollow">'}
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"><style>${CSS}</style>${head}</head>
 <body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
-<div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>INDEPENDENT JOURNALISM. CLEAR PERSPECTIVES.</b></div><a href="/login">Staff sign in</a></div></div>
-<header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">NIGERIA. AFRICA. THE WORLD.</div><div><a href="/news/search">Search</a> &nbsp; <a class="btn" href="/register">Write for us</a></div></header>
+<div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>${esc(settings.tagline)}</b></div><a href="/login">Staff sign in</a></div></div>
+<header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">${esc(settings.motto)}</div><div><a href="/news/search">Search</a> &nbsp; <a class="btn" href="/register">Write for us</a></div></header>
 <nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${sections.map((d) => `<a href="/news?desk=${encodeURIComponent(d)}"${d === desk ? ' class="on"' : ''}>${esc(d)}</a>`).join('')}</div></nav>${flash}
 <main class="wrap">${main}</main><footer><div class="wrap row"><div>© 2026 Vantage News. All rights reserved.</div><div><a href="/news/archive">Archive</a> &nbsp; <a href="/news/authors">Our journalists</a></div></div></footer></body></html>`;
 
