@@ -56,6 +56,7 @@ async function queue(){
 let view=location.pathname.slice(1);
 function show(v){view=v;for(const e of document.querySelectorAll('[data-v]'))e.hidden=e.dataset.v!=v;
   document.body.classList.toggle('staff',v=='login');document.title=(v=='login'?'Sign in':v.replace('-',' '))+' · VANTAGE NEWS'}
+if(!document.querySelector('form[data-v="'+view+'"]'))location.replace('/news');
 show(view);
 for(const form of document.querySelectorAll('[data-do]'))form.onsubmit=async e=>{e.preventDefault();say('');
   const d=Object.fromEntries(new FormData(form)),act=form.dataset.do,b=form.querySelector('button');
