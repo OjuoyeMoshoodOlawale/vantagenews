@@ -1,6 +1,6 @@
 # Design progress
 
-59 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+62 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -42,8 +42,8 @@ Update this file with every front-end change.
 | 26 special reports hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
 | 27 explainers hub desktop | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
 | 28 explainers hub mobile | Partial: hub heading, featured story and list; no series, chapters, columnists or topic filters |
-| 29 topic page desktop | To do |
-| 30 topic page mobile | To do |
+| 29 topic page desktop | Partial: topic list of stories; no description or follow |
+| 30 topic page mobile | Partial: topic list of stories; no description or follow |
 | 31 news archive desktop | Partial: keyword, section and month filters |
 | 32 news archive mobile | Partial: keyword, section and month filters |
 | 33 sign in desktop | To do |
@@ -91,7 +91,7 @@ Update this file with every front-end change.
 | 75 media library desktop | Partial: upload, grid, reuse; no search or folders |
 | 76 media upload detail desktop | Partial: description and credit; no crop or usage list |
 | 77 category management desktop | To do |
-| 78 tag topic management desktop | To do |
+| 78 tag topic management desktop | Partial: list and remove tags; no rename or merge |
 | 79 author management desktop | To do |
 | 80 author create edit desktop | To do |
 | 81 reader management desktop | To do |

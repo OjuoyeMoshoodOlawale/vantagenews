@@ -60,6 +60,14 @@ export class BrowseController {
     res.type('html').send(page('Newsletter', '/news/newsletter', main, '', '', '', await sectionNames()));
   }
 
+  @Get('topic/:tag')
+  async topic(@Param('tag') tag: string, @Res() res: any) {
+    const rows = await all(`SELECT x.*, DATE_FORMAT(x.at, '%e %b %Y') day FROM (${published.replace('SELECT a.id,', 'SELECT a.reviewed_at at, a.id,')} AND EXISTS (SELECT 1 FROM article_tags t WHERE t.article_id = a.id AND t.tag = ?)) x ORDER BY x.at DESC LIMIT 50`, [tag.slice(0, 40)]);
+    if (!rows.length) throw new NotFoundException();
+    const main = `<p class="kick">Topic</p><h1 class="head band" style="margin-top:0">${esc(tag)}</h1>${rows.map(row).join('')}`;
+    res.type('html').send(page(tag, `/news/topic/${encodeURIComponent(tag)}`, main + clicks, '', '', '', await sectionNames()));
+  }
+
   @Get('archive')
   archive(@Query() q: any, @Res() res: any) {
     return listing('/news/archive', q, res);

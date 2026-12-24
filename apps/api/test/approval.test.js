@@ -151,6 +151,14 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await call('/admin/settings', 'GET', undefined, writer)).status, 403);
     assert.equal((await role('journalist')).status, 200);
     assert.equal((await call('/articles/submitted', 'GET', undefined, writer)).status, 403);
+    const tagged = { ...art, headline: 'A tagged story about power', tags: 'Power Grid, power grid' };
+    assert.equal((await call('/articles', 'POST', { ...tagged, tags: '<x>' }, writer)).status, 400);
+    const { id: tid } = await (await call('/articles', 'POST', tagged, writer)).json();
+    assert.equal((await fetch(site + '/topic/power%20grid')).status, 404);
+    await call(`/articles/${tid}/publish`, 'POST', {}, admin);
+    assert.ok((await (await fetch(site + '/topic/power%20grid')).text()).includes(`/news/${tid}`));
+    assert.equal((await call('/tags/power%20grid', 'DELETE', undefined, writer)).status, 403);
+    assert.equal((await call('/tags/power%20grid', 'DELETE', undefined, admin)).status, 204);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 4);

@@ -27,6 +27,8 @@ export async function demo() {
   }
   await run(`UPDATE articles SET reviewed_at = now() - INTERVAL (id * 37) MINUTE WHERE reviewed_at IS NULL AND status = 'PUBLISHED'`);
   await run(`UPDATE articles SET body = CONCAT(headline, '.\n\nOfficials and people affected have set out their positions, and further details are expected in the coming days. Editors will follow up with figures and responses.\n\nThis is a fictional demo story for testing the website.') WHERE body LIKE 'Sample article text%'`);
+  for (const [start, tag] of [['Nigeria’s 2027', 'Economy'], ['Lenders widen', 'Economy'], ['Apapa port', 'Ports'], ['Port operators', 'Ports'], ['Inside the grid', 'Power Grid'], ['Senate tax', 'Tax Reform']])
+    await run('INSERT IGNORE INTO article_tags SELECT id, ? FROM articles WHERE headline LIKE ?', [tag, `${start}%`]);
   const [{ n }] = await all('SELECT COUNT(*) n FROM article_events');
   if (n > 100) return;
   const rows: unknown[][] = [];
