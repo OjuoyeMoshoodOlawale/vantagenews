@@ -86,7 +86,7 @@ Update this file with every front-end change.
 | 70 create article desktop | Partial: form in CMS layout |
 | 71 edit article desktop | Partial: admin edits published articles; no history |
 | 72 article preview desktop | To do |
-| 73 pending review queue desktop | Partial: queue; no claim or filters |
+| 73 pending review queue desktop | Partial: claim, state and section filters; layout not compared |
 | 74 editorial review detail desktop | To do |
 | 75 media library desktop | To do |
 | 76 media upload detail desktop | To do |

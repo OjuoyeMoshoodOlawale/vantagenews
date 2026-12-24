@@ -37,7 +37,7 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 <div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section id="traffic" data-admin><h2>Reader traffic (7 days)</h2><div id="chart"></div></section><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
 <div data-p="articles"><h1>All Articles</h1><section><form id="filters" style="display:flex;gap:10px;flex-wrap:wrap" onsubmit="return false"><input name="q" type="search" placeholder="Search headline or author" aria-label="Search" style="flex:2 1 200px;width:auto"><select name="desk" aria-label="Section filter" style="flex:1;width:auto"><option value="">All sections</option></select><select name="status" aria-label="Status filter" style="flex:1;width:auto"><option value="">All statuses</option><option>PUBLISHED</option><option>SUBMITTED</option><option>RETURNED</option></select></form><div class="scroll" id="table"></div></section></div>
 <div data-p="write"><h1 id="writeh">Write an article</h1><section><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Submit for review</button></form></section></div>
-<div data-p="review"><h1>Pending Review Queue</h1><section><ul id="queue"></ul></section></div>
+<div data-p="review"><h1>Pending Review Queue</h1><section><div id="qfilter" role="group" aria-label="Queue filter"></div><select id="qdesk" aria-label="Queue section" style="max-width:240px"><option value="">All sections</option></select><ul id="queue"></ul></section></div>
 <div data-p="sections"><h1>Sections</h1><section><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section></div>
 <div data-p="journalists"><h1>Waiting for approval</h1><section><ul id="list"></ul></section></div>
 </div></div>
@@ -83,14 +83,23 @@ function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!doc
   for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!=p;for(const a of document.querySelectorAll('#side a[href^="#"]'))a.classList.toggle('on',a.hash=='#'+p)}
 addEventListener('hashchange',route);
 $('#side a[href="#write"]').onclick=reset;
-async function queue(){
-  fill('#queue',(await api('articles/submitted')).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
+let waiting=[],tab='All';
+const stateOf=a=>a.status=='RETURNED'?'Changes requested':a.editor?'Under review':'Submitted';
+async function queue(){waiting=await api('articles/submitted');drawQueue()}
+function drawQueue(){
+  $('#qfilter').replaceChildren(...['All','Submitted','Under review','Changes requested'].map(t=>{const b=btn(`${t} (${waiting.filter(a=>t=='All'||stateOf(a)==t).length})`,()=>{tab=t;drawQueue()});b.className=t==tab?'':'alt';b.setAttribute('aria-pressed',t==tab);return b}));
+  const desk=$('#qdesk').value,reload=()=>queue().then(mine);
+  fill('#queue',waiting.filter(a=>(tab=='All'||stateOf(a)==tab)&&(!desk||a.desk==desk)).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
     body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
     if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
-    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk}`),pic,body,note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(queue).then(mine)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(queue).then(mine)));
-    li.append(d);return li}),'Nothing to review.')}
+    d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk} · ${stateOf(a)}${a.editor?' ('+a.editor+')':''}`),pic,body);
+    if(a.status=='RETURNED')d.append(el('p','Note: '+a.review_note));
+    else{if(!a.editor)d.append(btn('Claim',()=>api(`articles/${a.id}/claim`,{}).then(queue)));
+      d.append(note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(reload)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(reload)))}
+    li.append(d);return li}),'Nothing in this view.')}
+$('#qdesk').onchange=drawQueue;
 async function sections(admin){
-  const sel=$('#art').elements.desk,keep=sel.value;const names=await api('sections');sel.replaceChildren(...names.map(n=>new Option(n)));$('#filters').elements.desk.replaceChildren(new Option('All sections',''),...names.map(n=>new Option(n)));if(keep)sel.value=keep;
+  const sel=$('#art').elements.desk,keep=sel.value;const names=await api('sections');sel.replaceChildren(...names.map(n=>new Option(n)));$('#qdesk').replaceChildren(new Option('All sections',''),...names.map(n=>new Option(n)));$('#filters').elements.desk.replaceChildren(new Option('All sections',''),...names.map(n=>new Option(n)));if(keep)sel.value=keep;
   if(admin)fill('#seclist',(await api('sections/all')).map(s=>{const li=el('li',`${s.name}${s.visible?'':' (hidden)'} `);
     li.append(btn(s.visible?'Hide':'Show',()=>api('sections/'+encodeURIComponent(s.name),{visible:!s.visible},'PUT').then(()=>sections(true))));return li}),'No sections.')}
 async function enter(u){

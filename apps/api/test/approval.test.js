@@ -91,6 +91,9 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await fetch(site + '/authors/' + userId)).status, 200);
     assert.equal((await fetch(site + '/authors/00000000-0000-0000-0000-000000000000')).status, 404);
     const [own] = await db.query(`INSERT INTO articles (author_id, headline, desk, body, status) SELECT id, 'Admin own submission', 'Metro', 'x', 'SUBMITTED' FROM users WHERE email = 'admin@x.ng'`);
+    assert.equal((await call(`/articles/${own.insertId}/claim`, 'POST', {}, admin)).status, 200);
+    const queued = await (await call('/articles/submitted', 'GET', undefined, admin)).json();
+    assert.ok(queued.find((q) => q.id === own.insertId).editor);
     assert.equal((await call(`/articles/${own.insertId}/publish`, 'POST', {}, admin)).status, 200);
     for (const hub of ['Investigations', 'Opinion', 'Special%20Reports', 'Explainers'])
       assert.equal((await fetch(site + '?desk=' + hub)).status, 200);

@@ -56,11 +56,19 @@ export class ArticlesController {
 
   @Get('submitted') @UseGuards(Admin)
   submitted() {
-    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, u.full_name author FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'SUBMITTED' ORDER BY a.id`);
+    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, a.review_note, u.full_name author, e.full_name editor
+      FROM articles a JOIN users u ON u.id = a.author_id LEFT JOIN users e ON e.id = a.claimed_by
+      WHERE a.status IN ('SUBMITTED','RETURNED') ORDER BY a.id`);
   }
 
   @Post(':id/:action') @HttpCode(200) @UseGuards(Admin)
   async review(@Param('id', ParseIntPipe) id: number, @Param('action') action: string, @Body() b: any, @Req() req: any) {
+    // A claim tells other editors who is reading; it does not lock the article.
+    if (action === 'claim') {
+      const c = await run(`UPDATE articles SET claimed_by = ? WHERE id = ? AND status = 'SUBMITTED' AND (claimed_by IS NULL OR claimed_by = ?)`, [req.user.id, id, req.user.id]);
+      if (!c.affectedRows) throw new ConflictException('Another editor claimed this, or it is no longer waiting');
+      return { id, status: 'SUBMITTED' };
+    }
     if (action !== 'publish' && action !== 'return') throw new NotFoundException();
     const status = action === 'publish' ? 'PUBLISHED' : 'RETURNED';
     const note = action === 'return' ? text(b?.note, 3, 500) : null;
