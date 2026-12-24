@@ -17,14 +17,14 @@ Update this file with every front-end change.
 | 01 brand identity board | Done: branding, applied as global styling (not a screen) |
 | 02 logo variations | Done: branding, applied as global styling (not a screen) |
 | 03 typography and colour system | Done: branding, applied as global styling (not a screen) |
-| 04 desktop homepage 1440px | Partial: homepage redesigned, no ads or newsletter box |
+| 04 desktop homepage 1440px | Partial: compared at 1248px; missing breaking ticker times, sub-story links, sponsor strip |
 | 05 tablet homepage 768px | Partial: homepage redesigned, no ads or newsletter box |
 | 06 mobile homepage 390px | Partial: homepage redesigned, no ads or newsletter box |
 | 07 mobile homepage 360px | Partial: homepage redesigned, no ads or newsletter box |
 | 08 reusable homepage components | To do |
 | 09 news section desktop | Partial: section page |
 | 10 news section mobile | Partial: section page |
-| 11 article detail desktop | Partial: no sharing or comments |
+| 11 article detail desktop | Partial: compared at 1248px; missing subheadings, pull quote, inline images, save |
 | 12 article detail mobile | Partial: no sharing or comments |
 | 13 opinion article desktop | To do |
 | 14 opinion article mobile | To do |
@@ -80,7 +80,7 @@ Update this file with every front-end change.
 | 64 privacy settings mobile | To do |
 | 65 reader preferences desktop | To do |
 | 66 reader preferences mobile | To do |
-| 67 admin login desktop | Partial: no 2FA |
+| 67 admin login desktop | Partial: compared; no 2FA or keep-signed-in |
 | 68 admin dashboard desktop | Partial: sidebar, counts, latest articles, traffic chart |
 | 69 article management list desktop | Partial: table, search, filters; no bulk actions |
 | 70 create article desktop | Partial: form in CMS layout |

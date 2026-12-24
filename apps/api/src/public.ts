@@ -31,6 +31,12 @@ input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:3p
 .feature.dark{background:var(--ink);color:#fff;border-color:var(--red)}.feature.dark small{color:#cbd5e1}@media(max-width:700px){.feature{grid-template-columns:1fr}.hub{font-size:28px}}
 .ad{background:var(--off);border:1px solid var(--line);text-align:center;padding:12px;margin-top:32px}.ad small{display:block;font-size:10px;letter-spacing:.1em}.ad a{display:block}.ad img{aspect-ratio:auto;max-height:200px;width:auto;max-width:100%;margin:8px auto}
 .topic{display:inline-block;border:1px solid var(--line);padding:4px 10px;margin:0 8px 8px 0;font-size:12px;font-weight:700}
+nav .wrap{gap:16px;font-size:11px}.actions{display:flex;gap:16px;align-items:center}.band.row h2{font-size:28px}.box{border:1px solid var(--line);background:var(--off);padding:16px;display:block}.box h3{font-size:19px;margin:6px 0}
+.darkband{background:var(--ink);color:#fff;padding:24px;margin-top:48px;border-top:3px solid var(--gold)}.darkband h2{margin-bottom:18px}.darkband .box{background:transparent;border-color:#334155}.darkband small{color:#cbd5e1}
+.brief{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;background:var(--off);border-top:3px solid var(--red);padding:28px;margin-top:48px}.brief input{width:280px;max-width:100%;margin-right:8px}.brief h2{text-transform:uppercase}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding-bottom:24px;border-bottom:1px solid #334155}.foot a{display:block;margin-top:6px}.foot .logo{font-size:22px;margin:0}.foot .logo span{color:var(--gold)}.legal{padding-top:14px;flex-wrap:wrap}
+.who{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}.who i{font:700 15px var(--head);font-style:normal;background:var(--ink);color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}.who div{margin-right:auto}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
 @media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
@@ -42,9 +48,12 @@ export const page = (title: string, path: string, main: string, desk = '', head 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"><style>${CSS}</style>${head}</head>
 <body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
 <div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>${esc(settings.tagline)}</b></div><a href="/login">Staff sign in</a></div></div>
-<header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">${esc(settings.motto)}</div><div><a href="/news/search">Search</a> &nbsp; <a href="/news/newsletter">Newsletter</a> &nbsp; <a class="btn" href="/register">Write for us</a></div></header>
+<header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">${esc(settings.motto)}</div><div class="actions"><a href="/news/search">Search</a><a class="btn" href="/news/newsletter">Subscribe</a></div></header>
 <nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${sections.map((d) => `<a href="/news?desk=${encodeURIComponent(d)}"${d === desk ? ' class="on"' : ''}>${esc(d)}</a>`).join('')}</div></nav>${flash}
-<main class="wrap">${main}</main><footer><div class="wrap row"><div>© 2026 Vantage News. All rights reserved.</div><div><a href="/news/archive">Archive</a> &nbsp; <a href="/news/authors">Our journalists</a> &nbsp; <a href="/news/newsletter">Newsletter</a></div></div></footer></body></html>`;
+<main class="wrap">${main}</main><footer><div class="wrap"><div class="foot"><div><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><p>${esc(settings.tagline)}</p></div>
+<div><b>Publication</b><a href="/news/authors">Our journalists</a><a href="/news/archive">Archive</a><a href="/news/newsletter">Newsletter</a></div>
+<div><b>Newsroom</b><a href="/register">Write for us</a><a href="/login">Staff sign in</a></div></div>
+<div class="row legal"><span>© 2026 Vantage News. All rights reserved.</span><span>${esc(settings.motto)}</span></div></div></footer></body></html>`;
 
 export const link = (a: any, inner: string, cls = '') => `<a data-id="${a.id}" href="/news/${a.id}"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
 export const img = (a: any) => (a.image ? `<img src="/img/${esc(a.image)}" alt="" loading="lazy">` : '');
@@ -62,6 +71,9 @@ const mostRead = async (not = 0) => {
   return rows.map((m, i) => link(m, `<h3><i>0${i + 1}</i>${esc(m.headline)}</h3>`, 'item')).join('');
 };
 
+const briefing = `<section class="brief"><div><p class="kick">The morning briefing</p><h2>Stay informed. Stay ahead.</h2></div><form id="bf"><input type="email" name="email" required placeholder="Enter your email address" aria-label="Email address"><button class="btn">Subscribe</button><p id="bm" role="status"></p></form></section>
+<script>document.getElementById('bf').onsubmit=e=>{e.preventDefault();const m=document.getElementById('bm');fetch('/api/v1/newsletter',{method:'POST',headers:{'content-type':'application/json','x-requested-with':'vantage'},body:JSON.stringify({email:e.target.email.value})}).then(r=>{if(!r.ok)throw 0;m.textContent='Check your inbox to confirm.'}).catch(()=>m.textContent='Please try again shortly.')}</script>`;
+
 @Controller('news')
 export class NewsController {
   @Get()
@@ -75,13 +87,25 @@ export class NewsController {
       flash = `<div class="flash"><div class="wrap"><b>LATEST</b>${link(lead, esc(lead.headline))}</div></div>`;
       const top = rest.slice(0, 4);
       const more = rest.slice(4, 10);
-      const tail = rest.slice(10, 14);
+      const of = (...d: string[]) => rest.filter((a) => d.includes(a.desk)).slice(0, 3);
+      const head = (t: string, d?: string) => `<div class="head band row"><h2>${t}</h2>${d ? `<a class="kick" href="/news?desk=${encodeURIComponent(d)}">View all →</a>` : ''}</div>`;
+      const text = (a: any) => link(a, `${kicker(a)}<h3>${esc(a.headline)}</h3><p>${dek(a, 110)}</p><small>By ${esc(a.author)}</small>`, 'box');
       main = `${desk ? `<h1 class="head band" style="margin-top:0">${desk}</h1>` : ''}<div class="cols"><section class="lead">${link(lead, `${img(lead)}${kicker(lead)}<h2>${esc(lead.headline)}</h2><p class="dek">${dek(lead)}</p><small><b>By ${esc(lead.author)}</b> · ${minutes(lead.body)} min read</small>`)}</section>
         <aside><h2 class="head">Top Stories</h2>${top.map((a) => link(a, `${kicker(a)}<h3>${esc(a.headline)}</h3><p>${dek(a, 100)}</p>`, 'item')).join('')}</aside></div>
         ${await adSlot('home')}
-        ${more.length ? `<h2 class="head band">${desk ? `More in ${desk}` : 'Across Nigeria &amp; The World'}</h2><div class="grid">${more.map(card).join('')}</div>` : ''}
-        ${tail.length ? `<h2 class="head band">In Case You Missed It</h2><div class="four">${tail.map(card).join('')}</div>` : ''}
-        <section class="most"><h2 class="head">Most Read</h2><div class="four">${await mostRead()}</div></section>`;
+        ${more.length ? `${head(desk ? `More in ${desk}` : 'Across Nigeria &amp; The World')}<div class="grid">${more.map(card).join('')}</div>` : ''}`;
+      if (!desk) {
+        const dark = of('Investigations', 'Special Reports');
+        const opinion = of('Opinion', 'Explainers');
+        const columns = ['Sports', 'Entertainment', 'Technology', 'Education', 'Business', 'Metro']
+          .map((d) => [d, rest.find((a) => a.desk === d)] as const).filter(([, a]) => a);
+        main += `<div class="cols"><section>${head('Latest News')}${rest.slice(10, 14).map((a) => link(a, `${img(a)}<div>${kicker(a)}<h3>${esc(a.headline)}</h3><p>${dek(a, 110)}</p></div>`, 'result')).join('')}</section>
+          <aside>${head('Most Read')}${await mostRead()}</aside></div>
+          ${dark.length ? `<section class="darkband"><h2>Investigations &amp; Special Reports</h2><div class="grid">${dark.map(text).join('')}</div></section>` : ''}
+          ${opinion.length ? `${head('Opinion &amp; Editorial', 'Opinion')}<div class="grid">${opinion.map(text).join('')}</div>` : ''}
+          ${columns.length ? `<div class="grid" style="margin-top:40px">${columns.map(([d, a]) => `<div>${`<h2 class="head">${d}</h2>`}${card(a)}</div>`).join('')}</div>` : ''}
+          ${briefing}`;
+      }
     }
     if (HUBS[desk]) {
       const [title, intro] = HUBS[desk];
@@ -114,10 +138,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sen
       <script>document.getElementById('cf').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('cm');fetch('/api/v1/comments/${id}',{method:'POST',headers:{'content-type':'application/json','x-requested-with':'vantage'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(r=>{if(!r.ok)throw 0;f.reset();m.textContent='Thank you. Your comment is waiting for approval.'}).catch(()=>m.textContent='That did not work. Please try again shortly.')}</script>`;
     const topics = (await all('SELECT tag FROM article_tags WHERE article_id = ? ORDER BY tag', [id]))
       .map((t) => `<a class="topic" href="/news/topic/${encodeURIComponent(t.tag)}">${esc(t.tag)}</a>`).join('');
-    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><p class="by"><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></p>${hero}<div class="text">${esc(a.body ?? '')}</div><p>${topics}</p></article>
+    const related = await all(`${published} AND a.desk = ? AND a.id <> ? ORDER BY a.reviewed_at DESC LIMIT 2`, [a.desk, id]);
+    const more = (related.length ? `<h2 class="head band">Related Stories</h2><div class="grid">${related.map(card).join('')}</div>` : '') + briefing;
+    const main = `<div class="cols"><article><small><a href="/news">Home</a> / <a href="/news?desk=${encodeURIComponent(a.desk)}">${esc(a.desk)}</a></small><p class="kick">${esc(a.desk)}</p><h1>${esc(a.headline)}</h1><p class="dek">${dek(a)}</p><div class="who"><i>${esc(a.author.split(' ').map((w: string) => w[0]).slice(0, 2).join(''))}</i><div><b><a href="/news/authors/${a.author_id}">${esc(a.author)}</a></b><br><small>${ago(a.age)} · ${minutes(a.body)} min read</small></div><button class="btn" type="button" onclick="(navigator.share?navigator.share({url:location.href,title:document.title}):navigator.clipboard.writeText(location.href).then(()=>this.textContent='Link copied')).catch(()=>{})">Share</button></div>${hero}<div class="text">${esc(a.body ?? '')}</div><p>${topics}</p></article>
       <aside><h2 class="head">Most Read</h2>${await mostRead(id)}${await adSlot('article')}</aside></div>`;
     const og = a.image ? `<meta property="og:image" content="${esc(`${site()}/img/${a.image}`)}">` : '';
-    res.type('html').send(page(a.headline, `/news/${id}`, main + discussion + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
+    res.type('html').send(page(a.headline, `/news/${id}`, main + more + discussion + clicks + track, a.desk, `<script type="application/ld+json">${ld}</script>${og}`, '', await sectionNames()));
   }
 }
 
