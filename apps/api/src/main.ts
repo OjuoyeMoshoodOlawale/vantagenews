@@ -6,6 +6,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 (async () => {
   await migrate();
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY));
   app.useStaticAssets(join(__dirname, '../public'));
   app.use((req: any, res: any, next: any) => { if (!/^\/(news|img\/)/.test(req.path)) res.setHeader('X-Robots-Tag', 'noindex'); res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
   app.getHttpAdapter().get('/', (_req: any, res: any) => res.redirect('/news'));

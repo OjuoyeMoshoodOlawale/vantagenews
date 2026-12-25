@@ -95,6 +95,9 @@ Open http://localhost:3000 for the news and http://localhost:3000/login for the 
 | `chidi@demo.test` | Journalist |
 | `amina@demo.test` | Waiting for approval |
 
+### Demo data
+`npm run seed` adds the demo accounts above and at least five fictional stories in every section, with photos, topics and 30 days of random readership. It is safe to run again: existing items are skipped. Run `npm run build` first if the code changed. To start over, drop and recreate the database (this deletes everything), then seed. Never seed a live site.
+
 ## 4. Daily development
 Use two terminals.
 
@@ -274,7 +277,7 @@ This has not been deployed or security-reviewed yet. Before launch:
 - [ ] Use a database user with a password, not `root`. Never run the seed.
 - [ ] Create the first admin. In `apps/api`, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters), then run `npm run create-admin` after building.
 - [ ] Back up the database **and** `apps/api/public/img`, and test a restore.
-- [ ] Fix rate limiting behind a reverse proxy. The app does not yet trust proxy headers, so all visitors would share one limit.
+- [ ] Behind a reverse proxy such as Nginx, set `TRUST_PROXY=1`, or all visitors share one rate limit. Set it only when a proxy is really there.
 - [ ] Run a single app process. Settings are cached in memory.
 - [ ] Test real email delivery.
 - [ ] Publish a privacy policy that meets the Nigeria Data Protection Act.

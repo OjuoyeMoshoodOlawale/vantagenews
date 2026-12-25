@@ -1,4 +1,5 @@
 import { all, db, run } from './db';
+import { SECTIONS } from './demo-stories';
 // Fictional stories and random readership for local testing only. Called by seed.ts.
 const STORIES: [string, string, number, string][] = [
   ['Politics', 'Lawmakers open public hearings on electoral technology bill', 2, 'Civic groups, party representatives and engineers are expected to present views on result transmission and audit trails.'],
@@ -29,16 +30,25 @@ export async function demo() {
   await run(`UPDATE articles SET body = CONCAT(headline, '.\n\nOfficials and people affected have set out their positions, and further details are expected in the coming days. Editors will follow up with figures and responses.\n\nThis is a fictional demo story for testing the website.') WHERE body LIKE 'Sample article text%'`);
   for (const [start, tag] of [['Nigeria’s 2027', 'Economy'], ['Lenders widen', 'Economy'], ['Apapa port', 'Ports'], ['Port operators', 'Ports'], ['Inside the grid', 'Power Grid'], ['Senate tax', 'Tax Reform']])
     await run('INSERT IGNORE INTO article_tags SELECT id, ? FROM articles WHERE headline LIKE ?', [tag, `${start}%`]);
-  const [{ n }] = await all('SELECT COUNT(*) n FROM article_events');
-  if (n > 100) return;
+  let k = 0;
+  for (const [desk, [photos, topic, middle, quote, stories]] of Object.entries(SECTIONS))
+    for (const [i, story] of stories.entries()) {
+      const [headline, lead] = story.split('|');
+      const body = `${lead}\n\n${middle}\n\n## What happens next\n\nThose involved plan to review progress after the first few weeks and publish what they learn.\n\n> ${quote}\n\n*Fictional demo story for testing the website.*`.replace(/\*/g, '');
+      const r = await run(`INSERT IGNORE INTO articles (author_id, headline, desk, body, image, status, reviewed_at) VALUES (?,?,?,?,?,'PUBLISHED', now() - INTERVAL ? HOUR)`,
+        [people[k % people.length].id, headline, desk, body, `demo-${photos[i % photos.length]}.jpg`, 3 + i * 29 + (k++ % 11) * 2]);
+      if (r.affectedRows) await run('INSERT IGNORE INTO article_tags VALUES (?,?)', [r.insertId, topic]);
+    }
   const rows: unknown[][] = [];
   const pick = (max: number) => Math.floor(Math.random() * max);
-  for (const a of await all(`SELECT id FROM articles WHERE status = 'PUBLISHED'`))
+  // Readership only for demo authors' stories that have none, so real articles are never touched.
+  for (const a of await all(`SELECT a.id FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status = 'PUBLISHED' AND u.email LIKE '%@demo.test'
+    AND NOT EXISTS (SELECT 1 FROM article_events e WHERE e.article_id = a.id)`))
     for (let v = 40 + pick(160); v > 0; v--) {
       const at = new Date(Date.now() - pick(30 * 86_400) * 1000);
       rows.push([a.id, 'view', null, null, at]);
       if (v % 3 === 0) rows.push([a.id, 'click', null, null, at]);
       if (v % 2 === 0) rows.push([a.id, 'read', 20 + pick(400), Math.min(100, 30 + pick(90)), at]);
     }
-  await db.query('INSERT INTO article_events (article_id, kind, seconds, depth, created_at) VALUES ?', [rows]);
+  if (rows.length) await db.query('INSERT INTO article_events (article_id, kind, seconds, depth, created_at) VALUES ?', [rows]);
 }
