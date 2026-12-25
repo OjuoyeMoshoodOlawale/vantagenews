@@ -177,6 +177,8 @@ test('journalist approval is enforced by the API', async () => {
     await db.query('UPDATE articles SET publish_at = now() - INTERVAL 1 MINUTE WHERE id = ?', [s.id]);
     await require('../dist/articles').publishDue();
     assert.equal((await fetch(site + '/' + s.id)).status, 200);
+    assert.equal((await call(`/admin/comments/${waiting.id}/delete`, 'POST', {}, admin)).status, 204);
+    assert.equal((await fetch(site + '/privacy')).status, 200);
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 4);

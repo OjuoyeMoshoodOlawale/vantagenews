@@ -25,7 +25,7 @@ A newspaper website and its newsroom CMS in one repository.
 - **Readers:** homepage, sections, hubs, articles, topics, authors, search, archive, comments, newsletter signup.
 - **Newsroom:** sign-up with email verification and admin approval, drafts, review, publishing, scheduling, photos, analytics.
 - **Admin:** users and roles, sections, ads, comments, subscribers, activity log, website and SEO settings.
-- **Not built:** reader accounts, newsletter sending, two-factor sign-in, a privacy policy page.
+- **Not built:** reader accounts, newsletter sending, two-factor sign-in.
 
 Some analytics figures are samples, and are labelled on screen.
 
@@ -113,6 +113,14 @@ Refresh the browser to see changes. Run `npm install` only when a `package.json`
 | `npm start` | Run the compiled app |
 | `npm run seed` | Demo accounts, stories and readership |
 | `npm test` | End-to-end tests (deletes data, see Testing) |
+
+## Backups
+`npm run backup` saves the database and photos in `backups/<time>/` (ignored by Git). It needs `mysqldump`, or `BACKUP_DOCKER=my-mysql` in `.env` when MySQL runs in Docker. Backups contain personal data: keep them private and copy them off the server. Schedule it daily with Task Scheduler or cron.
+
+To restore into an empty database (this example is for Docker), then copy `img` back into `apps/api/public/img`:
+
+    docker cp backups/<time>/db.sql my-mysql:/tmp/db.sql
+    docker exec my-mysql mysql -uroot -e "source /tmp/db.sql" vantage
 
 ## 5. Project structure
 
@@ -280,7 +288,7 @@ This has not been deployed or security-reviewed yet. Before launch:
 - [ ] Behind a reverse proxy such as Nginx, set `TRUST_PROXY=1`, or all visitors share one rate limit. Set it only when a proxy is really there.
 - [ ] Run a single app process. Settings are cached in memory.
 - [ ] Test real email delivery.
-- [ ] Publish a privacy policy that meets the Nigeria Data Protection Act.
+- [ ] Set `CONTACT_EMAIL`, and have a lawyer check `/news/privacy` against the Nigeria Data Protection Act.
 
 Ad and view counts include bots, so do not bill advertisers from them.
 

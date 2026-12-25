@@ -26,6 +26,11 @@ export class ModerationController {
 
   @Post(':id/:action') @HttpCode(204)
   async decide(@Param('id', ParseIntPipe) id: number, @Param('action') action: string) {
+    // Delete is permanent, for privacy requests and abuse.
+    if (action === 'delete') {
+      if (!(await run('DELETE FROM comments WHERE id = ?', [id])).affectedRows) throw new NotFoundException();
+      return;
+    }
     const status = action === 'approve' ? 'APPROVED' : action === 'reject' ? 'REJECTED' : null;
     if (!status || !(await run('UPDATE comments SET status = ? WHERE id = ?', [status, id])).affectedRows) throw new NotFoundException();
   }

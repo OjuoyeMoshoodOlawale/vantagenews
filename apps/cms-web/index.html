@@ -126,6 +126,7 @@ $('#subcsv').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob
 async function loadComments(){
   $('#coms').replaceChildren(grid(['Comment','Article','Status',''],(await api('admin/comments')).map(c=>{const t=el('div',''),p=el('p',c.body),act=el('div','');p.style.whiteSpace='pre-wrap';t.append(el('b',c.name),p);
     for(const [label,a,done] of [['Approve','approve','APPROVED'],['Reject','reject','REJECTED']])if(c.status!=done)act.append(btn(label,()=>api(`admin/comments/${c.id}/${a}`,null,'POST').then(loadComments)));
+    act.append(btn('Delete',()=>api(`admin/comments/${c.id}/delete`,null,'POST').then(loadComments)));
     return [t,c.headline,c.status,act]})))}
 async function loadAds(){
   $('#adlist').replaceChildren(grid(['Campaign','Placement','Dates','Views','Clicks',''],(await api('admin/ads')).map(a=>[`${a.title} (${a.advertiser})`,a.placement=='home'?'Homepage':'Article',`${a.starts} to ${a.ends}`,a.views,a.clicks,

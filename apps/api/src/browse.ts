@@ -68,6 +68,22 @@ export class BrowseController {
     res.type('html').send(page(tag, `/news/topic/${encodeURIComponent(tag)}`, main + clicks, '', '', '', await sectionNames()));
   }
 
+  // Keep this in step with what the code really stores.
+  @Get('privacy')
+  async privacy(@Res() res: any) {
+    const contact = process.env.CONTACT_EMAIL ? esc(process.env.CONTACT_EMAIL) : '[contact email not set]';
+    const parts: [string, string][] = [
+      ['Reading the news', 'We count page views, headline clicks, reading time and how far a page is scrolled. These records hold no name, cookie or IP address. Your IP address is held briefly in server memory to limit abuse. Fonts are loaded from Google, which receives your IP address.'],
+      ['Comments', 'We store the name and comment you enter, and show them only if an editor approves. Comments stay until we delete them.'],
+      ['Newsletter', 'We store your email address after you ask to subscribe. Unsubscribing deletes it from our list. Unconfirmed requests stay until we remove them.'],
+      ['Journalist and staff accounts', 'We store your name, email address, a protected form of your password and a record of account and editorial decisions. A sign-in cookie lasts up to 8 hours.'],
+      ['Sharing', 'Our email provider handles the messages we send you. We do not sell personal data.'],
+      ['Your rights', `You may ask to see, correct or delete your data, or object to its use, under the Nigeria Data Protection Act. Write to ${contact}. You may also complain to the Nigeria Data Protection Commission.`],
+    ];
+    const main = `<article style="max-width:700px;margin:auto"><p class="kick">Legal</p><h1>Privacy Policy</h1><div class="text">${parts.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('')}</div></article>`;
+    res.type('html').send(page('Privacy Policy', '/news/privacy', main, '', '', '', await sectionNames()));
+  }
+
   @Get('archive')
   archive(@Query() q: any, @Res() res: any) {
     return listing('/news/archive', q, res);

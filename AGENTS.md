@@ -16,6 +16,9 @@ Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on ev
 - Start with `git pull --rebase`. Finish: run `npm test`, update Status above, commit, `git push origin main`. Never force-push.
 - The repo is public: never commit `.env`, tokens, passwords or real user data. Ask the owner for access; do not store a token in the remote URL or any file.
 
+## Privacy
+If you change what personal data is stored, update the policy text in `browse.ts`.
+
 ## Database compatibility
 Tables must not set their own charset or collation: they inherit the database default, or foreign keys fail on MySQL. Test on MySQL 8 as well as MariaDB.
 
