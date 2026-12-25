@@ -29,6 +29,8 @@ async function redeem(value: unknown, purpose: 'verify' | 'reset'): Promise<stri
   return row.user_id;
 }
 
+let dummyHash: Promise<string> | undefined;
+
 @Controller('api/v1/auth')
 class AuthController {
   @Post('register') @Throttle({ default: { limit: 5, ttl: 60_000 } })
@@ -82,6 +84,8 @@ class AuthController {
     const password = text(b.password, 1, 200);
     const u = (await all('SELECT * FROM users WHERE email = ?', [email]))[0];
     // Same answer for unknown, wrong and locked, so accounts cannot be discovered.
+    dummyHash ??= argon2.hash(randomBytes(16).toString('hex'));
+    if (!u) await argon2.verify(await dummyHash, password);
     const denied = new UnauthorizedException('Wrong email or password, or the account is locked for 15 minutes');
     if (!u || (await all('SELECT 1 FROM users WHERE id = ? AND locked_until > now()', [u.id])).length) throw denied;
     if (!(await argon2.verify(u.password_hash, password))) {
@@ -202,7 +206,7 @@ class CmsController {
 }
 
 @Module({
-  imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }])],
+  imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 600 }])],
   controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, TagsController, AdsController, AdClickController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })

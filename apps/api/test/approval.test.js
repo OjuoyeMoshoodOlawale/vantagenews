@@ -32,6 +32,9 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await call('/auth/forgot', 'POST', { email: 'nobody@x.ng' })).status, 204);
     assert.equal(mails.length, 1);
     await call('/auth/forgot', 'POST', { email: j.email });
+    const sent = mails.length;
+    await call('/auth/forgot', 'POST', { email: j.email });
+    assert.equal(mails.length, sent); // second request within a minute sends nothing
     assert.equal((await call('/auth/reset', 'POST', { token: linkToken(), password: 'brand-new-pass' })).status, 204);
     assert.equal((await call('/auth/login', 'POST', j)).status, 401);
     j.password = 'brand-new-pass';

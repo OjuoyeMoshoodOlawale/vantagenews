@@ -4,7 +4,8 @@ import { randomUUID } from 'node:crypto';
 import { all, db, migrate, run } from './db';
 // Demo accounts and sample data. Never run against production.
 (async () => {
-  if (process.env.NODE_ENV === 'production') throw new Error('Refusing to seed in production');
+  const site = process.env.PUBLIC_URL ?? 'http://localhost:3000';
+  if (process.env.NODE_ENV === 'production' || !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(site)) throw new Error('Refusing to seed: demo passwords are public. This looks like a live site.');
   await migrate();
   const hash = await argon2.hash('Demo-Pass-2026!');
   for (const [email, name, role, status] of [
