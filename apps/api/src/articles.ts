@@ -1,14 +1,30 @@
-import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, Delete, ForbiddenException, Get, HttpCode, NotFoundException, Param, OnModuleDestroy, OnModuleInit, ParseIntPipe, Post, Put, Req, UseGuards } from '@nestjs/common';
 import { Editor, Staff, isEditor, text } from './auth';
 import { all, run } from './db';
 import { sectionNames } from './sections';
 import { render } from './format';
 import { parseTags, saveTags } from './tags';
 
-const fields = async (b: any) => {
+// Drafts may be unfinished; anything going to an editor or reader may not.
+const fields = async (b: any, draft = false) => {
   if (!(await sectionNames()).includes(b?.desk)) throw new BadRequestException('Unknown section');
-  return [text(b.headline, 10, 255).trim(), b.desk, text(b.body, 50, 50_000)];
+  if (draft && (typeof b.body !== 'string' || b.body.length > 50_000)) throw new BadRequestException('Invalid input');
+  return [text(b.headline, draft ? 3 : 10, 255).trim(), b.desk, draft ? b.body : text(b.body, 50, 50_000)];
 };
+
+// What saving should do: keep as draft, send to review, or (editors) go live now or later.
+const plan = (b: any, user: any) => {
+  if (b?.draft === true) return { status: 'DRAFT', at: null };
+  if (!b?.publishAt) return { status: isEditor(user) ? 'PUBLISHED' : 'SUBMITTED', at: null };
+  if (!isEditor(user)) throw new ForbiddenException('Only editors can schedule');
+  const at = Date.parse(String(b.publishAt));
+  if (!(at > Date.now() && at < Date.now() + 366 * 86_400_000)) throw new BadRequestException('Choose a time in the next year');
+  return { status: 'SCHEDULED', at: Math.floor(at / 1000) };
+};
+
+// FROM_UNIXTIME and now() share the database time zone, whatever zone Node runs in.
+export const publishDue = () => run(`UPDATE articles SET status = 'PUBLISHED', reviewed_at = publish_at WHERE status = 'SCHEDULED' AND publish_at <= now()`);
+
 // Only a photo from the library can be attached, and journalists only their own.
 const photo = async (v: unknown, user: any) => {
   if (v === undefined || v === null || v === '') return null;
@@ -22,7 +38,7 @@ const unique = (e: any): never => {
 };
 
 @Controller('api/v1/articles') @UseGuards(Staff)
-export class ArticlesController {
+export class ArticlesController implements OnModuleInit, OnModuleDestroy {
   // Same renderer as the public page, so the preview cannot drift from what readers see.
   @Post('preview') @HttpCode(200)
   preview(@Body() b: any) {
@@ -31,43 +47,58 @@ export class ArticlesController {
 
   @Get('mine')
   mine(@Req() req: any) {
-    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, a.review_note, (SELECT GROUP_CONCAT(tag ORDER BY tag SEPARATOR ', ') FROM article_tags t WHERE t.article_id = a.id) tags FROM articles a WHERE a.author_id = ? ORDER BY a.id DESC`, [req.user.id]);
+    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, a.review_note, UNIX_TIMESTAMP(a.publish_at) due, (SELECT GROUP_CONCAT(tag ORDER BY tag SEPARATOR ', ') FROM article_tags t WHERE t.article_id = a.id) tags FROM articles a WHERE a.author_id = ? ORDER BY a.id DESC`, [req.user.id]);
+  }
+
+  private timer?: NodeJS.Timeout;
+  onModuleInit() {
+    this.timer = setInterval(() => void publishDue().catch((e) => console.error('Scheduling failed:', e.message)), 30_000);
+    this.timer.unref();
+  }
+  onModuleDestroy() {
+    clearInterval(this.timer);
   }
 
   @Post()
   async create(@Body() b: any, @Req() req: any) {
-    // Admins are the editors, so their own posts go live at once.
     const tags = parseTags(b?.tags); // validated before anything is saved
-    const live = isEditor(req.user);
-    const status = live ? 'PUBLISHED' : 'SUBMITTED';
-    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status, reviewed_by, reviewed_at) VALUES (?,?,?,?,?,?,?, IF(?, now(), NULL))`,
-      [req.user.id, ...(await fields(b)), (await photo(b.image, req.user)), status, live ? req.user.id : null, live]).catch(unique);
+    const { status, at } = plan(b, req.user);
+    const reviewed = status === 'PUBLISHED' || status === 'SCHEDULED';
+    const r = await run(`INSERT INTO articles (author_id, headline, desk, body, image, status, publish_at, reviewed_by, reviewed_at) VALUES (?,?,?,?,?,?, FROM_UNIXTIME(?), ?, IF(?, now(), NULL))`,
+      [req.user.id, ...(await fields(b, status === 'DRAFT')), await photo(b.image, req.user), status, at, reviewed ? req.user.id : null, reviewed]).catch(unique);
     await saveTags(r.insertId, tags);
     return { id: r.insertId, status };
   }
 
-  // Admins can edit published articles. Authors can change only their returned ones.
+  // Editors can edit live and scheduled articles. Authors can edit their own drafts and returned ones.
   @Put(':id')
-  async resubmit(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
+  async update(@Param('id', ParseIntPipe) id: number, @Body() b: any, @Req() req: any) {
     const tags = parseTags(b?.tags);
-    if (isEditor(req.user)) {
-      const e = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image) WHERE id = ? AND status = 'PUBLISHED'`,
-        [...(await fields(b)), (await photo(b.image, req.user)), id]).catch(unique);
-      if (e.affectedRows) {
-        await saveTags(id, tags);
-        return { id, status: 'PUBLISHED' };
-      }
-    }
-    const r = await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = 'SUBMITTED' WHERE id = ? AND author_id = ? AND status = 'RETURNED'`,
-      [...(await fields(b)), (await photo(b.image, req.user)), id, req.user.id]).catch(unique);
-    if (!r.affectedRows) throw new NotFoundException();
+    const [a] = await all('SELECT author_id, status FROM articles WHERE id = ?', [id]);
+    const own = a?.author_id === req.user.id && ['DRAFT', 'RETURNED'].includes(a.status);
+    const live = isEditor(req.user) && a?.status === 'PUBLISHED';
+    const scheduled = isEditor(req.user) && a?.status === 'SCHEDULED';
+    if (!own && !live && !scheduled) throw new NotFoundException();
+    // A live article stays live, with its original date.
+    const { status, at } = live ? { status: 'PUBLISHED', at: null } : plan(b, req.user);
+    const content = [...(await fields(b, status === 'DRAFT')), await photo(b.image, req.user)];
+    const publishing = !live && (status === 'PUBLISHED' || status === 'SCHEDULED');
+    await run(`UPDATE articles SET headline = ?, desk = ?, body = ?, image = COALESCE(?, image), status = ?, publish_at = COALESCE(FROM_UNIXTIME(?), publish_at),
+      reviewed_by = IF(?, ?, reviewed_by), reviewed_at = IF(?, now(), reviewed_at) WHERE id = ? AND status = ?`,
+      [...content, status, at, publishing, req.user.id, publishing, id, a.status]).catch(unique);
     await saveTags(id, tags);
-    return { id, status: 'SUBMITTED' };
+    return { id, status };
+  }
+
+  @Delete(':id') @HttpCode(204)
+  async discard(@Param('id', ParseIntPipe) id: number, @Req() req: any) {
+    const r = await run(`DELETE FROM articles WHERE id = ? AND author_id = ? AND status = 'DRAFT'`, [id, req.user.id]);
+    if (!r.affectedRows) throw new NotFoundException();
   }
 
   @Get('all') @UseGuards(Editor)
-  every() {
-    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, u.full_name author, (SELECT GROUP_CONCAT(tag ORDER BY tag SEPARATOR ', ') FROM article_tags t WHERE t.article_id = a.id) tags FROM articles a JOIN users u ON u.id = a.author_id ORDER BY a.id DESC LIMIT 200`);
+  every(@Req() req: any) {
+    return all(`SELECT a.id, a.headline, a.desk, a.body, a.image, a.status, UNIX_TIMESTAMP(a.publish_at) due, u.full_name author, (SELECT GROUP_CONCAT(tag ORDER BY tag SEPARATOR ', ') FROM article_tags t WHERE t.article_id = a.id) tags FROM articles a JOIN users u ON u.id = a.author_id WHERE a.status <> 'DRAFT' OR a.author_id = ? ORDER BY a.id DESC LIMIT 200`, [req.user.id]);
   }
 
   @Get('submitted') @UseGuards(Editor)

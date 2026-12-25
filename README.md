@@ -30,6 +30,9 @@ Journalists write and submit. Editors also review, publish, edit, moderate comme
 ## Formatting
 Use the toolbar when writing: `## Subheading`, `> Quote`, `- List item`, `**bold**`, `[text](https://...)`. Leave a blank line between blocks. Insert library photos from **Media Library**, then check with **Preview**.
 
+## Drafts and scheduling
+**Save draft** keeps an unfinished story private to its author. Editors can set **Publish later**; the running app publishes it within 30 seconds of that time.
+
 ## Tests
 The test **deletes all rows**. Use a separate database ending in `_test`:
 

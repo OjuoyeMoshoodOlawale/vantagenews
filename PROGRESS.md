@@ -83,7 +83,7 @@ Update this file with every front-end change.
 | 67 admin login desktop | Partial: compared; no 2FA or keep-signed-in |
 | 68 admin dashboard desktop | Partial: sidebar, counts, latest articles, traffic chart |
 | 69 article management list desktop | Partial: table, search, filters; no bulk actions |
-| 70 create article desktop | Partial: formatting toolbar, photos, topics; no drafts or scheduling |
+| 70 create article desktop | Partial: toolbar, photos, topics, drafts, scheduling; no autosave |
 | 71 edit article desktop | Partial: admin and editor edits; no history |
 | 72 article preview desktop | Partial: inline preview of the text; no full-page preview |
 | 73 pending review queue desktop | Partial: claim, state and section filters; layout not compared |
