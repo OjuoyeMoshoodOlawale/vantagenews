@@ -17,6 +17,8 @@ import { NewsletterController, SubscribersController } from './newsletter';
 import { CommentsController, ModerationController } from './comments';
 import { AdClickController, AdsController } from './ads';
 import { TagsController } from './tags';
+import { TwoFactorController } from './two-factor';
+import { useCode } from './totp';
 import { ArticlesController } from './articles';
 import { BrowseController } from './browse';
 import { NewsController, TrackController } from './public';
@@ -88,11 +90,19 @@ class AuthController {
     if (!u) await argon2.verify(await dummyHash, password);
     const denied = new UnauthorizedException('Wrong email or password, or the account is locked for 15 minutes');
     if (!u || (await all('SELECT 1 FROM users WHERE id = ? AND locked_until > now()', [u.id])).length) throw denied;
+    const fail = () => run(`UPDATE users SET locked_until = IF(failed_logins >= 4, now() + INTERVAL 15 MINUTE, locked_until),
+      failed_logins = IF(failed_logins >= 4, 0, failed_logins + 1) WHERE id = ?`, [u.id]);
+    // Fifth failure locks. MySQL assigns left to right, so locked_until reads the old count.
     if (!(await argon2.verify(u.password_hash, password))) {
-      // Fifth failure locks. MySQL assigns left to right, so locked_until reads the old count.
-      await run(`UPDATE users SET locked_until = IF(failed_logins >= 4, now() + INTERVAL 15 MINUTE, locked_until),
-        failed_logins = IF(failed_logins >= 4, 0, failed_logins + 1) WHERE id = ?`, [u.id]);
+      await fail();
       throw denied;
+    }
+    if (u.totp_enabled) {
+      if (!b.code) throw new UnauthorizedException('Enter the code from your authenticator app');
+      if (!(await useCode(u.id, u.totp_secret, b.code))) {
+        await fail();
+        throw new UnauthorizedException('That code is not correct');
+      }
     }
     await run('UPDATE users SET failed_logins = 0, locked_until = NULL WHERE id = ?', [u.id]);
     if (u.approval_status !== 'APPROVED') throw new ForbiddenException('Your account is not approved');
@@ -207,7 +217,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 600 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, TagsController, AdsController, AdClickController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, TwoFactorController, TagsController, AdsController, AdClickController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}

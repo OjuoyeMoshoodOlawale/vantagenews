@@ -80,7 +80,7 @@ Update this file with every front-end change.
 | 64 privacy settings mobile | To do |
 | 65 reader preferences desktop | To do |
 | 66 reader preferences mobile | To do |
-| 67 admin login desktop | Partial: compared; no 2FA or keep-signed-in |
+| 67 admin login desktop | Partial: compared; optional 2FA; no keep-signed-in |
 | 68 admin dashboard desktop | Partial: sidebar, counts, latest articles, traffic chart |
 | 69 article management list desktop | Partial: table, search, filters; no bulk actions |
 | 70 create article desktop | Partial: toolbar, photos, topics, drafts, scheduling; no autosave |

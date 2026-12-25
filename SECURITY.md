@@ -12,7 +12,7 @@ First pass by Claude, the same assistant that wrote much of the code, on 25 Dece
 ## Open
 - **Registration reveals whether an email is already registered.**
 - The content security policy still allows inline scripts. Moving scripts into files would allow a stricter one.
-- No two-factor sign-in for admins and editors.
+- Two-factor sign-in is optional, not forced, for admins and editors. Its secrets are stored unencrypted in the database, and there are no recovery codes.
 - Expired sessions and email tokens are never deleted.
 - Rate limits are kept in memory, so they reset on restart.
 - Uploaded photos are reachable by anyone who has their random address, even before publication.

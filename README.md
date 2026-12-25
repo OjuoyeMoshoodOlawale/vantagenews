@@ -25,7 +25,7 @@ A newspaper website and its newsroom CMS in one repository.
 - **Readers:** homepage, sections, hubs, articles, topics, authors, search, archive, comments, newsletter signup.
 - **Newsroom:** sign-up with email verification and admin approval, drafts, review, publishing, scheduling, photos, analytics.
 - **Admin:** users and roles, sections, ads, comments, subscribers, activity log, website and SEO settings.
-- **Not built:** reader accounts, newsletter sending, two-factor sign-in.
+- **Not built:** reader accounts, newsletter sending.
 
 Some analytics figures are samples, and are labelled on screen.
 
@@ -113,6 +113,9 @@ Refresh the browser to see changes. Run `npm install` only when a `package.json`
 | `npm start` | Run the compiled app |
 | `npm run seed` | Demo accounts, stories and readership |
 | `npm test` | End-to-end tests (deletes data, see Testing) |
+
+## Two-factor sign-in
+Admins and editors turn it on under **My Security**, using an authenticator app. If someone loses their phone, set `TWO_FA_EMAIL` on the server and run `npm run disable-2fa`. The server clock must be accurate.
 
 ## Backups
 `npm run backup` saves the database and photos in `backups/<time>/` (ignored by Git). It needs `mysqldump`, or `BACKUP_DOCKER=my-mysql` in `.env` when MySQL runs in Docker. Backups contain personal data: keep them private and copy them off the server. Schedule it daily with Task Scheduler or cron.
