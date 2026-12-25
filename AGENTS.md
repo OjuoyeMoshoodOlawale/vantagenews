@@ -1,4 +1,5 @@
 # VANTAGE NEWS: agent handover
+Setup, structure, routes and database rules are in README.md.
 Read this first in every new session. Update "Status" before you finish.
 
 Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on every page. Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
