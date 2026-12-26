@@ -20,12 +20,12 @@ A newspaper website and its newsroom CMS in one repository.
 - [16. Working with Claude](#16-working-with-claude)
 
 ## 1. What works today
-63 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
+71 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
 
 - **Readers:** homepage, sections, hubs, articles, topics, authors, search, archive, comments, newsletter signup.
 - **Newsroom:** sign-up with email verification and admin approval, drafts, review, publishing, scheduling, photos, analytics.
 - **Admin:** users and roles, sections, ads, comments, subscribers, activity log, website and SEO settings.
-- **Not built:** reader accounts, newsletter sending.
+- **Not built:** reading history, notifications and reader preferences, newsletter sending.
 
 Some analytics figures are samples, and are labelled on screen.
 
@@ -189,6 +189,7 @@ In the CMS, each screen is a `<div data-p="name">` shown at `/login#name`. `data
 | `/news/topic/:tag` | Stories on a topic |
 | `/news/authors`, `/news/authors/:id` | Journalists |
 | `/news/search`, `/news/archive` | Search and archive |
+| `/news/account` | Reader sign-up, sign-in, saved articles |
 | `/news/newsletter` | Subscribe, confirm, unsubscribe |
 | `/sitemap.xml`, `/robots.txt` | For search engines |
 
@@ -220,6 +221,8 @@ When writing, leave a blank line between blocks:
     > A quote
     - A list item
     **bold** and [a link](https://example.com)
+
+**Readers** are separate from staff: own tables, own cookie, no access to the newsroom.
 
 ## 9. API
 All paths start with `/api/v1`. Every `POST`, `PUT` and `DELETE` needs the header `X-Requested-With: vantage`, except `/track`. Sign-in uses a cookie that lasts 8 hours.

@@ -1,0 +1,18 @@
+// Reader account page (design 33-36, 43-46). All text from the server is set with textContent.
+export const accountPage = `<div style="max-width:560px;margin:auto"><p class="kick">Your account</p><h1 class="head hub">Vantage Reader</h1><p id="msg" role="status"></p>
+<div id="out" hidden><h2>Sign in</h2><form data-a="login"><p><input name="email" type="email" required placeholder="Email" aria-label="Email"> <input name="password" type="password" required placeholder="Password" aria-label="Password"> <button class="btn">Sign in</button></p></form>
+<h2>Create an account</h2><form data-a="register"><p><input name="name" required minlength="2" placeholder="Name" aria-label="Name"> <input name="email" type="email" required placeholder="Email" aria-label="Email"> <input name="password" type="password" required minlength="10" placeholder="Password (10+)" aria-label="New password"> <button class="btn">Create account</button></p><small>See our <a href="/news/privacy">privacy policy</a>.</small></form>
+<h2>Forgot your password?</h2><form data-a="forgot"><p><input name="email" type="email" required placeholder="Email" aria-label="Email"> <button class="btn">Send link</button></p></form></div>
+<form id="link" hidden><p><input name="password" type="password" required placeholder="Password" aria-label="Password"> <button class="btn"></button></p></form>
+<div id="in" hidden><p id="hello"></p><h2 class="head">Saved articles</h2><div id="saved"></div><p><button class="btn" id="bye">Sign out</button></p><h2>Delete account</h2><form data-a="delete"><p><input name="password" type="password" required placeholder="Password" aria-label="Password"> <button class="btn">Delete my account</button></p></form></div></div>
+<script>const $=s=>document.querySelector(s),say=t=>$('#msg').textContent=t;
+const api=async(p,body,method)=>{const r=await fetch('/api/v1/readers/'+p,{method:method||(body?'POST':'GET'),headers:{'content-type':'application/json','x-requested-with':'vantage'},body:body&&JSON.stringify(body)});if(r.status==204)return;const d=await r.json();if(!r.ok)throw Error(d.message);return d};
+const load=()=>api('me').then(u=>{$('#out').hidden=true;$('#in').hidden=false;$('#hello').textContent='Signed in as '+u.name+' ('+u.email+')';
+$('#saved').replaceChildren(...u.saved.map(a=>{const d=document.createElement('div'),l=document.createElement('a'),b=document.createElement('button');d.className='item';l.href='/news/'+a.id;l.textContent=a.headline;b.textContent='Remove';b.onclick=()=>api('saved/'+a.id,null,'DELETE').then(load);d.append(l,' ',b);return d}));if(!u.saved.length)$('#saved').textContent='Nothing saved yet.'}).catch(()=>{$('#out').hidden=false;$('#in').hidden=true});
+const done={register:'Check your email and open the link to activate your account.',forgot:'If that account exists, we have sent a link.',delete:'Your account has been deleted.'};
+for(const f of document.querySelectorAll('[data-a]'))f.onsubmit=e=>{e.preventDefault();const a=f.dataset.a;say('');api(a,Object.fromEntries(new FormData(f))).then(()=>{f.reset();say(done[a]||'');load()}).catch(x=>say(x.message))};
+$('#bye').onclick=()=>api('logout',{}).then(load);
+const [kind,token]=location.hash.slice(1).split('=');
+if(token&&(kind=='verify'||kind=='reset')){history.replaceState(null,'',location.pathname);const f=$('#link');f.hidden=false;f.querySelector('button').textContent=kind=='verify'?'Activate account':'Set new password';
+if(kind=='verify')say('Enter the password you chose to activate your account.');
+f.onsubmit=e=>{e.preventDefault();api(kind,{token,password:f.password.value}).then(()=>{f.hidden=true;say('Done. You can now sign in.');load()}).catch(x=>say(x.message))}}else load()</script>`;

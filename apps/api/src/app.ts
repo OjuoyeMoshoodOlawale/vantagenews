@@ -19,6 +19,7 @@ import { AdClickController, AdsController } from './ads';
 import { TagsController } from './tags';
 import { TwoFactorController } from './two-factor';
 import { useCode } from './totp';
+import { ReadersController } from './readers';
 import { ArticlesController } from './articles';
 import { BrowseController } from './browse';
 import { NewsController, TrackController } from './public';
@@ -217,7 +218,7 @@ class CmsController {
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 600 }])],
-  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, TwoFactorController, TagsController, AdsController, AdClickController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
+  controllers: [AuthController, UsersController, AnalyticsController, CmsController, ArticlesController, SectionsController, SettingsController, SeoController, ActivityController, ReadersController, TwoFactorController, TagsController, AdsController, AdClickController, CommentsController, ModerationController, NewsletterController, SubscribersController, MediaController, UploadsController, BrowseController, NewsController, TrackController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }, { provide: APP_GUARD, useClass: Csrf }],
 })
 export class AppModule {}

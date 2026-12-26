@@ -1,6 +1,6 @@
 # Design progress
 
-63 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+71 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -46,20 +46,20 @@ Update this file with every front-end change.
 | 30 topic page mobile | Partial: topic list of stories; no description or follow |
 | 31 news archive desktop | Partial: keyword, section and month filters |
 | 32 news archive mobile | Partial: keyword, section and month filters |
-| 33 sign in desktop | To do |
-| 34 sign in mobile | To do |
-| 35 create account desktop | Partial: layout followed |
-| 36 create account mobile | Partial: layout followed |
+| 33 sign in desktop | Partial: reader sign in |
+| 34 sign in mobile | Partial: reader sign in |
+| 35 create account desktop | Partial: staff and reader sign up |
+| 36 create account mobile | Partial: staff and reader sign up |
 | 37 email verification desktop | Partial: layout followed |
 | 38 email verification mobile | Partial: layout followed |
 | 39 forgot password desktop | Partial: layout followed |
 | 40 forgot password mobile | Partial: layout followed |
 | 41 reset password desktop | Partial: layout followed |
 | 42 reset password mobile | Partial: layout followed |
-| 43 reader dashboard desktop | To do |
-| 44 reader dashboard mobile | To do |
-| 45 saved articles desktop | To do |
-| 46 saved articles mobile | To do |
+| 43 reader dashboard desktop | Partial: account page with saved list; no dashboard widgets |
+| 44 reader dashboard mobile | Partial: account page with saved list; no dashboard widgets |
+| 45 saved articles desktop | Partial: save and remove articles |
+| 46 saved articles mobile | Partial: save and remove articles |
 | 47 reading history desktop | To do |
 | 48 reading history mobile | To do |
 | 49 article comments desktop | Partial: named comments with approval; no replies or reactions |
@@ -74,8 +74,8 @@ Update this file with every front-end change.
 | 58 newsletter preferences mobile | Partial: confirm and unsubscribe only; no topic choices |
 | 59 reader profile desktop | To do |
 | 60 reader profile mobile | To do |
-| 61 account security desktop | To do |
-| 62 account security mobile | To do |
+| 61 account security desktop | Partial: password reset and account deletion; no device list |
+| 62 account security mobile | Partial: password reset and account deletion; no device list |
 | 63 privacy settings desktop | To do |
 | 64 privacy settings mobile | To do |
 | 65 reader preferences desktop | To do |
