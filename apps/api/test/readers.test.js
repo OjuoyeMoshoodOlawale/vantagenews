@@ -23,10 +23,26 @@ test('reader accounts stay separate from staff', async () => {
     assert.equal((await call('readers/me', null, cookie)).status, 200);
     for (const staff of ['articles/mine', 'media', 'admin/users']) assert.equal((await call(staff, null, cookie)).status, 401);
     assert.equal((await call('readers/saved/999999', {}, cookie)).status, 404);
+    await db.query(`INSERT INTO users (id,email,password_hash,full_name) VALUES ('00000000-0000-0000-0000-00000000000a','h@x.ng','-','H')`);
+    const [a] = await db.query(`INSERT INTO articles (author_id,headline,desk,body,status,reviewed_at) VALUES ('00000000-0000-0000-0000-00000000000a','History test story','Metro','x','PUBLISHED',now())`);
+    const me = async () => (await call('readers/me', null, cookie)).json();
+    assert.equal((await call(`readers/history/${a.insertId}`, {})).status, 204);
+    await call(`readers/history/${a.insertId}`, {}, cookie);
+    assert.equal((await me()).history.length, 0); // off by default
+    await call('readers/history-setting', { on: true }, cookie);
+    await call(`readers/history/${a.insertId}`, {}, cookie);
+    assert.equal((await me()).history.length, 1);
+    await call('readers/history-setting', { clear: true }, cookie);
+    assert.equal((await me()).history.length, 0);
+    await call('readers/newsletter', { subscribed: true, topics: ['Metro', 'Nonsense'] }, cookie);
+    assert.deepStrictEqual((await me()).topics, ['Metro']);
+    await db.query(`DELETE FROM articles WHERE id = ?`, [a.insertId]);
+    await db.query(`DELETE FROM users WHERE email = 'h@x.ng'`);
     assert.equal((await call('readers/register', who)).status, 204);
     assert.equal(mails.length, 1);
     assert.equal((await fetch(root + '/news/account')).status, 200);
     assert.equal((await call('readers/delete', { password: who.password }, cookie)).status, 204);
     assert.equal((await call('readers/me', null, cookie)).status, 401);
+    assert.equal((await db.query(`SELECT COUNT(*) n FROM subscribers WHERE email = ?`, [who.email]))[0][0].n, 0);
   } finally { await app.close(); await db.end(); }
 });

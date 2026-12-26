@@ -128,7 +128,7 @@ export class NewsController {
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.headline, author: { '@type': 'Person', name: a.author }, ...(a.image ? { image: `${site()}/img/${a.image}` } : {}) }).replace(/</g, '\\u003c');
     // Counts visible time and deepest scroll; sent once, when the reader first leaves or hides the page.
     const track = `<script>const send=b=>navigator.sendBeacon('/api/v1/track/${id}',new Blob([JSON.stringify(b)],{type:'application/json'}));
-send({kind:'view'});let seconds=0,depth=0,sent=false;
+send({kind:'view'});fetch('/api/v1/readers/history/${id}',{method:'POST',headers:{'x-requested-with':'vantage'}});let seconds=0,depth=0,sent=false;
 const scan=()=>{depth=Math.max(depth,Math.min(100,Math.round((scrollY+innerHeight)/(document.querySelector('article').getBoundingClientRect().bottom+scrollY)*100)))};addEventListener('scroll',scan);scan();
 setInterval(()=>{if(!document.hidden&&seconds<1800)seconds++},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!sent){sent=true;send({kind:'read',seconds,depth})}})</script>`;

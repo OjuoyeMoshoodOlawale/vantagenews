@@ -40,6 +40,6 @@ export class NewsletterController {
 export class SubscribersController {
   @Get()
   list() {
-    return all('SELECT email, confirmed_at, created_at FROM subscribers ORDER BY created_at DESC LIMIT 1000');
+    return all('SELECT email, topics, confirmed_at, created_at FROM subscribers ORDER BY created_at DESC LIMIT 1000');
   }
 }

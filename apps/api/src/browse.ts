@@ -77,7 +77,7 @@ export class BrowseController {
       ['Reading the news', 'We count page views, headline clicks, reading time and how far a page is scrolled. These records hold no name, cookie or IP address. Your IP address is held briefly in server memory to limit abuse. Fonts are loaded from Google, which receives your IP address.'],
       ['Comments', 'We store the name and comment you enter, and show them only if an editor approves. Comments stay until we delete them.'],
       ['Newsletter', 'We store your email address after you ask to subscribe. Unsubscribing deletes it from our list. Unconfirmed requests stay until we remove them.'],
-      ['Reader accounts', 'If you create one, we store your name, email address, a protected form of your password and the articles you save. A sign-in cookie lasts up to 30 days. You can delete the account yourself, which removes this data.'],
+      ['Reader accounts', 'If you create one, we store your name, email address, a protected form of your password the articles you save, your newsletter choices and, only if you turn it on, which articles you read. A sign-in cookie lasts up to 30 days. You can delete the account yourself, which removes this data.'],
       ['Journalist and staff accounts', 'We store your name, email address, a protected form of your password and a record of account and editorial decisions. A sign-in cookie lasts up to 8 hours.'],
       ['Sharing', 'Our email provider handles the messages we send you. We do not sell personal data.'],
       ['Your rights', `You may ask to see, correct or delete your data, or object to its use, under the Nigeria Data Protection Act. Write to ${contact}. You may also complain to the Nigeria Data Protection Commission.`],

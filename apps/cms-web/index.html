@@ -122,8 +122,8 @@ $('#set').onsubmit=async e=>{e.preventDefault();say('');const d=Object.fromEntri
   try{fillSettings(await api('admin/settings',d,'PUT'));say('Settings saved.')}catch(err){say(err.message)}};
 let subs=[];
 async function loadSubs(){subs=await api('admin/subscribers');$('#subcount').textContent=`${subs.filter(s=>s.confirmed_at).length} confirmed, ${subs.filter(s=>!s.confirmed_at).length} waiting`;
-  $('#subs').replaceChildren(grid(['Email','Status','Signed up'],subs.map(s=>[s.email,s.confirmed_at?'Confirmed':'Waiting',new Date(s.created_at).toLocaleDateString('en-GB')])))}
-$('#subcsv').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob([['email',...subs.filter(s=>s.confirmed_at).map(s=>`"${s.email.replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`)].join('\n')],{type:'text/csv'}));a.download='vantage-subscribers.csv';a.click()};
+  $('#subs').replaceChildren(grid(['Email','Topics','Status','Signed up'],subs.map(s=>[s.email,s.topics||'All',s.confirmed_at?'Confirmed':'Waiting',new Date(s.created_at).toLocaleDateString('en-GB')])))}
+$('#subcsv').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob([['email,topics',...subs.filter(s=>s.confirmed_at).map(s=>`"${s.email.replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}","${s.topics}"`)].join('\n')],{type:'text/csv'}));a.download='vantage-subscribers.csv';a.click()};
 async function loadComments(){
   $('#coms').replaceChildren(grid(['Comment','Article','Status',''],(await api('admin/comments')).map(c=>{const t=el('div',''),p=el('p',c.body),act=el('div','');p.style.whiteSpace='pre-wrap';t.append(el('b',c.name),p);
     for(const [label,a,done] of [['Approve','approve','APPROVED'],['Reject','reject','REJECTED']])if(c.status!=done)act.append(btn(label,()=>api(`admin/comments/${c.id}/${a}`,null,'POST').then(loadComments)));

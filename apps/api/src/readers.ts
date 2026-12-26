@@ -5,6 +5,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { sha, text } from './auth';
 import { all, run } from './db';
 import { mailer } from './mail';
+import { sectionNames } from './sections';
 
 // Readers have their own tables and cookie, so a reader session never works on a staff route.
 const COOKIE = 'vn_reader';
@@ -17,7 +18,7 @@ const emailOf = (b: any) => {
 };
 const current = async (req: any) => {
   const t = session(req);
-  const [r] = t ? await all('SELECT r.id, r.name, r.email, r.password_hash FROM reader_sessions s JOIN readers r ON r.id = s.reader_id WHERE s.token_hash = ? AND s.expires_at > now()', [sha(t)]) : [];
+  const [r] = t ? await all('SELECT r.id, r.name, r.email, r.password_hash, r.history_on FROM reader_sessions s JOIN readers r ON r.id = s.reader_id WHERE s.token_hash = ? AND s.expires_at > now()', [sha(t)]) : [];
   if (!r) throw new UnauthorizedException('Please sign in');
   return r;
 };
@@ -105,7 +106,35 @@ export class ReadersController {
   async me(@Req() req: any) {
     const r = await current(req);
     const saved = await all(`SELECT a.id, a.headline, a.desk FROM saved_articles s JOIN articles a ON a.id = s.article_id WHERE s.reader_id = ? AND a.status = 'PUBLISHED' ORDER BY s.created_at DESC LIMIT 200`, [r.id]);
-    return { name: r.name, email: r.email, saved };
+    const history = await all(`SELECT a.id, a.headline FROM reading_history h JOIN articles a ON a.id = h.article_id WHERE h.reader_id = ? AND a.status = 'PUBLISHED' ORDER BY h.read_at DESC LIMIT 50`, [r.id]);
+    const [n] = await all('SELECT topics FROM subscribers WHERE email = ? AND confirmed_at IS NOT NULL', [r.email]);
+    return { name: r.name, email: r.email, saved, history, historyOn: !!r.history_on, subscribed: !!n, topics: n?.topics ? n.topics.split(',') : [], sections: await sectionNames() };
+  }
+
+  // Silent for visitors who are signed out or have history off.
+  @Post('history/:id') @HttpCode(204)
+  async record(@Param('id', ParseIntPipe) id: number, @Req() req: any) {
+    const r = await current(req).catch(() => null);
+    if (!r?.history_on) return;
+    await run(`INSERT INTO reading_history (reader_id, article_id) SELECT ?, id FROM articles WHERE id = ? AND status = 'PUBLISHED' ON DUPLICATE KEY UPDATE read_at = now()`, [r.id, id]);
+  }
+
+  @Post('history-setting') @HttpCode(204)
+  async historySetting(@Body() b: any, @Req() req: any) {
+    const r = await current(req);
+    if (b?.clear === true) await run('DELETE FROM reading_history WHERE reader_id = ?', [r.id]);
+    if (typeof b?.on === 'boolean') await run('UPDATE readers SET history_on = ? WHERE id = ?', [b.on, r.id]);
+  }
+
+  // The address is already verified, so no second confirmation email is needed.
+  @Post('newsletter') @HttpCode(204)
+  async newsletter(@Body() b: any, @Req() req: any) {
+    const r = await current(req);
+    if (b?.subscribed !== true) return void (await run('DELETE FROM subscribers WHERE email = ?', [r.email]));
+    const allowed = await sectionNames();
+    const topics = (Array.isArray(b.topics) ? b.topics : []).filter((t: unknown) => allowed.includes(t as string)).join(',').slice(0, 500);
+    await run('INSERT INTO subscribers (email, token, confirmed_at, sent_at, topics) VALUES (?,?, now(), now(), ?) ON DUPLICATE KEY UPDATE confirmed_at = COALESCE(confirmed_at, now()), topics = VALUES(topics)',
+      [r.email, randomBytes(32).toString('hex'), topics]);
   }
 
   @Post('saved/:id') @HttpCode(204)
@@ -126,6 +155,7 @@ export class ReadersController {
   async remove(@Body() b: any, @Req() req: any, @Res({ passthrough: true }) res: any) {
     const r = await current(req);
     if (!(await argon2.verify(r.password_hash, text(b?.password, 1, 200)))) throw new BadRequestException('Wrong password');
+    await run('DELETE FROM subscribers WHERE email = ?', [r.email]);
     await run('DELETE FROM readers WHERE id = ?', [r.id]);
     res.clearCookie(COOKIE, options());
   }

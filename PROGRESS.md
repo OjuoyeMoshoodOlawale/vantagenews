@@ -1,6 +1,6 @@
 # Design progress
 
-71 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+75 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -60,8 +60,8 @@ Update this file with every front-end change.
 | 44 reader dashboard mobile | Partial: account page with saved list; no dashboard widgets |
 | 45 saved articles desktop | Partial: save and remove articles |
 | 46 saved articles mobile | Partial: save and remove articles |
-| 47 reading history desktop | To do |
-| 48 reading history mobile | To do |
+| 47 reading history desktop | Partial: opt-in history with clear; no grouping by date |
+| 48 reading history mobile | Partial: opt-in history with clear; no grouping by date |
 | 49 article comments desktop | Partial: named comments with approval; no replies or reactions |
 | 50 article comments mobile | Partial: named comments with approval; no replies or reactions |
 | 51 notification centre desktop | To do |
@@ -70,14 +70,14 @@ Update this file with every front-end change.
 | 54 notification preferences mobile | To do |
 | 55 newsletter landing page desktop | Partial: signup with email confirmation |
 | 56 newsletter landing page mobile | Partial: signup with email confirmation |
-| 57 newsletter preferences desktop | Partial: confirm and unsubscribe only; no topic choices |
-| 58 newsletter preferences mobile | Partial: confirm and unsubscribe only; no topic choices |
+| 57 newsletter preferences desktop | Partial: section choices for signed-in readers; newsletters are not sent yet |
+| 58 newsletter preferences mobile | Partial: section choices for signed-in readers; newsletters are not sent yet |
 | 59 reader profile desktop | To do |
 | 60 reader profile mobile | To do |
 | 61 account security desktop | Partial: password reset and account deletion; no device list |
 | 62 account security mobile | Partial: password reset and account deletion; no device list |
-| 63 privacy settings desktop | To do |
-| 64 privacy settings mobile | To do |
+| 63 privacy settings desktop | Partial: history off by default, clear, account deletion; no data download |
+| 64 privacy settings mobile | Partial: history off by default, clear, account deletion; no data download |
 | 65 reader preferences desktop | To do |
 | 66 reader preferences mobile | To do |
 | 67 admin login desktop | Partial: compared; optional 2FA; no keep-signed-in |
