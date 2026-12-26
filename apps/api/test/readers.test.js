@@ -41,6 +41,7 @@ test('reader accounts stay separate from staff', async () => {
     assert.equal((await call('readers/register', who)).status, 204);
     assert.equal(mails.length, 1);
     assert.equal((await fetch(root + '/news/account')).status, 200);
+    assert.equal((await call('admin/readers', null, cookie)).status, 401);
     assert.equal((await call('readers/delete', { password: who.password }, cookie)).status, 204);
     assert.equal((await call('readers/me', null, cookie)).status, 401);
     assert.equal((await db.query(`SELECT COUNT(*) n FROM subscribers WHERE email = ?`, [who.email]))[0][0].n, 0);

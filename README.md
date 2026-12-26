@@ -20,7 +20,7 @@ A newspaper website and its newsroom CMS in one repository.
 - [16. Working with Claude](#16-working-with-claude)
 
 ## 1. What works today
-77 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
+84 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
 
 - **Readers:** homepage, sections, hubs, articles, topics, authors, search, archive, comments, newsletter signup.
 - **Newsroom:** sign-up with email verification and admin approval, drafts, review, publishing, scheduling, photos, analytics.

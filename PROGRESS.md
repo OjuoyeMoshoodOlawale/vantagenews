@@ -1,6 +1,6 @@
 # Design progress
 
-77 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+84 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -26,8 +26,8 @@ Update this file with every front-end change.
 | 10 news section mobile | Partial: section page |
 | 11 article detail desktop | Partial: compared at 1248px; missing subheadings, pull quote, inline images, save |
 | 12 article detail mobile | Partial: no sharing or comments |
-| 13 opinion article desktop | To do |
-| 14 opinion article mobile | To do |
+| 13 opinion article desktop | Partial: opinion layout on article pages |
+| 14 opinion article mobile | Partial: opinion layout on article pages |
 | 15 search results desktop | Partial: typo-tolerant search and suggestions |
 | 16 search results mobile | Partial: search with section filter; no timeframe or trending topics |
 | 17 author profile desktop | Partial: name and articles; no photo or bio |
@@ -94,8 +94,8 @@ Update this file with every front-end change.
 | 78 tag topic management desktop | Partial: list and remove tags; no rename or merge |
 | 79 author management desktop | Partial: approval cards with status tabs; no profile editing |
 | 80 author create edit desktop | To do |
-| 81 reader management desktop | To do |
-| 82 reader detail desktop | To do |
+| 81 reader management desktop | Partial: list and delete; no search |
+| 82 reader detail desktop | Partial: summary in the list; no detail page |
 | 83 comment moderation desktop | Partial: approve and reject; no bulk actions or reports |
 | 84 comment review detail desktop | Partial: full text shown in the list; no detail page |
 | 85 newsletter subscribers desktop | Partial: list and CSV export; no sending |
@@ -107,9 +107,9 @@ Update this file with every front-end change.
 | 91 website settings desktop | Partial: tagline and motto; no logo, contacts or social links |
 | 92 seo settings desktop | Partial: description, indexing, sitemap, robots.txt; no redirects or analytics keys |
 | 93 admin dashboard tablet | To do |
-| 94 admin dashboard mobile | To do |
-| 95 article management mobile | To do |
-| 96 editorial review mobile | To do |
+| 94 admin dashboard mobile | Partial: menu button and stacked tables |
+| 95 article management mobile | Partial: stacked article list |
+| 96 editorial review mobile | Partial: responsive review queue |
 | 97 comment moderation mobile | Partial: responsive table; not compared |
 | 98 cms components system states desktop | To do |
 | 99 cms analytics dashboard desktop | Partial: some sample data |
