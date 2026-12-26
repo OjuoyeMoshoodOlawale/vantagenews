@@ -49,12 +49,12 @@ export const page = (title: string, path: string, main: string, desk = '', head 
 <link rel="canonical" href="${esc(site() + path)}"><meta property="og:title" content="${esc(title)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4&display=swap"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"><style>${CSS}</style>${head}</head>
 <body><div id="bar" role="progressbar" aria-label="Loading" hidden></div><script>addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.target&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0)document.getElementById('bar').hidden=false});addEventListener('pageshow',()=>document.getElementById('bar').hidden=true)</script>
-<div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>${esc(settings.tagline)}</b></div><a href="/login">Staff sign in</a><a href="/news/privacy">Privacy</a></div></div>
+<div class="top"><div class="wrap row"><div><span>${new Date().toLocaleDateString('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' })} &nbsp;|&nbsp; </span><b>${esc(settings.tagline)}</b></div><a href="/login">Staff sign in</a></div></div>
 <header class="wrap row mast"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>NEWS</span></a><div class="motto">${esc(settings.motto)}</div><div class="actions"><a href="/news/search">Search</a><a href="/news/account">Account</a><a class="btn" href="/news/newsletter">Subscribe</a></div></header>
 <nav aria-label="Sections"><div class="wrap"><a href="/news"${desk ? '' : ' class="on"'}>Home</a>${sections.map((d) => `<a href="/news?desk=${encodeURIComponent(d)}"${d === desk ? ' class="on"' : ''}>${esc(d)}</a>`).join('')}</div></nav>${flash}
 <main class="wrap">${main}</main><footer><div class="wrap"><div class="foot"><div><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><p>${esc(settings.tagline)}</p></div>
 <div><b>Publication</b><a href="/news/authors">Our journalists</a><a href="/news/archive">Archive</a><a href="/news/newsletter">Newsletter</a></div>
-<div><b>Newsroom</b><a href="/register">Write for us</a><a href="/login">Staff sign in</a></div></div>
+<div><b>Newsroom</b><a href="/register">Write for us</a><a href="/login">Staff sign in</a><a href="/news/privacy">Privacy</a></div></div>
 <div class="row legal"><span>© 2026 Vantage News. All rights reserved.</span><span>${esc(settings.motto)}</span></div></div></footer></body></html>`;
 
 export const link = (a: any, inner: string, cls = '') => `<a data-id="${a.id}" href="/news/${a.id}"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
