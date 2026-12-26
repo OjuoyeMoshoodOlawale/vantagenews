@@ -41,7 +41,7 @@ nav .wrap{gap:16px;font-size:11px}.actions{display:flex;gap:16px;align-items:cen
 .text h2{font-size:26px;margin:28px 0 10px}.text blockquote{margin:24px 0;padding:14px 20px;border-left:3px solid var(--red);background:var(--off);font:italic 700 22px/1.4 var(--head)}.text figure{margin:24px 0}.text figcaption{font:12px var(--ui);color:var(--mut)}.text a{color:var(--red);text-decoration:underline}
 footer{background:var(--ink);color:#fff;border-top:3px solid var(--red);padding:24px 0;font-size:12px}
 #bar{position:fixed;top:0;left:0;height:3px;width:40%;background:var(--red);z-index:9;animation:go 1s infinite}@keyframes go{from{left:-40%}to{left:100%}}
-@media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
+@media(max-width:900px){.cols,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.lead h2,article h1{font-size:30px}.motto,.top span{display:none}.actions{gap:8px;font-size:12px}.mast{gap:8px;padding-inline:12px}.actions .btn{display:none}.logo{font-size:22px;white-space:nowrap}.btn,.top a{white-space:nowrap}.btn{padding:7px 10px;font-size:12px}.top b{font-size:10px}}`;
 
 export const page = (title: string, path: string, main: string, desk = '', head = '', flash = '', sections: string[] = []) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · VANTAGE NEWS</title>
