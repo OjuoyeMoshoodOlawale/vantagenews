@@ -5,10 +5,14 @@ Read this first in every new session. Update "Status" before you finish.
 Design 01-03 are brand rules, not screens: use `apps/api/public/brand.css` on every page. Front-end gaps: HANDOVER.md. Screen-by-screen status: PROGRESS.md (update it with every UI change).
 
 ## Status
-- 84 of 97 screens started (PROGRESS.md). Update PROGRESS.md, README.md and this file with every feature.
-- Done: auth with approval, verification, reset, lockout; articles (submit, return, publish, admin edit, photo); sections; tracking; public pages, search, archive, authors (`browse.ts`); CMS layout; analytics (part sample).
-- Next: reader accounts (43-66), roles and settings (81-98, users, activity and settings done).
-- Known gaps: no edit history, SMTP untried with a real provider, HANDOVER.md build order is older than PROGRESS.md.
+- Last checked 26 December 2026: all 5 tests pass on MySQL 8.0. 84 of 97 screens started, none signed off (PROGRESS.md). Update PROGRESS.md, README.md and this file with every feature.
+- Newsroom done: sign-up with approval, verification, reset, lockout, optional 2FA; articles (visual editor, drafts, scheduling, review with claim, hide, restore, delete); media, sections, topics, comments, ads, subscribers, readers, users and roles, activity log, website and SEO settings; analytics (part sample).
+- Public done: homepage, sections, hubs, articles, topics, authors, archive, typo-tolerant search, comments, newsletter signup, privacy page.
+- Reader accounts done (`readers.ts`, own tables and cookie): sign-up, saved articles, opt-in history, newsletter choices, account deletion.
+- Not started: 08 components, 51-54 notifications, 59-60 reader profile, 65-66 reader preferences, 77 category management (a basic Sections page exists), 80 author edit, 93 tablet dashboard, 98 CMS states. Newsletters are collected but never sent.
+- Next: the owner picks. Suggested: author profiles (17-18, 79-80), then reader profile and preferences (59-60, 65-66), then notifications (51-54).
+- Known bugs (from reading the code): the CMS shows admins an Edit button on other people's `SUBMITTED` articles, but `PUT /articles/:id` answers 404; a main photo cannot be removed, because the update keeps the old one when none is sent.
+- Known gaps: no edit history, SMTP untried with a real provider, never deployed, open items in SECURITY.md. HANDOVER.md is an early note and out of date: trust PROGRESS.md.
 - Stack as built: NestJS + raw SQL (`mysql2`), static HTML in `apps/cms-web`, server-rendered news in `public.ts`, session cookie, `journalist`/`editor`/`admin` roles (`Editor` and `Admin` guards in `auth.ts`). No worker, Redis or separate public app.
 
 ## Git (do this after every completed feature)
