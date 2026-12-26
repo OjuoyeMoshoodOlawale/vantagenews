@@ -305,6 +305,7 @@ Ad and view counts include bots, so do not bill advertisers from them.
 | `ECONNREFUSED ...3306` | Start MySQL: `docker start my-mysql` or XAMPP. |
 | Foreign key "incompatible" | From an old version. Pull, then drop and recreate the database. This deletes its data. |
 | Blank or old page after `git pull` | Restart `npm run dev`, then press `Ctrl+F5`. |
+| `Cannot find module` after a pull | Stop `npm run dev` with `Ctrl+C`, run `npm install`, then start it again. |
 | Port 3000 in use | Stop the other app, or set `PORT` in `.env`. |
 | Account locked | Wait 15 minutes, or reset the password. |
 | No email arrives locally | Look for the link in the `npm run dev` terminal. |
