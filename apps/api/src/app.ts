@@ -130,7 +130,7 @@ class AuthController {
 class UsersController {
   @Get()
   every() {
-    return all('SELECT id, email, full_name, role, approval_status, email_verified_at FROM users ORDER BY full_name LIMIT 500');
+    return all('SELECT id, email, full_name, role, approval_status, email_verified_at, created_at FROM users ORDER BY full_name LIMIT 500');
   }
 
   @Get('pending')

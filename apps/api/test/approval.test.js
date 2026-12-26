@@ -46,7 +46,7 @@ test('journalist approval is enforced by the API', async () => {
     const art = { headline: 'A test headline for review', desk: 'Metro', body: 'x'.repeat(60) };
     const { id } = await (await call('/articles', 'POST', art, writer)).json();
     assert.equal((await call(`/articles/${id}/publish`, 'POST', {}, writer)).status, 403);
-    assert.equal((await call(`/articles/${id}`, 'PUT', art, writer)).status, 404);
+    assert.equal((await call(`/articles/${id}`, 'PUT', art, writer)).status, 200);
     assert.equal((await call(`/articles/${id}/return`, 'POST', { note: 'Add a source' }, admin)).status, 200);
     assert.equal((await call(`/articles/${id}`, 'PUT', art, writer)).status, 200);
     assert.equal((await (await call('/admin/analytics/articles', 'GET', undefined, admin)).json()).length, 0);
@@ -182,6 +182,29 @@ test('journalist approval is enforced by the API', async () => {
     assert.equal((await fetch(site + '/' + s.id)).status, 200);
     assert.equal((await call(`/admin/comments/${waiting.id}/delete`, 'POST', {}, admin)).status, 204);
     assert.equal((await fetch(site + '/privacy')).status, 200);
+    const story = { ...art, headline: 'A story that may need removal' };
+    const { id: m } = await (await call('/articles', 'POST', story, writer)).json();
+    assert.equal((await call(`/articles/${m}`, 'PUT', story, writer)).status, 200); // still editable after submitting
+    assert.equal((await call(`/articles/${m}/publish`, 'POST', { revision: 0 }, admin)).status, 409);
+    assert.equal((await call(`/articles/${m}/publish`, 'POST', { revision: 1 }, admin)).status, 200);
+    assert.equal((await call(`/articles/${m}`, 'PUT', story, writer)).status, 404);
+    assert.equal((await call(`/articles/${m}/hide`, 'POST', { reason: 'legal query' }, writer)).status, 403);
+    assert.equal((await call(`/articles/${m}/hide`, 'POST', { reason: 'legal query' }, admin)).status, 200);
+    assert.equal((await fetch(site + '/' + m)).status, 404);
+    await migrate(); // a restart must not fail or change hidden rows
+    assert.equal((await call(`/articles/${m}/restore`, 'POST', { reason: 'cleared' }, admin)).status, 200);
+    assert.equal((await fetch(site + '/' + m)).status, 200);
+    assert.equal((await call(`/articles/${m}/delete`, 'POST', { reason: 'court order' }, admin)).status, 200);
+    assert.equal((await fetch(site + '/' + m)).status, 404);
+    assert.ok((await (await call('/admin/activity', 'GET', undefined, admin)).json()).some((l) => l.action === 'DELETE'));
+    await db.query(`UPDATE articles SET headline = 'Lagos startups test payments' WHERE id = ?`, [id]);
+    assert.ok((await (await fetch(site + '/suggest?q=lagso%20startps')).json()).some((x) => x.id === id));
+    assert.ok((await (await fetch(site + '/search?q=startu')).text()).includes(`/news/${id}`));
+    const { image: spare } = await (await upload(png)).json();
+    assert.equal((await call(`/media/${spare}`, 'DELETE', undefined, writer)).status, 204); // own, unused
+    assert.equal((await call(`/media/does-not-exist.jpg`, 'DELETE', undefined, admin)).status, 404);
+    const { html: list } = await (await call('/articles/preview', 'POST', { body: '1. a\n2. b\n\nan *italic* word' }, admin)).json();
+    assert.ok(list.includes('<ol><li>a</li>') && list.includes('<em>italic</em>'));
     await call(`/admin/users/${userId}/suspend`, 'POST', undefined, admin);
     assert.equal((await call('/admin/users/pending', 'GET', undefined, writer)).status, 401);
     assert.equal((await db.query('SELECT count(*) n FROM audit_logs'))[0][0].n, 4);

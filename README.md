@@ -20,7 +20,7 @@ A newspaper website and its newsroom CMS in one repository.
 - [16. Working with Claude](#16-working-with-claude)
 
 ## 1. What works today
-75 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
+77 of 97 design screens are started and **none are signed off**. See [PROGRESS.md](PROGRESS.md) for each screen.
 
 - **Readers:** homepage, sections, hubs, articles, topics, authors, search, archive, comments, newsletter signup.
 - **Newsroom:** sign-up with email verification and admin approval, drafts, review, publishing, scheduling, photos, analytics.
@@ -225,6 +225,8 @@ When writing, leave a blank line between blocks:
     **bold** and [a link](https://example.com)
 
 **Readers** are separate from staff: own tables, own cookie, no access to the newsroom.
+
+**Taking stories down.** Editors can **Hide** a published article and **Restore** it. Admins can **Delete** it permanently, with its comments and statistics. Each needs a reason, recorded in the activity log. Copies may remain in search engines, social media and backups.
 
 ## 9. API
 All paths start with `/api/v1`. Every `POST`, `PUT` and `DELETE` needs the header `X-Requested-With: vantage`, except `/track`. Sign-in uses a cookie that lasts 8 hours.

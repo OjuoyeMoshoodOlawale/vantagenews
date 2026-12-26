@@ -1,5 +1,7 @@
-import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Put, Req, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, HttpCode, Get, NotFoundException, Param, Put, Req, UseGuards } from '@nestjs/common';
 import { Staff, isEditor } from './auth';
+import { unlink } from 'node:fs/promises';
+import { join } from 'node:path';
 import { all, run } from './db';
 
 // Admins see every photo; journalists see their own.
@@ -21,5 +23,16 @@ export class MediaController {
       [field(b?.alt, 200), field(b?.credit, 100), name, isEditor(req.user), req.user.id]);
     if (!r.affectedRows) throw new NotFoundException();
     return { name };
+  }
+
+  // Only unused photos can be removed, so published pages never lose an image.
+  @Delete(':name') @HttpCode(204)
+  async remove(@Param('name') name: string, @Req() req: any) {
+    const [m] = await all('SELECT name FROM media WHERE name = ? AND (? OR uploader_id = ?)', [name, isEditor(req.user), req.user.id]);
+    if (!m) throw new NotFoundException();
+    const used = await all('SELECT 1 FROM articles WHERE image = ? OR body LIKE ? UNION SELECT 1 FROM ads WHERE image = ?', [m.name, `%(${m.name})%`, m.name]);
+    if (used.length) throw new BadRequestException('This photo is used by an article or advert');
+    await run('DELETE FROM media WHERE name = ?', [m.name]);
+    if (!m.name.startsWith('demo-')) await unlink(join(__dirname, '../public/img', m.name)).catch(() => {});
   }
 }

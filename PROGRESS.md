@@ -1,6 +1,6 @@
 # Design progress
 
-75 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
+77 of 97 screens started, none signed off (01-03 are brand rules, not screens). A screen is Done only after a visual comparison at its design width.
 Update this file with every front-end change.
 
 ## Order
@@ -28,7 +28,7 @@ Update this file with every front-end change.
 | 12 article detail mobile | Partial: no sharing or comments |
 | 13 opinion article desktop | To do |
 | 14 opinion article mobile | To do |
-| 15 search results desktop | Partial: search with section filter; no timeframe or trending topics |
+| 15 search results desktop | Partial: typo-tolerant search and suggestions |
 | 16 search results mobile | Partial: search with section filter; no timeframe or trending topics |
 | 17 author profile desktop | Partial: name and articles; no photo or bio |
 | 18 author profile mobile | Partial: name and articles; no photo or bio |
@@ -83,16 +83,16 @@ Update this file with every front-end change.
 | 67 admin login desktop | Partial: compared; optional 2FA; no keep-signed-in |
 | 68 admin dashboard desktop | Partial: sidebar, counts, latest articles, traffic chart |
 | 69 article management list desktop | Partial: table, search, filters; no bulk actions |
-| 70 create article desktop | Partial: toolbar, photos, topics, drafts, scheduling; no autosave |
+| 70 create article desktop | Partial: visual editor, drafts, scheduling; no autosave |
 | 71 edit article desktop | Partial: admin and editor edits; no history |
 | 72 article preview desktop | Partial: inline preview of the text; no full-page preview |
-| 73 pending review queue desktop | Partial: claim, state and section filters; layout not compared |
-| 74 editorial review detail desktop | To do |
-| 75 media library desktop | Partial: upload, grid, reuse; no search or folders |
+| 73 pending review queue desktop | Partial: claim, filters, cards |
+| 74 editorial review detail desktop | Partial: formatted reading view with publish and return |
+| 75 media library desktop | Partial: upload, pick, delete unused; no folders |
 | 76 media upload detail desktop | Partial: description and credit; no crop or usage list |
 | 77 category management desktop | To do |
 | 78 tag topic management desktop | Partial: list and remove tags; no rename or merge |
-| 79 author management desktop | To do |
+| 79 author management desktop | Partial: approval cards with status tabs; no profile editing |
 | 80 author create edit desktop | To do |
 | 81 reader management desktop | To do |
 | 82 reader detail desktop | To do |

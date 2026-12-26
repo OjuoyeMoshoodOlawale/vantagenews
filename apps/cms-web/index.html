@@ -23,6 +23,9 @@ button{font:600 13px Inter,sans-serif;padding:11px 16px;border:0;border-radius:3
 .chart{display:flex;gap:10px;align-items:flex-end;height:170px}.chart div{flex:1;text-align:center;font-size:11px}.chart i{display:block;background:var(--ink);margin:4px 0}.chart div:last-child i{background:var(--red)}
 body.staff header{border-bottom:3px solid var(--red)}body.staff .logo::after{content:"NEWSROOM CMS";font:700 10px Inter,sans-serif;background:#fff;color:var(--ink);padding:3px 6px;margin-left:10px;vertical-align:middle}.eye{display:flex;gap:6px;align-items:center;font-weight:500}.eye input{width:auto;margin:0}
 #preview{border:1px solid var(--line);background:#fff;padding:16px;margin-bottom:12px;font:17px/1.7 Georgia,serif}#preview img{max-width:100%}#preview blockquote{border-left:3px solid var(--red);margin:16px 0;padding:8px 16px;font-style:italic}
+#rich{min-height:280px;border:1px solid #cbd5e1;background:#fff;padding:16px;margin-bottom:12px;font:17px/1.7 Georgia,serif}#rich img,.story img{max-width:100%}#rich blockquote,.story blockquote{border-left:3px solid var(--red);margin:14px 0;padding:6px 16px;font-style:italic}
+#queue{list-style:none;padding:0}#queue li{border:1px solid var(--line);border-left:3px solid var(--red);padding:14px}#queue summary{cursor:pointer;font-weight:700}.story{font:17px/1.7 Georgia,serif;max-width:680px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}.person{border:1px solid var(--line);border-top:3px solid var(--ink);padding:16px}.ph{display:flex;gap:12px;margin-bottom:10px;overflow-wrap:anywhere}.ph i{flex:0 0 42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.person>div:last-child{margin-top:12px}
 </style><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/brand.css"></head><body>
 <div id="bar" role="progressbar" aria-label="Loading" hidden></div>
 <header><a class="logo" href="/news">VANTAGE <span>NEWS</span></a><a id="top" href="/news">← Back to newspaper</a></header>
@@ -37,8 +40,8 @@ body.staff header{border-bottom:3px solid var(--red)}body.staff .logo::after{con
 <nav id="side" aria-label="CMS"><a class="logo" href="/news"><img class="mono" src="/favicon.svg" alt="">VANTAGE <span>CMS</span></a><p>Overview</p><a href="#dashboard">Dashboard</a><a href="/cms/analytics" data-editor>Analytics</a><p>Editorial</p><a href="#articles">Articles</a><a href="#write">Create Article</a><a href="#media">Media Library</a><a href="#review" data-editor>Pending Review</a><a href="#security" data-editor>My Security</a><p data-admin>Manage</p><a href="#sections" data-admin>Sections</a><a href="#journalists" data-admin>Journalists</a><a href="#users" data-admin>Users</a><a href="#ads" data-admin>Advertisements</a><a href="#tags" data-editor>Topics</a><a href="#comments" data-editor>Comments</a><a href="#subscribers" data-admin>Subscribers</a><a href="#activity" data-admin>Activity Log</a><a href="#settings" data-admin>Website &amp; SEO</a></nav>
 <div id="work"><div class="userbar"><span id="who"></span><button id="out" class="alt">Sign out</button></div>
 <div data-p="dashboard"><h1>Newsroom Overview</h1><div class="cards" id="cards"></div><section id="traffic" data-editor><h2>Reader traffic (7 days)</h2><div id="chart"></div></section><section><h2>Latest articles</h2><div class="scroll" id="latest"></div></section></div>
-<div data-p="articles"><h1>All Articles</h1><section><form id="filters" style="display:flex;gap:10px;flex-wrap:wrap" onsubmit="return false"><input name="q" type="search" placeholder="Search headline or author" aria-label="Search" style="flex:2 1 200px;width:auto"><select name="desk" aria-label="Section filter" style="flex:1;width:auto"><option value="">All sections</option></select><select name="status" aria-label="Status filter" style="flex:1;width:auto"><option value="">All statuses</option><option>PUBLISHED</option><option>SUBMITTED</option><option>RETURNED</option><option>DRAFT</option><option>SCHEDULED</option></select></form><div class="scroll" id="table"></div></section></div>
-<div data-p="write"><h1 id="writeh">Write an article</h1><section><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Topics (up to 5, separated by commas)<input name="tags" maxlength="250"></label><div id="tools" role="toolbar" aria-label="Formatting"><button type="button" class="alt" data-f="## ">Subheading</button><button type="button" class="alt" data-f="> ">Quote</button><button type="button" class="alt" data-f="- ">List</button><button type="button" class="alt" data-f="bold">Bold</button><button type="button" class="alt" data-f="link">Link</button><button type="button" class="alt" id="prev" aria-pressed="false">Preview</button></div><div id="preview" hidden></div><label>Article text<textarea name="body" rows="9" required minlength="50"></textarea></label><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><input type="hidden" name="image"><p id="picked"></p><label data-editor>Publish later (optional)<input type="datetime-local" name="publishAt"></label><button id="send">Submit for review</button><button type="button" id="draft" class="alt">Save draft</button></form></section></div>
+<div data-p="articles"><h1>All Articles</h1><section><form id="filters" style="display:flex;gap:10px;flex-wrap:wrap" onsubmit="return false"><input name="q" type="search" placeholder="Search headline or author" aria-label="Search" style="flex:2 1 200px;width:auto"><select name="desk" aria-label="Section filter" style="flex:1;width:auto"><option value="">All sections</option></select><select name="status" aria-label="Status filter" style="flex:1;width:auto"><option value="">All statuses</option><option>PUBLISHED</option><option>SUBMITTED</option><option>RETURNED</option><option>DRAFT</option><option>SCHEDULED</option><option>HIDDEN</option></select></form><div class="scroll" id="table"></div></section></div>
+<div data-p="write"><h1 id="writeh">Write an article</h1><section><form id="art"><label>Headline<input name="headline" required minlength="10"></label><label>Section<select name="desk"></select></label><label>Topics (up to 5, separated by commas)<input name="tags" maxlength="250"></label><div id="tools" role="toolbar" aria-label="Formatting"><button type="button" class="alt" data-c="formatBlock" data-v2="p">Paragraph</button><button type="button" class="alt" data-c="formatBlock" data-v2="h2">Heading</button><button type="button" class="alt" data-c="formatBlock" data-v2="blockquote">Quote</button><button type="button" class="alt" data-c="insertUnorderedList">List</button><button type="button" class="alt" data-c="bold"><b>B</b></button><button type="button" class="alt" data-c="italic"><i>I</i></button><button type="button" class="alt" data-c="insertOrderedList">1. List</button><button type="button" class="alt" data-c="undo">Undo</button><button type="button" class="alt" data-c="redo">Redo</button><button type="button" class="alt" data-pick="inline">Image</button><button type="button" class="alt" data-c="createLink">Link</button></div><p style="font-weight:600;font-size:12px;margin:8px 0 4px">Article text</p><div id="rich" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Article text"></div><textarea name="body" hidden></textarea><label>Photo (optional, up to 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><input type="hidden" name="image"><p id="picked"></p><button type="button" class="alt" data-pick="main">Choose main photo from library</button><label data-editor>Publish later (optional)<input type="datetime-local" name="publishAt"></label><button id="send">Submit for review</button><button type="button" id="draft" class="alt">Save draft</button></form></section></div>
 <div data-p="media"><h1>Media Library</h1><section><form id="up"><label>Upload a photo (JPEG, PNG or WebP, up to 5 MB)<input type="file" name="photo" required accept="image/jpeg,image/png,image/webp"></label><button>Upload</button></form><div id="photos" class="cards" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div></section></div>
 <div data-p="review"><h1>Pending Review Queue</h1><section><div id="qfilter" role="group" aria-label="Queue filter"></div><select id="qdesk" aria-label="Queue section" style="max-width:240px"><option value="">All sections</option></select><ul id="queue"></ul></section></div>
 <div data-p="sections"><h1>Sections</h1><section><p>Shown in the site menu. Hiding a section keeps its articles.</p><form id="newsec"><label>New section name<input name="name" required minlength="2" maxlength="30" pattern="[A-Za-z][A-Za-z ]+"></label><button>Add section</button></form><ul id="seclist"></ul></section></div>
@@ -50,8 +53,9 @@ body.staff header{border-bottom:3px solid var(--red)}body.staff .logo::after{con
 <div data-p="ads"><h1>Advertisement Management</h1><section><h2>New campaign</h2><form id="adform"><label>Headline<input name="title" required minlength="2" maxlength="100"></label><label>Advertiser<input name="advertiser" required minlength="2" maxlength="100"></label><label>Link<input name="url" type="url" required placeholder="https://"></label><label>Placement<select name="placement"><option value="home">Homepage and sections</option><option value="article">Article sidebar</option></select></label><label>Start date<input name="starts" type="date" required></label><label>End date<input name="ends" type="date" required></label><label>Banner (optional)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Create campaign</button></form></section><section><h2>Campaigns</h2><div class="scroll" id="adlist"></div></section></div>
 <div data-p="tags"><h1>Topic Management</h1><section><div class="scroll" id="taglist"></div></section></div>
 <div data-p="security"><h1>My Security</h1><section><h2>Two-factor sign-in</h2><p id="fa-state"></p><button id="fa-start">Set up</button><div id="fa-qr" hidden></div><form id="fa-on" hidden><label>Code from the app<input name="code" required inputmode="numeric" maxlength="7"></label><button>Turn on</button></form><form id="fa-off" hidden><label>Password<input name="password" type="password" required></label><label>Code from the app<input name="code" required inputmode="numeric" maxlength="7"></label><button>Turn off</button></form></section></div>
-<div data-p="journalists"><h1>Waiting for approval</h1><section><ul id="list"></ul></section></div>
+<div data-p="journalists"><h1>Journalist Approvals</h1><section><div id="list"></div></section></div>
 </div></div>
+<dialog id="dlg" style="width:min(720px,94vw)"><h2>Choose an image</h2><label>Upload a new one<input type="file" id="dfile" accept="image/jpeg,image/png,image/webp"></label><div id="dgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:50vh;overflow:auto"></div><p><button type="button" class="alt" onclick="this.closest('dialog').close()">Close</button></p></dialog>
 </main>
 <p id="msg" role="status"></p>
 <footer>© 2026 Vantage News. All rights reserved.</footer>
@@ -66,9 +70,16 @@ const api=(path,body,method=body?'POST':'GET')=>http('/api/v1/'+path,{method,hea
 const el=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
 const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){say(e.message)}b.disabled=false};return b};
 const fill=(id,items,empty)=>{$(id).replaceChildren(...items);if(!items.length)$(id).textContent=empty};
-async function pending(){
-  fill('#list',(await api('admin/users/pending')).map(u=>{const li=el('li',`${u.full_name} (${u.email}) ${u.email_verified_at?'':'[email not verified] '}`);
-    li.append(btn('Approve',()=>api(`admin/users/${u.id}/approve`,null,'POST').then(pending)),btn('Reject',()=>api(`admin/users/${u.id}/reject`,null,'POST').then(pending)));return li}),'No sign-ups waiting.')}
+let staffTab='PENDING';
+async function pending(){const everyone=(await api('admin/users')).filter(u=>u.role!='admin');
+  const tabs=el('div','');for(const [k,l] of [['PENDING','Waiting'],['APPROVED','Approved'],['SUSPENDED','Suspended'],['REJECTED','Rejected']]){const b=btn(`${l} (${everyone.filter(u=>u.approval_status==k).length})`,()=>{staffTab=k;return pending()});if(k!=staffTab)b.className='alt';tabs.append(b)}
+  const cards=everyone.filter(u=>u.approval_status==staffTab).map(u=>{const c=el('div',''),head=el('div',''),who=el('div',''),chip=el('span',u.email_verified_at?'Email verified':'Email not verified'),act=el('div','');
+    c.className='person';head.className='ph';chip.className='chip '+(u.email_verified_at?'':'SUBMITTED');who.append(el('b',u.full_name),el('div',u.email),el('small',`${u.role} · joined ${new Date(u.created_at).toLocaleDateString('en-GB')}`));
+    head.append(el('i',u.full_name.split(' ').map(w=>w[0]).slice(0,2).join('')),who);
+    const go=(l,a,alt)=>{const b=btn(l,async()=>{await api(`admin/users/${u.id}/${a}`,null,'POST');await pending()});if(alt)b.className='alt';act.append(b)};
+    if(u.approval_status=='APPROVED')go('Suspend','suspend',true);else{go('Approve','approve');if(u.approval_status=='PENDING')go('Reject','reject',true)}
+    c.append(head,chip,act);return c});
+  const wrap=el('div','');wrap.className='people';wrap.append(...cards);$('#list').replaceChildren(tabs,cards.length?wrap:el('p','Nobody here.'))}
 let isAdmin=false,isEditor=false,cache=[];
 function table(rows){
   const t=el('table',''),tr=(cells,tag)=>{const r=el('tr','');for(const c of cells){const d=el(tag,'');d.append(c);r.append(d)}return r};
@@ -99,7 +110,7 @@ async function library(){
   fill('#photos',(await api('media')).map(m=>{const c=el('div',''),i=el('img',''),alt=el('input',''),credit=el('input','');
     i.src='/img/'+m.name;i.alt=m.alt;i.loading='lazy';i.style.cssText='width:100%;aspect-ratio:3/2;object-fit:cover';
     alt.value=m.alt;alt.placeholder='Describe the photo';alt.setAttribute('aria-label','Description');credit.value=m.credit;credit.placeholder='Photo credit';credit.setAttribute('aria-label','Credit');
-    c.append(i,alt,credit,btn('Save',()=>api('media/'+encodeURIComponent(m.name),{alt:alt.value,credit:credit.value},'PUT').then(()=>say('Saved.'))),btn('Use as main photo',()=>{pick(m.name);location.hash='write'}),btn('Insert into text',()=>{insert(`\n\n![${alt.value.replace(/[\[\]]/g,'')}](${m.name})\n\n`);location.hash='write'}));return c}),'No photos yet.')}
+    c.append(i,alt,credit,btn('Save',()=>api('media/'+encodeURIComponent(m.name),{alt:alt.value,credit:credit.value},'PUT').then(()=>say('Saved.'))),btn('Delete',async()=>{if(!confirm('Delete this photo from the server?'))return;await api('media/'+encodeURIComponent(m.name),null,'DELETE');await library()}),btn('Use as main photo',()=>{pick(m.name);location.hash='write'}),btn('Insert into text',()=>{addPhoto(m.name,alt.value);location.hash='write'}));return c}),'No photos yet.')}
 $('#up').onsubmit=async e=>{e.preventDefault();say('');const b=e.target.querySelector('button');b.disabled=true;
   try{await http('/api/v1/uploads',{method:'POST',body:new FormData(e.target)});e.target.reset();say('Photo uploaded.');await library()}catch(err){say(err.message)}b.disabled=false};
 addEventListener('hashchange',()=>{if(location.hash=='#media'&&!$('#app').hidden)library().catch(e=>say(e.message))});
@@ -138,19 +149,37 @@ $('#adform').onsubmit=async e=>{e.preventDefault();say('');const form=e.target,b
     await api('admin/ads',d);form.reset();say('Campaign created.');await loadAds()}catch(err){say(err.message)}b.disabled=false};
 async function loadTags(){$('#taglist').replaceChildren(grid(['Topic','Articles',''],(await api('tags')).map(t=>{const a=el('a',t.tag);a.href='/news/topic/'+encodeURIComponent(t.tag);
   return [a,t.n,btn('Remove',()=>api('tags/'+encodeURIComponent(t.tag),null,'DELETE').then(loadTags))]})))}
-function insert(text){const t=$('#art').elements.body,a=t.selectionStart,b=t.selectionEnd;t.setRangeText(text,a,b,'end');t.focus()}
-for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>{const t=$('#art').elements.body,sel=t.value.slice(t.selectionStart,t.selectionEnd),f=b.dataset.f;
-  if(f=='bold')insert(`**${sel||'bold text'}**`);else if(f=='link')insert(`[${sel||'link text'}](https://)`);else insert(`\n\n${(sel||'Text').split('\n').map(l=>f+l).join('\n')}\n\n`)};
-function closePreview(){$('#preview').hidden=true;$('#prev').setAttribute('aria-pressed','false');$('#prev').textContent='Preview'}
-$('#prev').onclick=async()=>{if(!$('#preview').hidden)return closePreview();
-  try{$('#preview').innerHTML=(await api('articles/preview',{body:$('#art').elements.body.value})).html||'<p>Nothing to preview.</p>';$('#preview').hidden=false;$('#prev').setAttribute('aria-pressed','true');$('#prev').textContent='Close preview'}catch(e){say(e.message)}};
+const rich=$('#rich'),area=()=>$('#art').elements.body,BLOCK=/^(P|DIV|H1|H2|H3|BLOCKQUOTE|UL|OL|FIGURE)$/;
+function inl(n){if(n.nodeType==3)return n.textContent.replace(/\u00a0/g,' ');const t=n.tagName,x=[...n.childNodes].map(inl).join('');
+  if(t=='BR')return '\n';if((t=='I'||t=='EM')&&x.trim())return `*${x}*`;if((t=='B'||t=='STRONG')&&x.trim())return `**${x}**`;if(t=='A'&&/^https?:/.test(n.getAttribute('href')))return `[${x}](${n.getAttribute('href')})`;return x}
+function blocks(root){const out=[];let loose='';const flush=()=>{if(loose.trim())out.push(loose.trim());loose=''};
+  for(const n of root.childNodes){const t=n.tagName;
+    if(t=='IMG'||t=='FIGURE'){flush();const i=t=='IMG'?n:n.querySelector('img');if(i)out.push(`![${i.alt.replace(/[\[\]]/g,'')}](${i.getAttribute('src').split('/').pop()})`)}
+    else if(!BLOCK.test(t))loose+=inl(n);
+    else{flush();
+      if(t=='UL'||t=='OL')out.push([...n.children].map((li,k)=>(t=='OL'?k+1+'. ':'- ')+inl(li).replace(/\n/g,' ').trim()).join('\n'));
+      else if([...n.children].some(c=>BLOCK.test(c.tagName)||c.tagName=='IMG'))out.push(...blocks(n));
+      else{const x=inl(n).trim();if(x)out.push(t[0]=='H'?'## '+x.replace(/\n/g,' '):t=='BLOCKQUOTE'?x.split('\n').map(l=>'> '+l).join('\n'):x)}}}
+  flush();return out}
+const sync=()=>area().value=blocks(rich).join('\n\n');
+rich.oninput=sync;
+rich.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+for(const b of document.querySelectorAll('[data-c]'))b.onmousedown=e=>{e.preventDefault();rich.focus();let v=b.dataset.v2;if(b.dataset.c=='createLink'){v=prompt('Web address (https://…)');if(!v)return}document.execCommand(b.dataset.c,false,v);sync()};
+async function setBody(md){area().value=md;rich.innerHTML=md?(await api('articles/preview',{body:md})).html:''}
+function addPhoto(name,alt){const i=el('img','');i.src='/img/'+name;i.alt=alt;const p=el('p','');p.append(el('br',''));rich.append(i,p);sync()}
+let pickMode,range;
+for(const b of document.querySelectorAll('[data-pick]'))b.onclick=async()=>{pickMode=b.dataset.pick;const s=getSelection();range=s.rangeCount&&rich.contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null;
+  try{$('#dgrid').replaceChildren(...(await api('media')).map(m=>{const i=el('img','');i.src='/img/'+m.name;i.alt=m.alt||'Library photo';i.tabIndex=0;i.style.cssText='width:100%;aspect-ratio:3/2;object-fit:cover;cursor:pointer';i.onclick=()=>choose(m.name,m.alt);i.onkeydown=e=>{if(e.key=='Enter')i.click()};return i}));$('#dlg').showModal()}catch(e){say(e.message)}};
+function choose(name,alt){$('#dlg').close();if(pickMode=='main')return pick(name);addPhoto(name,alt);if(range){const i=rich.querySelector(`img[src="/img/${name}"]:last-of-type`)||rich.lastChild.previousSibling;range.insertNode(i);sync()}}
+$('#dfile').onchange=async e=>{const f=new FormData();f.append('photo',e.target.files[0]);try{const r=await http('/api/v1/uploads',{method:'POST',body:f});e.target.value='';choose(r.image,'')}catch(x){say(x.message)}};
+const why=q=>{const r=prompt(q);return r&&r.trim()};
 async function loadSecurity(){const {enabled}=await api('auth/2fa');$('#fa-state').textContent=enabled?'On. You need a code from your app to sign in.':'Off. Turn it on to protect your account with your phone.';
   $('#fa-start').hidden=enabled;$('#fa-off').hidden=!enabled;$('#fa-on').hidden=$('#fa-qr').hidden=true}
 $('#fa-start').onclick=async()=>{try{const d=await api('auth/2fa/setup',{}),img=el('img','');img.src=d.qr;img.alt='QR code for your authenticator app';
   $('#fa-qr').replaceChildren(el('p','Scan this with Google Authenticator, Microsoft Authenticator or similar, or type the key below.'),img,el('p',d.secret));$('#fa-qr').hidden=$('#fa-on').hidden=false}catch(e){say(e.message)}};
 for(const [id,path,done] of [['#fa-on','enable','Two-factor sign-in is on.'],['#fa-off','disable','Two-factor sign-in is off.']])
   $(id).onsubmit=async e=>{e.preventDefault();say('');try{await api('auth/2fa/'+path,Object.fromEntries(new FormData(e.target)));e.target.reset();say(done);await loadSecurity()}catch(err){say(err.message)}};
-function reset(){closePreview();$('#draft').hidden=false;editing=null;$('#art').reset();pick('');$('#writeh').textContent=isEditor?'Publish an article':'Write an article';$('#send').textContent=isEditor?'Publish now':'Submit for review'}
+function reset(){$('#rich').innerHTML='';$('#draft').hidden=false;editing=null;$('#art').reset();pick('');$('#writeh').textContent=isEditor?'Publish an article':'Write an article';$('#send').textContent=isEditor?'Publish now':'Submit for review'}
 function route(){if($('#app').hidden)return;let p=location.hash.slice(1);if(!document.querySelector(`[data-p="${p}"]`)||(!isAdmin&&['sections','journalists','users','activity','settings','subscribers','ads'].includes(p))||(!isEditor&&['review','comments','tags','security'].includes(p)))p='dashboard';
   for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!=p;for(const a of document.querySelectorAll('#side a[href^="#"]'))a.classList.toggle('on',a.hash=='#'+p)}
 addEventListener('hashchange',route);
@@ -161,13 +190,13 @@ async function queue(){waiting=await api('articles/submitted');drawQueue()}
 function drawQueue(){
   $('#qfilter').replaceChildren(...['All','Submitted','Under review','Changes requested'].map(t=>{const b=btn(`${t} (${waiting.filter(a=>t=='All'||stateOf(a)==t).length})`,()=>{tab=t;drawQueue()});b.className=t==tab?'':'alt';b.setAttribute('aria-pressed',t==tab);return b}));
   const desk=$('#qdesk').value,reload=()=>queue().then(mine);
-  fill('#queue',waiting.filter(a=>(tab=='All'||stateOf(a)==tab)&&(!desk||a.desk==desk)).map(a=>{const li=el('li',''),d=el('details',''),body=el('p',a.body),note=el('input',''),pic=el('img','');
-    body.style.whiteSpace='pre-wrap';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
+  fill('#queue',waiting.filter(a=>(tab=='All'||stateOf(a)==tab)&&(!desk||a.desk==desk)).map(a=>{const li=el('li',''),d=el('details',''),body=el('div',''),note=el('input',''),pic=el('img','');
+    d.ontoggle=()=>{if(d.open&&!body.innerHTML)api('articles/preview',{body:a.body}).then(r=>body.innerHTML=r.html)};body.className='story';note.placeholder='Note to author (needed to return)';note.setAttribute('aria-label','Note to author');
     if(a.image){pic.src='/img/'+a.image;pic.alt='Submitted photo';pic.style.maxWidth='100%'}else pic.hidden=true;
     d.append(el('summary',`${a.headline} · ${a.author} · ${a.desk} · ${stateOf(a)}${a.editor?' ('+a.editor+')':''}`),pic,body);
     if(a.status=='RETURNED')d.append(el('p','Note: '+a.review_note));
     else{if(!a.editor)d.append(btn('Claim',()=>api(`articles/${a.id}/claim`,{}).then(queue)));
-      d.append(note,btn('Publish',()=>api(`articles/${a.id}/publish`,{}).then(reload)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value}).then(reload)))}
+      d.append(note,btn('Publish',()=>api(`articles/${a.id}/publish`,{revision:a.revision}).then(reload)),btn('Return',()=>api(`articles/${a.id}/return`,{note:note.value,revision:a.revision}).then(reload)))}
     li.append(d);return li}),'Nothing in this view.')}
 $('#qdesk').onchange=drawQueue;
 async function sections(admin){

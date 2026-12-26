@@ -2,6 +2,7 @@ import { Controller, Get, NotFoundException, Param, ParseUUIDPipe, Query, Res } 
 import { all } from './db';
 import { clicks, dek, esc, img, link, page, published } from './public';
 import { sectionNames } from './sections';
+import { expand, suggest } from './search';
 import { accountPage } from './account-page';
 
 // Search (design 15-16), archive (31-32) and authors (17-20).
@@ -18,10 +19,11 @@ async function listing(path: string, query: any, res: any) {
   const n = Math.min(Math.max(parseInt(str(query.page), 10) || 1, 1), 500);
   let where = '';
   const args: unknown[] = [];
-  if (q) {
-    const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
-    where += ' AND (a.headline LIKE ? OR a.body LIKE ? OR u.full_name LIKE ?)';
-    args.push(like, like, like);
+  const terms = q ? await expand(q) : [];
+  if (q && !terms.length) where += ' AND 0';
+  for (const variants of terms) {
+    where += ` AND (${variants.map(() => 'a.headline LIKE ? OR a.body LIKE ? OR u.full_name LIKE ?').join(' OR ')})`;
+    for (const v of variants) args.push(`%${v}%`, `%${v}%`, `%${v}%`);
   }
   if (desk) (where += ' AND a.desk = ?'), args.push(desk);
   if (month) (where += " AND DATE_FORMAT(a.reviewed_at, '%Y-%m') = ?"), args.push(month);
@@ -34,9 +36,10 @@ async function listing(path: string, query: any, res: any) {
   const to = (p: number) => esc(`${path}?${new URLSearchParams({ q, desk, month, page: String(p) })}`);
   const title = archive ? 'Vantage News Archive' : q ? `Results for “${q}”` : 'Search';
   const main = `<h1 class="head band" style="margin-top:0">${esc(title)}</h1>
-    <form class="find" action="${path}"><input type="search" name="q" value="${esc(q)}" placeholder="Keywords, headline or reporter" aria-label="Keywords">
+    <form class="find" action="${path}"><input type="search" name="q" value="${esc(q)}" placeholder="Keywords, headline or reporter" aria-label="Keywords" autocomplete="off" id="q">
     <select name="desk" aria-label="Section"><option value="">All sections</option>${sections.map((s) => `<option${s === desk ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
-    ${archive ? `<input type="month" name="month" value="${month}" aria-label="Month">` : ''}<button class="btn">Search</button></form>
+    ${archive ? `<input type="month" name="month" value="${month}" aria-label="Month">` : ''}<button class="btn">Search</button></form><div id="sug" role="listbox" aria-label="Suggestions"></div>
+    <script>let t;const q=document.getElementById('q'),sug=document.getElementById('sug');q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const v=q.value;fetch('/news/suggest?q='+encodeURIComponent(v)).then(r=>r.json()).then(list=>{if(v!==q.value)return;sug.replaceChildren(...list.map(s=>{const a=document.createElement('a');a.href='/news/'+s.id;a.textContent=s.headline;a.className='item';a.setAttribute('role','option');return a}))}).catch(()=>{})},200)}</script>
     ${rows.length ? `<p><small>${total} stor${total === 1 ? 'y' : 'ies'}</small></p>${rows.map(row).join('')}` : `<p>${archive || q || desk ? 'No matching stories found. Try broader words or all sections.' : 'Enter a word to search.'}</p>`}
     ${rows.length && pages > 1 ? `<p class="row">${n > 1 ? `<a href="${to(n - 1)}">← Previous</a>` : '<span></span>'}<small>Page ${n} of ${pages}</small>${n < pages ? `<a href="${to(n + 1)}">Next →</a>` : '<span></span>'}</p>` : ''}`;
   res.type('html').send(page(title, path, main + clicks, '', '<meta name="robots" content="noindex,follow">', '', sections));
@@ -89,6 +92,11 @@ export class BrowseController {
   @Get('account')
   async account(@Res() res: any) {
     res.type('html').send(page('Your account', '/news/account', accountPage, '', '<meta name="robots" content="noindex">', '', await sectionNames()));
+  }
+
+  @Get('suggest')
+  suggestions(@Query('q') q: unknown) {
+    return suggest(str(q));
   }
 
   @Get('archive')

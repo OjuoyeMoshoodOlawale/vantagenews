@@ -49,7 +49,7 @@ const G={Countries:[["Nigeria",78.6,6,8],["United Kingdom",7.9],["United States"
 States:[["Lagos",38.4,12,78],["FCT",16.2,47,49],["Rivers",9.1,45,92],["Oyo",6.8,17,66],["Kano",5.4,58,18]],
 Cities:[["Ikeja",18.2,11,77],["Abuja",15.1,47,49],["Port Harcourt",8.6,45,93],["Ibadan",6.1,17,68],["Kano",5.2,58,18]]};
 const S=[['overview','Overview'],['read','Most read'],['clicked','Most clicked'],['engage','Engagement'],['geo','Geography'],['traffic','Traffic'],['device','Devices'],['intel','Editorial'],['subs','Subscriptions'],['access','Journalist access']];
-$('nav').innerHTML='<div class="logo">VANTAGE <i>CMS</i></div>'+S.map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+$('nav').innerHTML='<div class="logo">VANTAGE <i>CMS</i></div><a href="/login#dashboard">← Dashboard</a><a href="/login#articles">Articles</a><a href="/login#write">Create Article</a><a href="/login#review">Pending Review</a><a href="/login#journalists">Journalists</a><a class="on" href="/cms/analytics">Analytics</a><p style="color:var(--gold);font-size:11px;margin:16px 8px 4px">ON THIS PAGE</p>'+S.map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const av=v=>live?v.toLocaleString('en-NG'):n(v);
 const time=s=>s==null?'—':`${s/60|0}m ${s%60}s`;

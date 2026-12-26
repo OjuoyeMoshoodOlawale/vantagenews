@@ -17,6 +17,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
     if (process.env.NODE_ENV === 'production') res.setHeader('Strict-Transport-Security', 'max-age=15552000');
     next();
   });
+  app.useBodyParser('json', { limit: '1mb' }); // long articles
   app.useStaticAssets(join(__dirname, '../public'));
   app.use((req: any, res: any, next: any) => { if (!/^\/(news|img\/)/.test(req.path)) res.setHeader('X-Robots-Tag', 'noindex'); res.setHeader('X-Content-Type-Options', 'nosniff'); next(); });
   app.getHttpAdapter().get('/', (_req: any, res: any) => res.redirect('/news'));
