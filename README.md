@@ -95,6 +95,8 @@ Open http://localhost:3000 for the news and http://localhost:3000/login for the 
 | `chidi@demo.test` | Journalist |
 | `amina@demo.test` | Waiting for approval |
 
+Staff accounts sign in at `/login`. The demo reader, `reader@demo.test` (same password), signs in at `/news/account`.
+
 ### Demo data
 `npm run seed` adds the demo accounts above and at least five fictional stories in every section, with photos, topics and 30 days of random readership. It is safe to run again: existing items are skipped. Run `npm run build` first if the code changed. To start over, drop and recreate the database (this deletes everything), then seed. Never seed a live site.
 

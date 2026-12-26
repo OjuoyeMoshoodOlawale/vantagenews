@@ -29,6 +29,7 @@ import { all, db, migrate, run } from './db';
   await run(`UPDATE users SET email_verified_at = now() WHERE email LIKE '%@demo.test' AND email_verified_at IS NULL`);
   for (const [start, n] of [['Nigeria’s 2027', 1], ['Senate tax', 2], ['Apapa port', 3], ['Fuel queue', 8]])
     await run('UPDATE articles SET image = ? WHERE headline LIKE ? AND image IS NULL', [`demo-${n}.jpg`, `${start}%`]);
+  await run('INSERT IGNORE INTO readers (id,email,name,password_hash,verified_at) VALUES (?,?,?,?, now())', [randomUUID(), 'reader@demo.test', 'Demo Reader', hash]);
   await demo();
   if (!(await all('SELECT 1 FROM ads LIMIT 1')).length)
     await run(`INSERT INTO ads (title, advertiser, url, placement, starts, ends) VALUES ('Get the Vantage Briefing in your inbox', 'House ad (demo)', ?, 'home', CURDATE(), CURDATE() + INTERVAL 90 DAY)`,
